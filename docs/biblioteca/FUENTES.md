@@ -29,7 +29,8 @@ Un prompt no amplía permisos ni recupera historiales completos. Mover una fuent
 ### Dónde están los archivos (dicho por César, 2026-11-30)
 
 - Conversaciones y memoria de **Claude** y de **ChatGPT**.
-- Computadora de casa (Leviatan) y laptop de la escuela.
+- Computadora de casa (Leviatan): carpeta `2026-2027` en el Escritorio, sincronizada con OneDrive (dicho por César, 2026-11-30). Se importará con «Importar carpeta» en la app.
+- Laptop de la escuela: ruta pendiente.
 
 Vías de acceso posibles (ninguna probada todavía):
 - **Computadoras**: Claude Code en cada equipo con `biblioteca/herramientas/inventario.mjs` (solo lectura).

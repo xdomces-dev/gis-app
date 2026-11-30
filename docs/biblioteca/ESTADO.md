@@ -21,7 +21,7 @@ César elige uno:
 
 | ID | Pregunta | Bloquea |
 |---|---|---|
-| Q1 | **Respondida en parte:** los materiales están en la computadora, la laptop y las conversaciones de Claude y ChatGPT (2026-11-30). **Falta:** rutas exactas en cada equipo y las exportaciones de datos de Claude y ChatGPT. | Fase 2 |
+| Q1 | **Respondida en parte:** Leviatan: carpeta `2026-2027` en el Escritorio (sincronizado con OneDrive) (2026-11-30). **Falta:** ruta en la laptop y las exportaciones de datos de Claude y ChatGPT. | Fase 2 |
 | Q2 | Los «niveles de gradualidad» no están en el código de GIS. ¿Dónde viven? (La app ya tiene un campo libre «Gradualidad o dificultad».) | Ajustar ese campo |
 | Q3 | **Respondida (2026-11-30):** proyecto de Firebase **propio**, plan gratis, archivos en Google Drive (D-15, D-17). **Falta:** que César cree el proyecto (pasos en `biblioteca/README.md`). | Uso en la nube y en el teléfono |
 | Q4 | **Respondida (2026-11-27):** inventario en un **repo privado nuevo**. **Falta:** que César lo cree. | Fase 2 |
