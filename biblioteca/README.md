@@ -62,9 +62,9 @@ biblioteca/
 
 ```bash
 cd biblioteca
-npm test                      # 33 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
+npm test                      # 36 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
 node tests/e2e.mjs            # flujo completo en Chromium (modo local), HTML aislado, teléfono 390 px
-bash tests/nube/correr.sh     # modo nube contra emuladores de Firebase (requiere Java): reglas de Firestore y Storage + flujo
+bash tests/nube/correr.sh     # emuladores de Firebase (requiere Java): reglas de Firestore y Storage, flujo con Storage y flujo con Drive simulado
 ```
 
 ## Herramientas para Claude Code
@@ -77,32 +77,36 @@ node herramientas/inventario.mjs --raiz "D:\Escuela\2026-2027" --salida "C:\bibl
 node herramientas/empaquetar.mjs --titulo "Juego del cuerpo humano" --tipo juego --grados 1 --salida ./paquetes juego.html portada.png:miniatura
 ```
 
-## Activar la nube (proyecto propio, D-15) — NO hecho todavía
+## Activar la nube — Firebase gratis + archivos en Google Drive (D-15, D-17)
 
-La biblioteca va en **su propio proyecto de Firebase**, separado de GIS: costos, cuentas y datos separados.
-Ese proyecto tiene sus propias cuentas: tu usuario de GIS **no** existe ahí; se crea uno nuevo.
+- **Catálogo y acceso**: proyecto de Firebase propio, en el **plan gratis (Spark)**. Sin tarjeta.
+- **Archivos**: en el Google Drive de César (con Google One), en la carpeta «Biblioteca Pedagógica (archivos de la app)» que la app crea. Con el permiso `drive.file` la app **solo ve lo que ella crea**, no el resto del Drive.
+- **Entrada**: botón «Entrar con Google» (un clic da la sesión y el permiso de Drive). El permiso de Drive dura ~1 hora por pestaña; después aparece «Reconectar Google Drive».
 
-**Lo hace César** (en <https://console.firebase.google.com>, con su cuenta de Google):
+**Lo hace César** (con su cuenta de Google, 10–15 min):
 
-1. *Agregar proyecto* (p. ej. «biblioteca-pedagogica»). Google Analytics no hace falta.
-2. *Authentication › Comenzar › Correo electrónico/contraseña* (activar). En *Usuarios › Agregar usuario*, crear su cuenta y **copiar el UID**.
-3. *Firestore Database › Crear base de datos*, en modo producción.
-4. Cambiar al plan **Blaze** (pide tarjeta) y crear una **alerta de presupuesto** en Google Cloud. La alerta avisa por correo, pero no detiene el gasto.
-5. *Storage › Comenzar*, en una región con cuota sin costo: `us-central1`, `us-east1` o `us-west1`.
-6. *Configuración del proyecto › Tus apps › Web (</>)*: registrar la app y copiar el bloque `firebaseConfig`.
-7. Enviar a Claude: el `firebaseConfig`, el ID del proyecto y el UID. **Nunca la contraseña.**
+1. <https://console.firebase.google.com> › *Agregar proyecto* (p. ej. «biblioteca-pedagogica»). Analytics no hace falta. **No** cambiar a Blaze.
+2. *Authentication › Comenzar › Método de acceso › Google* › activar › guardar. Abrir de nuevo «Google» y copiar el **ID de cliente web** (sección «Configuración del SDK web»).
+3. *Firestore Database › Crear base de datos* (modo producción).
+4. *Configuración del proyecto › Tus apps › Web (</>)*: registrar la app y copiar el bloque `firebaseConfig`.
+5. <https://console.cloud.google.com> (mismo proyecto):
+   - *APIs y servicios › Biblioteca* › «Google Drive API» › **Habilitar**.
+   - *APIs y servicios › Pantalla de consentimiento de OAuth*: tipo externo; agregarse como usuario de prueba (o publicarla: `drive.file` no requiere verificación de Google).
+   - *APIs y servicios › Credenciales* › el cliente web creado por Firebase › *Orígenes autorizados de JavaScript*: agregar `https://<ID>.web.app` y `https://<ID>.firebaseapp.com`.
+6. Enviar a Claude: `firebaseConfig`, el **ID de cliente web** y el ID del proyecto. Nunca contraseñas.
 
-**Lo hace Claude** con esos datos: llenar `app/js/config.js` (`backend: 'firebase'`, `OWNER_UID`), poner el UID en `firestore.rules` y `storage.rules`, el ID en `.firebaserc` y el dominio en `cors.json`, y volver a correr las pruebas.
+**Lo hace Claude** con esos datos: `app/js/config.js` (`backend: 'firebase'`, `archivos: 'drive'`, `google.clientId`), `.firebaserc`, y vuelve a correr las pruebas.
 
-**Despliegue** (en la computadora de César, después de `git push`):
+**Primer despliegue** (computadora de César, después de `git push`):
 
 ```bash
 cd biblioteca
-firebase login                                    # una vez
-firebase deploy --only firestore:rules,storage,hosting
+firebase login                      # una vez
+firebase deploy --only firestore:rules,hosting
 ```
 
-**CORS del bucket** (necesario para vista previa de HTML, descarga y respaldo): en la consola de Google Cloud abrir *Cloud Shell*, subir `cors.json` y ejecutar
-`gcloud storage buckets update gs://<ID>.firebasestorage.app --cors-file=cors.json`.
+**Cerrar el acceso a tu cuenta**: abrir `https://<ID>.web.app` › «Entrar con Google». Como las reglas aún tienen `UID_DE_CESAR`, la app dirá «Sin permiso» y mostrará el **UID** de tu cuenta. Con ese UID, Claude llena `OWNER_UID` y `firestore.rules`, y se despliega otra vez: desde ahí solo tu cuenta entra.
 
-**Pasar los datos del modo local**: Respaldo › ZIP en modo local → abrir la app en la nube → Respaldo › Importar.
+**Pasar los datos del modo local**: Respaldo › ZIP en modo local → en la nube, Respaldo › Importar (los archivos se suben a Drive y no se duplican si se repite).
+
+> Alternativa con Cloud Storage (requiere Blaze): `archivos: 'storage'` en `config.js`, activar Storage y desplegar también `storage.rules` y `cors.json`.

@@ -301,3 +301,7 @@ progress { width: 100%; margin-top: .6rem; accent-color: var(--accent); }
 .lista-importar { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .4rem; }
 .lista-importar > li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rs); padding: .5rem .7rem; overflow-wrap: anywhere; }
 .lista-importar > li.grupo-ya_importado { opacity: .8; background: #f7f7f5; }
+
+/* ---------- Aviso de Google Drive ---------- */
+.aviso-drive { margin-left: var(--lateral); display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; background: #fff7e6; border-bottom: 1px solid #f0c98a; color: #5c3a00; padding: .6rem 2rem; }
+@media (max-width: 860px) { .aviso-drive { margin-left: 0; padding: .6rem 16px; } }

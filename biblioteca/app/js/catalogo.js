@@ -48,9 +48,11 @@ export function crearCatalogo(almacen) {
         }
         const hash = a.hash || await sha256(a.blob);
         const id = nuevoId('arc');
-        const ruta = rutaArchivo(recursoId, versionId, id, a.nombre);
+        const rutaPropuesta = rutaArchivo(recursoId, versionId, id, a.nombre);
         // 1) primero el archivo, 2) luego la ficha: si falla el archivo no queda una ficha huérfana.
-        await almacen.subirArchivo(ruta, a.blob, { mime: a.mime || a.blob.type, recursoId, hash });
+        // El almacén puede devolver su propia ruta (Drive: «drive:<id>»).
+        const subido = await almacen.subirArchivo(rutaPropuesta, a.blob, { mime: a.mime || a.blob.type, recursoId, hash, nombre: a.nombre });
+        const ruta = subido?.ruta || rutaPropuesta;
         const reg = crearArchivo({ versionId, recursoId, rol: a.rol, nombre: a.nombre, mime: a.mime || a.blob.type, tamano: a.blob.size, hash, ruta, fechaArchivo: a.fechaArchivo });
         reg.id = id;
         guardados.push(await guardar('archivos', reg));
@@ -426,9 +428,16 @@ export function crearCatalogo(almacen) {
       }
       for (const a of json.archivos || []) {
         if (!a.ruta) continue;
+        // Si ya se restauró antes en este almacén, la ficha tiene la ruta nueva: no se vuelve a subir.
+        const rutaActual = buscar('archivos', a.id)?.ruta || a.ruta;
         if (blobs.has(a.ruta)) {
-          if (!(await almacen.existeArchivo(a.ruta))) { await almacen.subirArchivo(a.ruta, blobs.get(a.ruta), { mime: a.mime, recursoId: a.recursoId, hash: a.hash }); rep.archivosRestaurados++; }
-        } else if (!(await almacen.existeArchivo(a.ruta))) {
+          if (!(await almacen.existeArchivo(rutaActual))) {
+            const subido = await almacen.subirArchivo(a.ruta, blobs.get(a.ruta), { mime: a.mime, recursoId: a.recursoId, hash: a.hash, nombre: a.nombre });
+            // Al pasar de un almacén a otro (p. ej. modo local → Drive) la ruta cambia: se actualiza la ficha.
+            if (subido?.ruta && subido.ruta !== a.ruta) await actualizar('archivos', a.id, { ruta: subido.ruta });
+            rep.archivosRestaurados++;
+          }
+        } else if (!(await almacen.existeArchivo(rutaActual))) {
           rep.archivosFaltantes.push(a.nombre);
         }
       }

@@ -34,7 +34,7 @@ const page = await nav.newPage();
 const errores = [];
 page.on('pageerror', e => errores.push(e.message));
 await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
-const base = `http://127.0.0.1:${puerto}/index.html?backend=firebase&emuladores=1`;
+const base = `http://127.0.0.1:${puerto}/index.html?backend=firebase&emuladores=1&archivos=storage`;
 const paso = (t) => console.log('✓ nube:', t);
 try {
   await page.goto(base);

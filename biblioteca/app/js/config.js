@@ -15,6 +15,14 @@
 export const CONFIG = {
   backend: 'local',
   OWNER_UID: '',
+  // Dónde van los archivos en modo nube: 'drive' (Google Drive de César, D-17; Firebase gratis)
+  // o 'storage' (Cloud Storage for Firebase, requiere plan Blaze).
+  archivos: 'drive',
+  google: {
+    // Google Cloud Console › APIs y servicios › Credenciales › ID de cliente de OAuth (aplicación web).
+    // Es público por diseño. Ver biblioteca/README.md › Activar la nube.
+    clientId: 'PENDIENTE.apps.googleusercontent.com',
+  },
   firebase: {
     // Proyecto PROPIO de la biblioteca (no el de GIS). Copiar de Firebase Console ›
     // Configuración del proyecto › Tus apps › App web. Estos valores son públicos por diseño.

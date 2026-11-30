@@ -12,7 +12,8 @@ export async function elegirAlmacen() {
     // ?emuladores=1 solo funciona en este equipo (127.0.0.1) y con un proyecto «demo-», que no existe en la nube.
     const local = ['127.0.0.1', 'localhost'].includes(location.hostname);
     if (local && new URLSearchParams(location.search).get('emuladores') === '1') {
-      return crearAlmacenFirebase({ ...CONFIG, OWNER_UID: '', emuladores: true, firebase: { ...CONFIG.firebase, projectId: 'demo-biblioteca', storageBucket: 'demo-biblioteca.appspot.com' } });
+      const archivos = new URLSearchParams(location.search).get('archivos') || CONFIG.archivos;
+      return crearAlmacenFirebase({ ...CONFIG, OWNER_UID: '', emuladores: true, archivos, firebase: { ...CONFIG.firebase, projectId: 'demo-biblioteca', storageBucket: 'demo-biblioteca.appspot.com' } });
     }
     return crearAlmacenFirebase(CONFIG);
   }

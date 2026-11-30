@@ -15,6 +15,7 @@ export async function intentar(fn, ok) {
   try { const r = await fn(); if (ok) toast(ok); return r === undefined ? true : r; }
   catch (e) {
     console.error(e);
+    if (e.code === 'drive/sin-token') document.dispatchEvent(new Event('drive-sin-token'));
     const sinPermiso = /permission-denied|storage\/unauthorized|insufficient permissions/i.test((e.code || '') + ' ' + (e.message || ''));
     toast(sinPermiso ? 'Sin permiso: esta cuenta no tiene acceso a la biblioteca.' : (e.message || String(e)), 'error');
     return undefined;

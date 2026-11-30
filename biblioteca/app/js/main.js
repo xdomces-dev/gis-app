@@ -62,6 +62,25 @@ function pintar(cat, { porCambio = false } = {}) {
   if (!porCambio) principal().focus({ preventScroll: true });
 }
 
+/** Barra «Reconectar Google Drive»: el permiso de Drive dura ~1 hora por pestaña. */
+function avisoDrive(almacen, cat) {
+  const el = h('div', { class: 'aviso-drive', role: 'status', hidden: true });
+  if (!almacen.necesitaDrive) return el;
+  const btn = h('button', { class: 'btn btn-sm btn-primario', type: 'button' }, 'Reconectar Google Drive');
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try { await almacen.reconectarDrive(); el.hidden = true; pintar(cat, { porCambio: true }); toast('Google Drive conectado'); }
+    catch (e) { toast(e.message || String(e), 'error'); }
+    btn.disabled = false;
+  });
+  el.append(h('span', {}, '☁️ Para ver, subir o descargar archivos hace falta reconectar Google Drive.'), btn);
+  const revisar = () => { el.hidden = !almacen.necesitaDrive(); };
+  revisar();
+  document.addEventListener('drive-sin-token', () => { el.hidden = false; });
+  setInterval(revisar, 60_000);
+  return el;
+}
+
 function marco(cat, almacen) {
   const usuario = almacen.usuario();
   app.replaceChildren(
@@ -73,11 +92,13 @@ function marco(cat, almacen) {
         almacen.tipo === 'local' ? h('p', { class: 'modo-local', title: 'Los datos viven solo en este navegador. Haz respaldos.' }, 'Modo local') : null,
         usuario?.email && almacen.tipo === 'firebase' ? h('small', {}, usuario.email) : null,
         almacen.salir ? h('button', { class: 'btn btn-sm btn-tiza', type: 'button', onclick: async () => { await almacen.salir(); location.replace(location.pathname + location.search); } }, 'Salir') : null)),
+    avisoDrive(almacen, cat),
     h('main', { id: 'principal', class: 'principal', tabindex: '-1' }));
   pintar(cat);
 }
 
 function pantallaLogin(almacen, error) {
+  if (almacen.loginGoogle) return pantallaLoginGoogle(almacen, error);
   return new Promise((res) => {
     const msg = h('p', { class: 'error', role: 'alert' }, error || '');
     const form = h('form', { class: 'login' },
@@ -94,6 +115,25 @@ function pantallaLogin(almacen, error) {
       catch (err) { msg.textContent = /auth\//.test(err.code || '') ? 'Correo o contraseña incorrectos.' : (err.message || String(err)); }
     });
     app.replaceChildren(h('main', { class: 'pantalla-login' }, form));
+  });
+}
+
+/** Entrar con Google: un clic da la sesión y el permiso para la carpeta de la biblioteca en Drive. */
+function pantallaLoginGoogle(almacen, error) {
+  return new Promise((res) => {
+    const msg = h('p', { class: 'error', role: 'alert' }, error || '');
+    const btn = h('button', { class: 'btn btn-primario', type: 'button' }, 'Entrar con Google');
+    btn.addEventListener('click', async () => {
+      msg.textContent = '';
+      btn.disabled = true;
+      try { res(await almacen.entrarConGoogle()); }
+      catch (err) { msg.textContent = err.message || String(err); btn.disabled = false; }
+    });
+    app.replaceChildren(h('main', { class: 'pantalla-login' }, h('div', { class: 'login' },
+      h('div', { class: 'marca marca-login' }, h('span', { 'aria-hidden': 'true' }, '📚'), h('span', {}, 'Biblioteca', h('small', {}, 'Pedagógica'))),
+      h('p', {}, 'Biblioteca privada. Entra con tu cuenta de Google.'),
+      h('p', { class: 'tenue' }, 'Google te pedirá permiso para que la biblioteca guarde sus archivos en una carpeta propia de tu Drive. Solo verá los archivos que ella cree.'),
+      msg, btn)));
   });
 }
 
@@ -122,5 +162,6 @@ arrancar().catch(e => {
   const texto = sinPermiso ? 'Sin permiso: esta cuenta no tiene acceso a la biblioteca.' : (e.message || String(e));
   app.replaceChildren(h('main', { class: 'pantalla-login' }, h('div', { class: 'login' },
     h('p', {}, h('strong', {}, 'No se pudo abrir la biblioteca.')), h('p', { role: 'alert' }, texto),
+    sinPermiso && almacenActual?.usuario?.() ? h('p', { class: 'tenue' }, 'Identificador de esta cuenta (UID), para configurar el acceso: ', h('code', { class: 'mono' }, almacenActual.usuario().uid)) : null,
     almacenActual?.salir ? h('button', { class: 'btn btn-primario', type: 'button', onclick: async () => { await almacenActual.salir(); location.replace(location.pathname + location.search); } }, 'Salir') : null)));
 });

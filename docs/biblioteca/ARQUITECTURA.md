@@ -1,6 +1,6 @@
 # Arquitectura — propuesta preliminar
 
-Estado (2026-11-27): el código está hecho en `biblioteca/` (ver `biblioteca/README.md`) con modo local por defecto. **La nube no está configurada ni desplegada.** Decisión D-15: proyecto de Firebase **propio**, separado de GIS; falta crearlo y autorizar Blaze.
+Estado (2026-11-27): el código está hecho en `biblioteca/` (ver `biblioteca/README.md`) con modo local por defecto. **La nube no está configurada ni desplegada.** Decisiones D-15 y D-17: proyecto de Firebase **propio** en el plan gratis (catálogo y acceso) y **archivos en el Google Drive de César** con permiso `drive.file`. Falta crear el proyecto (pasos en `biblioteca/README.md`).
 
 ## Principio
 

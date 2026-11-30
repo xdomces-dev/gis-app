@@ -24,6 +24,7 @@ Tomadas de sus instrucciones del 2026-11-27.
 | D-14 | (2026-11-27) Programar ya todo el esqueleto y la app; buscar los archivos después. | Orden de César. |
 | D-15 | (2026-11-30, responde Q3) La biblioteca va en **otro proyecto de Firebase**, separado de GIS. | Orden de César. Separa costos (Blaze solo en la biblioteca), cuentas y datos de menores. |
 | D-16 | (2026-11-30) Fuentes de archivos: memoria/conversaciones de Claude y ChatGPT, computadora (Leviatan) y laptop. | Dicho por César. |
+| D-17 | (2026-11-30) Archivos en el **Google Drive** de César (amplió su almacenamiento con Google One); Firebase en el **plan gratis** (sin Blaze). | César no quiere pagar Firebase; Drive con espacio cuesta ~17 MXN/mes. La app usa el permiso `drive.file` (solo ve lo que crea). |
 
 ## Propuestas (pendientes de aprobación)
 
@@ -32,7 +33,7 @@ Tomadas de sus instrucciones del 2026-11-27.
 | P-01 | Biblioteca como **aplicación conectada** a GIS, no como módulo dentro de `public/index.html`. | Ver `GIS-CONEXION.md`. | Implementada con D-14 (revisable) |
 | P-02 | Código en carpeta `biblioteca/` de este repo; HTML + módulos JS/CSS sin bundler. | Mismo estilo de trabajo que GIS, sin romper su deploy. | Implementada con D-14 (revisable) |
 | P-03 | Firebase Auth + Firestore + Storage + Hosting en un proyecto propio. | Ver `ARQUITECTURA.md`. | Proyecto propio aprobado (D-15); falta crearlo |
-| P-04 | Activar plan Blaze en el proyecto de la biblioteca **solo** con alerta de presupuesto y autorización explícita. | Storage lo exige desde 2026-02-03. | Pendiente (lo hace César al crear el proyecto) |
+| P-04 | Activar plan Blaze en el proyecto de la biblioteca. | Storage lo exige desde 2026-02-03. | Descartada por D-17 (archivos en Drive) |
 | P-05 | → Aprobada como D-13. | | Aprobada |
 | P-06 | → Aprobada como D-12. | | Aprobada |
 | P-07 | Reglas de Firestore y Storage de la biblioteca limitadas al UID de César, sin borrar. | Sin esto, cualquier cuenta podría subir archivos y generar costos. | Escritas y probadas en emulador (18/18) para el proyecto propio; sin desplegar |

@@ -23,7 +23,7 @@ César elige uno:
 |---|---|---|
 | Q1 | **Respondida en parte:** los materiales están en la computadora, la laptop y las conversaciones de Claude y ChatGPT (2026-11-30). **Falta:** rutas exactas en cada equipo y las exportaciones de datos de Claude y ChatGPT. | Fase 2 |
 | Q2 | Los «niveles de gradualidad» no están en el código de GIS. ¿Dónde viven? (La app ya tiene un campo libre «Gradualidad o dificultad».) | Ajustar ese campo |
-| Q3 | **Respondida (2026-11-30):** proyecto de Firebase **propio** (D-15). **Falta:** que César lo cree y active Blaze (pasos en `biblioteca/README.md`). | Uso en la nube y en el teléfono |
+| Q3 | **Respondida (2026-11-30):** proyecto de Firebase **propio**, plan gratis, archivos en Google Drive (D-15, D-17). **Falta:** que César cree el proyecto (pasos en `biblioteca/README.md`). | Uso en la nube y en el teléfono |
 | Q4 | **Respondida (2026-11-27):** inventario en un **repo privado nuevo**. **Falta:** que César lo cree. | Fase 2 |
 
 ## Bloqueos
@@ -128,3 +128,20 @@ César: «tú haz todo el proyecto; tienes todas las libertades». Luego: «si n
 **No posible desde la sesión en la nube:** crear el proyecto de Firebase o activar facturación (sin credenciales de Google de César), leer sus equipos o sus conversaciones.
 
 **Pregunta abierta (Q5):** sin pago — propuesta: catálogo en Firebase Spark (gratis) + archivos en el Google Drive de César mediante la app (permiso `drive.file`). Alternativas: seguir en modo local, o Blaze dentro de la cuota sin costo. Esperando respuesta.
+
+### Sesión 6 — 2026-11-30 (Claude Code, nube)
+
+César: «voy a pagar… son 17 pesos el mes… en Drive… ya tengo almacenamiento en Drive».
+
+**Terminado**
+- Archivos en Google Drive: `store/drive.js` (carpeta propia de la app, subida reanudable, reintentos, aviso de Drive lleno), `store/google-token.js` (permiso `drive.file` con Google Identity Services), «Entrar con Google» y barra «Reconectar Google Drive».
+- Restaurar un respaldo del modo local sube los archivos a Drive y actualiza sus rutas sin duplicar al repetir.
+- La pantalla «Sin permiso» muestra el UID para cerrar el acceso a la cuenta de César.
+- Revisión del Drive de César a pedido suyo: sin basura relevante (sus archivos suman < 0.5 GB); duplicados exactos listados en la conversación para que él los borre (la herramienta no puede).
+
+**Comprobado**
+- `npm test` 36/36 (incluye Drive con API simulada); `tests/e2e.mjs` pasa; `tests/nube/correr.sh`: reglas 18/18, flujo Storage y flujo Drive (simulado) pasan.
+
+**No comprobado:** Google Drive real y «Entrar con Google» real (requieren el proyecto y el ID de cliente de César).
+
+**Siguiente paso:** César crea el proyecto (pasos en `biblioteca/README.md › Activar la nube`) y envía `firebaseConfig`, ID de cliente web e ID del proyecto.
