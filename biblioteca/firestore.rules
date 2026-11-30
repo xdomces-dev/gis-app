@@ -1,22 +1,33 @@
 rules_version = '2';
 
-// Reglas de Firestore del PROYECTO PROPIO de la biblioteca (separado de GIS, decisión D-15).
-// ANTES DE DESPLEGAR: reemplazar UID_DE_CESAR por el UID de la cuenta de César en ESE proyecto
-// (Firebase Console › Authentication › Usuarios). El UID no es secreto.
+// Reglas de Firestore del PROYECTO PROPIO de la biblioteca (separado de GIS, D-15).
 //
-// - Solo la cuenta de César lee y escribe, y solo en users/{su uid}/bib_*.
-// - Ningún registro se borra (la biblioteca archiva, no elimina).
-// - El id guardado dentro del documento debe coincidir con el id del documento.
-// - Todo lo demás de la base queda cerrado.
+// Dueño único, sin configurar nada a mano:
+// - La PRIMERA cuenta que entra crea /config/dueno con su propio UID («reclama» la biblioteca).
+// - Después nadie puede cambiar ni borrar ese documento.
+// - Solo el dueño lee y escribe users/{su uid}/bib_*; ningún registro se borra.
+// - Todo lo demás queda cerrado.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function esCesar(uid) {
-      return request.auth != null && request.auth.uid == uid && uid == 'UID_DE_CESAR';
+    function dueno() {
+      return get(/databases/$(database)/documents/config/dueno).data.uid;
+    }
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/config/dueno) && dueno() == uid;
+    }
+
+    match /config/dueno {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'desde']);
+      allow update, delete: if false;
     }
 
     match /users/{uid}/{coleccion}/{docId} {
-      allow read: if esCesar(uid) && coleccion.matches('bib_.*');
-      allow create, update: if esCesar(uid) && coleccion.matches('bib_.*')
+      allow read: if esDueno(uid) && coleccion.matches('bib_.*');
+      allow create, update: if esDueno(uid) && coleccion.matches('bib_.*')
         && request.resource.data.id == docId;
       allow delete: if false;
     }

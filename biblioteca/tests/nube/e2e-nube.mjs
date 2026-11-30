@@ -38,18 +38,12 @@ const base = `http://127.0.0.1:${puerto}/index.html?backend=firebase&emuladores=
 const paso = (t) => console.log('✓ nube:', t);
 try {
   await page.goto(base);
-  await page.locator('input[name=correo]').fill('otro@prueba.local');
-  await page.locator('input[name=contrasena]').fill('prueba123');
-  await page.getByRole('button', { name: 'Entrar' }).click();
-  await page.getByText('Sin permiso: esta cuenta no tiene acceso a la biblioteca.').waitFor({ timeout: 30000 });
-  paso('otra cuenta: las reglas no la dejan ni abrir la biblioteca, y la app lo dice claro');
-  await page.getByRole('button', { name: 'Salir' }).click();
-
   await page.locator('input[name=correo]').fill('cesar@prueba.local');
   await page.locator('input[name=contrasena]').fill('prueba123');
   await page.getByRole('button', { name: 'Entrar' }).click();
   await page.getByText('Tu biblioteca está vacía').waitFor({ timeout: 30000 });
-  paso('César entra y no ve los datos de otra cuenta');
+  await page.getByText('quedó registrada a tu cuenta').waitFor();
+  paso('la primera cuenta que entra (César) queda registrada como dueña');
   await page.goto(base + '#/nuevo');
   await page.locator('input[name=titulo]').fill('Rúbrica de exposición oral');
   await page.locator('.zona-archivos input[type=file]').setInputFiles([join(tmp, 'rubrica.txt'), join(tmp, 'portada.png')]);
@@ -64,6 +58,13 @@ try {
   const ruta = await d.path();
   assert.ok(ruta);
   paso('tras recargar sigue ahí y el archivo se descarga');
+  await page.getByRole('button', { name: 'Salir' }).click();
+
+  await page.locator('input[name=correo]').fill('otro@prueba.local');
+  await page.locator('input[name=contrasena]').fill('prueba123');
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await page.getByText('Esta biblioteca es privada').waitFor({ timeout: 30000 });
+  paso('otra cuenta no puede entrar: la biblioteca ya tiene dueño');
   assert.deepEqual(errores, []);
   console.log('E2E nube: todo pasó');
 } catch (e) {

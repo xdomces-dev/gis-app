@@ -150,6 +150,7 @@ async function arrancar() {
   const cat = crearCatalogo(almacen);
   await cat.cargar();
   window.__biblioteca = cat; // útil para depurar desde la consola
+  if (almacen.reclamada) setTimeout(() => toast('Listo: esta biblioteca quedó registrada a tu cuenta. Ninguna otra cuenta podrá entrar.'), 300);
   marco(cat, almacen);
   window.addEventListener('hashchange', () => pintar(cat));
   cat.alCambiar(() => pintar(cat, { porCambio: true }));

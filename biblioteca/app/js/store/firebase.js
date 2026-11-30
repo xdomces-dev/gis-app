@@ -26,10 +26,24 @@ export function crearAlmacenFirebase(config) {
     obtenerToken: async () => { const t = tokenGuardado(); if (!t) throw new SinTokenDrive(); return t; },
   }) : null;
 
+  const PRIVADA = 'Esta biblioteca es privada. La cuenta con la que entraste no tiene acceso.';
   function verificarDueno(u) {
-    if (u && config.OWNER_UID && u.uid !== config.OWNER_UID) {
-      throw new Error('Esta biblioteca es privada. La cuenta con la que entraste no tiene acceso.');
+    if (u && config.OWNER_UID && u.uid !== config.OWNER_UID) throw new Error(PRIVADA);
+  }
+
+  /**
+   * La primera cuenta que entra queda registrada como dueña (/config/dueno). Las reglas
+   * impiden cambiarlo después. Devuelve true si esta cuenta acaba de reclamar la biblioteca.
+   */
+  async function asegurarDueno(u) {
+    const ref = fb.fs.doc(db, 'config', 'dueno');
+    const snap = await fb.fs.getDoc(ref);
+    if (snap.exists()) {
+      if (snap.data().uid !== u.uid) throw new Error(PRIVADA);
+      return false;
     }
+    await fb.fs.setDoc(ref, { uid: u.uid, desde: new Date().toISOString() });
+    return true;
   }
 
   const api = {
@@ -63,7 +77,10 @@ export function crearAlmacenFirebase(config) {
     async iniciar() {
       await this.cargarSDK();
       user = await new Promise(res => { const off = fb.au.onAuthStateChanged(auth, u => { off(); res(u); }); });
-      try { verificarDueno(user); } catch (e) { await fb.au.signOut(auth); user = null; throw e; }
+      if (user) {
+        try { verificarDueno(user); api.reclamada = await asegurarDueno(user); }
+        catch (e) { await fb.au.signOut(auth); user = null; throw e; }
+      }
       return user;
     },
 
@@ -71,7 +88,7 @@ export function crearAlmacenFirebase(config) {
     async entrar(correo, contrasena) {
       await this.cargarSDK();
       const cred = await fb.au.signInWithEmailAndPassword(auth, correo, contrasena);
-      try { verificarDueno(cred.user); } catch (e) { await fb.au.signOut(auth); throw e; }
+      try { verificarDueno(cred.user); api.reclamada = await asegurarDueno(cred.user); } catch (e) { await fb.au.signOut(auth); throw e; }
       user = cred.user;
       return user;
     },
@@ -84,7 +101,7 @@ export function crearAlmacenFirebase(config) {
       await this.cargarSDK();
       const token = await pedirToken(config.google.clientId, { prompt: 'select_account' });
       const cred = await fb.au.signInWithCredential(auth, fb.au.GoogleAuthProvider.credential(null, token));
-      try { verificarDueno(cred.user); } catch (e) { await fb.au.signOut(auth); olvidarToken(); throw e; }
+      try { verificarDueno(cred.user); api.reclamada = await asegurarDueno(cred.user); } catch (e) { await fb.au.signOut(auth); olvidarToken(); throw e; }
       user = cred.user;
       return user;
     },

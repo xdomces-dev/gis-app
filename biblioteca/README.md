@@ -95,17 +95,17 @@ node herramientas/empaquetar.mjs --titulo "Juego del cuerpo humano" --tipo juego
    - *APIs y servicios › Credenciales* › el cliente web creado por Firebase › *Orígenes autorizados de JavaScript*: agregar `https://<ID>.web.app` y `https://<ID>.firebaseapp.com`.
 6. Enviar a Claude: `firebaseConfig`, el **ID de cliente web** y el ID del proyecto. Nunca contraseñas.
 
-**Lo hace Claude** con esos datos: `app/js/config.js` (`backend: 'firebase'`, `archivos: 'drive'`, `google.clientId`), `.firebaserc`, y vuelve a correr las pruebas.
+**Hecho (2026-11-30):** proyecto `biblioteca-pedagogica-5152b` creado; `config.js` con `backend: 'firebase'`, `archivos: 'drive'` y el ID de cliente.
 
-**Primer despliegue** (computadora de César, después de `git push`):
+**Publicar** — lo más fácil: abrir Claude Code en la computadora de César dentro de `gis-app` y decir «publica la biblioteca» (las instrucciones están en `CLAUDE.md`). A mano:
 
 ```bash
 cd biblioteca
-firebase login                      # una vez
-firebase deploy --only firestore:rules,hosting
+firebase login                      # solo la primera vez
+firebase deploy --only firestore:rules,hosting --project biblioteca-pedagogica-5152b
 ```
 
-**Cerrar el acceso a tu cuenta**: abrir `https://<ID>.web.app` › «Entrar con Google». Como las reglas aún tienen `UID_DE_CESAR`, la app dirá «Sin permiso» y mostrará el **UID** de tu cuenta. Con ese UID, Claude llena `OWNER_UID` y `firestore.rules`, y se despliega otra vez: desde ahí solo tu cuenta entra.
+**Primer acceso**: abrir <https://biblioteca-pedagogica-5152b.web.app> › «Entrar con Google». **La primera cuenta que entra queda registrada como dueña** (`/config/dueno`) y las reglas impiden que otra cuenta lea o escriba, o que el dueño cambie. Por eso conviene entrar justo después de publicar.
 
 **Pasar los datos del modo local**: Respaldo › ZIP en modo local → en la nube, Respaldo › Importar (los archivos se suben a Drive y no se duplican si se repite).
 

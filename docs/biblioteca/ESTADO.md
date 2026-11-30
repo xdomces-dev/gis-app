@@ -151,3 +151,15 @@ César: «voy a pagar… son 17 pesos el mes… en Drive… ya tengo almacenamie
 César creó el proyecto `biblioteca-pedagogica-5152b` (Firestore Standard, Google como método de acceso) y envió `firebaseConfig` y el ID de cliente web. La app quedó configurada (`backend: 'firebase'`, `archivos: 'drive'`).
 
 **Siguiente paso:** César publica desde su computadora (`firebase deploy --only firestore:rules,hosting` en `biblioteca/`), entra con Google y envía el UID que muestra la pantalla «Sin permiso» para cerrar el acceso a su cuenta.
+
+### Sesión 8 — 2026-11-30
+
+César: «esto último está complicado» (publicar + enviar UID + volver a publicar).
+
+**Terminado**
+- Dueño automático: la primera cuenta que entra crea `/config/dueno`; las reglas lo hacen inmutable y solo el dueño accede a `bib_*`. Ya no hace falta el paso del UID ni un segundo despliegue.
+- `CLAUDE.md`: instrucciones para que Claude Code local publique con la frase «publica la biblioteca».
+
+**Comprobado:** `npm test` 36/36; emuladores: reglas de Firestore 14/14 (reclamar, no re-reclamar, no cambiar dueño, aislamiento), flujos Storage y Drive.
+
+**Siguiente paso:** en su computadora, César abre Claude Code en `gis-app` y dice «publica la biblioteca»; luego entra con Google en https://biblioteca-pedagogica-5152b.web.app.

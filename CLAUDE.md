@@ -109,6 +109,8 @@ Cuando el request del usuario coincida con un skill disponible, invocarlo vía S
 ### Biblioteca Pedagógica (proyecto aparte — 2026-11-27)
 Biblioteca personal de materiales docentes (nombre provisional). App en `biblioteca/` (modo local por defecto; nube sin activar). **Al retomar, leer primero `docs/biblioteca/ESTADO.md`** y luego `docs/biblioteca/README.md`.
 - Pruebas: `cd biblioteca && npm test && node tests/e2e.mjs`.
+- Proyecto Firebase propio: `biblioteca-pedagogica-5152b` (plan gratis; archivos en el Google Drive de César). URL: https://biblioteca-pedagogica-5152b.web.app
+- **Cuando César diga «publica la biblioteca»** (en su computadora): `git fetch origin` → usar la rama donde esté `biblioteca/` (hoy `claude/biblioteca-pedagogica-fase-1-5avy80`, o `main` si ya se fusionó el PR #4) y `git pull` → `cd biblioteca` → `npm test` → `firebase login` solo si lo pide → `firebase deploy --only firestore:rules,hosting --project biblioteca-pedagogica-5152b`. Nunca desplegar `--only hosting` desde la raíz para esto (eso publica GIS). Después pedirle que abra la URL y pulse «Entrar con Google»: la primera cuenta que entra queda como dueña.
 - Trabajar una fase a la vez; no avanzar sin indicación de César.
 - No modificar GIS (`public/`) por la biblioteca sin autorización.
 - El repo es **público**: no guardar aquí inventarios, rutas ni nombres de archivo con datos de menores.

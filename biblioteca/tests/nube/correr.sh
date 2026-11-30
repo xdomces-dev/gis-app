@@ -6,7 +6,7 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "$0")" && pwd)"
 BIB="$(cd "$AQUI/../.." && pwd)"
 TMP="$(mktemp -d)"
-sed 's/UID_DE_CESAR/cesar123/' "$BIB/firestore.rules" > "$TMP/firestore.rules"  # reglas del proyecto de la biblioteca
+cp "$BIB/firestore.rules" "$TMP/firestore.rules"  # reglas del proyecto de la biblioteca
 sed 's/UID_DE_CESAR/cesar123/' "$BIB/storage.rules" > "$TMP/storage.rules"
 cat > "$TMP/firebase.json" <<JSON
 { "firestore": { "rules": "firestore.rules" }, "storage": { "rules": "storage.rules" },

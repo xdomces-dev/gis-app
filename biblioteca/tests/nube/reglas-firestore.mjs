@@ -7,7 +7,13 @@ const cesar = env.authenticatedContext('cesar123').firestore();
 const otro = env.authenticatedContext('otro456').firestore();
 const anon = env.unauthenticatedContext().firestore();
 const ref = (db, uid, col, id) => doc(db, 'users', uid, col, id);
+const dueno = (db) => doc(db, 'config', 'dueno');
 const casos = [
+  ['antes de reclamar, nadie lee la biblioteca', () => assertFails(getDoc(ref(cesar, 'cesar123', 'bib_recursos', 'x')))],
+  ['no se puede reclamar con el UID de otro', () => assertFails(setDoc(dueno(otro), { uid: 'cesar123' }))],
+  ['César reclama la biblioteca (primera cuenta)', () => assertSucceeds(setDoc(dueno(cesar), { uid: 'cesar123', desde: 'hoy' }))],
+  ['nadie puede volver a reclamarla', () => assertFails(setDoc(dueno(otro), { uid: 'otro456', desde: 'hoy' }))],
+  ['ni César puede cambiar o borrar el dueño', async () => { await assertFails(updateDoc(dueno(cesar), { uid: 'otro456' })); await assertFails(deleteDoc(dueno(cesar))); }],
   ['César crea un recurso', () => assertSucceeds(setDoc(ref(cesar, 'cesar123', 'bib_recursos', 'rec_1'), { id: 'rec_1', titulo: 'A' }))],
   ['César lo lee y lista', async () => { await assertSucceeds(getDoc(ref(cesar, 'cesar123', 'bib_recursos', 'rec_1'))); await assertSucceeds(getDocs(collection(cesar, 'users', 'cesar123', 'bib_recursos'))); }],
   ['César lo actualiza', () => assertSucceeds(updateDoc(ref(cesar, 'cesar123', 'bib_recursos', 'rec_1'), { titulo: 'B' }))],
