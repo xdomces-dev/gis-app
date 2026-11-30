@@ -68,6 +68,6 @@ users/{uid}/bib_temas/{id}         users/{uid}/bib_colecciones/{id}  users/{uid}
 users/{uid}/bib_notas/{id}         users/{uid}/bib_importaciones/{id} users/{uid}/bib_criterios/{id}
 ```
 
-Proyectos = colecciones con `tipo: 'proyecto'`. Fuentes = campo `fuentes` del recurso. Secuencias por ciclo: pendiente (Fase 8).
+Proyectos = colecciones con `tipo: 'proyecto'`. Fuentes = campo `fuentes` del recurso. Secuencias: `bib_secuencias` con `pasos[]` (recursoId, versionId, fechaPrevista, aplicado, fechaAplicada, ordenAplicado, ordenAnterior, contextoId), `basadaEn` (secuencia del ciclo anterior) y `cerrada`.
 
 Archivos en Storage: `biblioteca/{uid}/{recursoId}/{versionId}/{archivoId}.{ext}`.

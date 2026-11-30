@@ -83,6 +83,24 @@ try {
   assert.equal(await page.locator('.version-elegida .mono').first().textContent(), 'v1', 'la elegida sigue siendo v1 aunque exista v2');
   paso('elegir versión; una versión nueva no reemplaza a la elegida');
 
+  // Editar ficha (la ventana debe cerrarse al guardar)
+  await page.getByRole('button', { name: '✎ Editar ficha' }).click();
+  await page.locator('.modal input[name=gradualidad]').fill('nivel 2');
+  await page.locator('.modal').getByRole('button', { name: 'Guardar' }).click();
+  await page.locator('.modal').waitFor({ state: 'detached' });
+  await page.getByText('nivel 2').waitFor();
+  paso('editar ficha guarda y cierra la ventana');
+
+  // Comparar versiones y elegir con justificación
+  await page.getByRole('button', { name: '⚖ Comparar versiones' }).click();
+  await page.locator('.comparar-col').nth(1).waitFor();
+  await page.locator('.modal textarea[aria-label="Motivo de la elección"]').fill('Fechas correctas');
+  await page.locator('.modal').getByRole('button', { name: '★ Elegir v2' }).click();
+  await page.locator('.modal').waitFor({ state: 'detached' });
+  assert.equal(await page.locator('.version-elegida .mono').first().textContent(), 'v2');
+  await page.getByText(/v2 elegida\. Elegida por César tras comparar/).waitFor();
+  paso('comparar versiones: elegir v2 deja la justificación en notas y v1 como sustituida');
+
   // Duplicado
   await page.goto(base + '#/nuevo');
   await page.locator('input[name=titulo]').fill('Copia');
@@ -110,6 +128,36 @@ try {
   await page.locator('.arbol-nombre', { hasText: 'Mexicas' }).waitFor({ state: 'attached' });
   assert.equal(await page.locator('.arbol-nombre').count(), 151);
   paso('trae el árbol de temas de GIS');
+
+  // Buscar antes de crear
+  await page.goto(base + '#/nuevo');
+  await page.locator('input[name=titulo]').fill('Presentación: llegada de los europeos');
+  await page.getByText('¿Ya existe?').waitFor();
+  paso('buscar antes de crear: sugiere el recurso parecido');
+
+  // Secuencias: crear, aplicar, cerrar y clonar
+  await page.goto(base + '#/secuencias');
+  await page.getByRole('button', { name: '＋ Nueva secuencia' }).click();
+  await page.locator('.modal input[name=nombre]').fill('Historia 2° — Conquista');
+  await page.locator('.modal input[name=ciclo]').fill('2026-2027');
+  await page.locator('.modal').getByRole('button', { name: 'Crear' }).click();
+  await page.waitForURL(/#\/s\/sec_/);
+  await page.locator('input[aria-label="Buscar recurso para agregar"]').fill('europeos');
+  await page.locator('.sugerencia').first().click();
+  await page.locator('.paso').first().waitFor();
+  await page.getByRole('button', { name: '✓ Aplicado' }).click();
+  await page.locator('.modal input[name=fecha]').fill('2026-11-09');
+  await page.locator('.modal').getByRole('button', { name: 'Guardar' }).click();
+  await page.locator('.paso-aplicado').waitFor();
+  await page.getByRole('button', { name: '🔒 Cerrar ciclo' }).click();
+  await page.getByRole('button', { name: 'Confirmar' }).click();
+  await page.getByText('Secuencia cerrada: es el registro').waitFor();
+  await page.getByRole('button', { name: '⧉ Clonar para otro ciclo' }).click();
+  assert.equal(await page.locator('.modal input[name=ciclo]').inputValue(), '2027-2028');
+  await page.locator('.modal').getByRole('button', { name: 'Clonar' }).click();
+  await page.getByText('Basada en').waitFor();
+  assert.equal(await page.locator('.paso-aplicado').count(), 0, 'la copia empieza sin aplicar');
+  paso('secuencias: aplicar registra el uso, cerrar protege el historial, clonar para 2027-2028');
 
   // Vista temporal
   await page.goto(base + '#/tiempo');
@@ -151,7 +199,7 @@ try {
 
   // Teléfono
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const r of ['#/', '#/nuevo', '#/tiempo', '#/respaldo', '#/temas']) {
+  for (const r of ['#/', '#/nuevo', '#/tiempo', '#/respaldo', '#/temas', '#/secuencias']) {
     await page.goto(base + r);
     await page.waitForTimeout(250);
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

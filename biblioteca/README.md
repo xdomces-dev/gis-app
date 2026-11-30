@@ -18,10 +18,11 @@ Abrir <http://localhost:5180>. Los datos se guardan **solo en ese navegador** (I
 | Pantalla | Qué permite |
 |---|---|
 | Catálogo | Buscar en título, temas, archivos, consignas, notas y usos; filtros cruzados (tipo, formato, uso, grado, asignatura, campo, tema, colección, ciclo, escuela, estado de versión, por clasificar); miniaturas; seleccionar materiales para combinarlos |
-| Agregar | Ficha mínima (solo el título es obligatorio), varios archivos y enlaces por versión con su rol (final, editable, miniatura…), aviso de duplicados por huella SHA-256 antes de guardar |
-| Ficha del recurso | Datos con su procedencia (✓ confirmado por César / ? propuesto o inferido), versiones con estado y evidencia, elegir versión (la anterior queda «sustituida», nunca se borra), corregir o adaptar, vista previa, abrir, descargar, imprimir, usos en clase (fecha prevista ≠ aplicada ≠ fecha del archivo), notas y decisiones, propuestas derivadas |
+| Agregar | Muestra materiales parecidos al escribir el título (buscar antes de crear); ficha mínima (solo el título es obligatorio), varios archivos y enlaces por versión con su rol (final, editable, miniatura…), aviso de duplicados por huella SHA-256 antes de guardar |
+| Ficha del recurso | Comparar versiones con tus criterios y elegir con motivo; datos con su procedencia (✓ confirmado por César / ? propuesto o inferido), versiones con estado y evidencia, elegir versión (la anterior queda «sustituida», nunca se borra), corregir o adaptar, vista previa, abrir, descargar, imprimir, usos en clase (fecha prevista ≠ aplicada ≠ fecha del archivo), notas y decisiones, propuestas derivadas |
 | Combinar | Propuesta **derivada**: recurso nuevo que guarda sus materiales de origen, la consigna de transformación y qué cambió |
 | Vista temporal | Ciclo › mes › semana, según la fecha aplicada (o prevista, marcada) |
+| Secuencias | Orden de recursos por ciclo y escuela; marcar aplicado (registra el uso); cerrar ciclo; clonar para otro ciclo y reordenar según diagnóstico sin tocar el anterior |
 | Temas | Árbol campo › asignatura › bloque › tema › subtema; botón para traer los 140 temas de Gestión Pedagógica (GIS) con vínculo |
 | Colecciones | Colecciones, proyectos y propuestas metodológicas |
 | Criterios | Criterios de diseño versionados (editar crea versión nueva) |
@@ -61,7 +62,7 @@ biblioteca/
 
 ```bash
 cd biblioteca
-npm test                      # 26 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
+npm test                      # 29 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
 node tests/e2e.mjs            # flujo completo en Chromium (modo local), HTML aislado, teléfono 390 px
 bash tests/nube/correr.sh     # modo nube contra emuladores de Firebase (requiere Java); reglas de Storage + flujo
 ```

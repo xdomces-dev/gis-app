@@ -11,9 +11,9 @@ Regla: se trabaja una fase a la vez. Al terminar una fase se muestra el resultad
 | 3 | Biblioteca básica | **Programada y probada en modo local** y contra emuladores; falta activar la nube (Q3, Blaze) |
 | 4 | Colección piloto | Funciones listas (relaciones, versiones, procedencia, teléfono); falta elegir e incorporar el piloto |
 | 5 | Incorporación del ciclo | Funciones listas (vistas temporal y temática, progreso, reanudar sin duplicar); falta importar |
-| 6 | Bibliotecario | Reglas, estados y evidencia programados; IA dentro de la app **no** iniciada (requiere servidor y costos) |
+| 6 | Bibliotecario | Reglas, estados, evidencia, comparación de versiones con criterios y «buscar antes de crear» programados; IA dentro de la app **no** iniciada (requiere servidor y costos) |
 | 7 | Publicación conectada | Paquete común y `empaquetar.mjs` listos; conexión directa de herramientas no iniciada |
-| 8 | Reutilización y evolución | Derivadas, adaptaciones, exportar/restaurar listos; secuencias por ciclo y sitio de actividades no iniciados |
+| 8 | Reutilización y evolución | Derivadas, adaptaciones, secuencias por ciclo (clonar/reordenar/cerrar), exportar/restaurar listos; sitio de actividades no iniciado |
 
 ## Fase 1. Diagnóstico y definición
 - [x] Revisar instrucciones del repositorio y el entorno.

@@ -6,7 +6,7 @@ import { nuevoId, ahoraISO, hoyISO, unico } from './util.js';
 export const VERSION_MODELO = 1;
 
 // Colecciones de datos (en Firestore se guardan como users/{uid}/bib_<nombre>).
-export const COLECCIONES = ['recursos', 'versiones', 'archivos', 'temas', 'colecciones', 'contextos', 'notas', 'importaciones', 'criterios'];
+export const COLECCIONES = ['recursos', 'versiones', 'archivos', 'temas', 'colecciones', 'contextos', 'notas', 'importaciones', 'criterios', 'secuencias'];
 
 // a) Qué es el recurso
 export const TIPOS_RECURSO = {
@@ -361,4 +361,48 @@ export function cicloDeFecha(iso) {
   if (!iso) return '';
   const [y, m] = iso.split('-').map(Number);
   return m >= 8 ? `${y}-${y + 1}` : `${y - 1}-${y}`;
+}
+
+// ---------- Secuencias por ciclo ----------
+// Una secuencia ordena recursos para un ciclo y una escuela. Al iniciar otro ciclo se CLONA:
+// la del ciclo anterior queda intacta (historial) y la nueva se reordena según el diagnóstico.
+
+export function nuevoPaso({ recursoId, versionId = null, fechaPrevista = '', nota = '' }) {
+  if (!recursoId) throw new Error('El paso necesita un recurso');
+  if (fechaPrevista && !/^\d{4}-\d{2}-\d{2}$/.test(fechaPrevista)) throw new Error('Fecha con formato AAAA-MM-DD');
+  return { id: nuevoId('paso'), recursoId, versionId, fechaPrevista, nota: String(nota || ''), aplicado: false, fechaAplicada: '', ordenAplicado: null, contextoId: null, ordenAnterior: null };
+}
+
+export function crearSecuencia({ nombre, ciclo, escuela = '', grados = [], diagnostico = '', basadaEn = null, pasos = [] }) {
+  const n = String(nombre || '').trim();
+  if (!n) throw new Error('La secuencia necesita nombre');
+  if (!/^\d{4}-\d{4}$/.test(String(ciclo || ''))) throw new Error('Ciclo con formato AAAA-AAAA (p. ej. 2027-2028)');
+  return {
+    id: nuevoId('sec'), nombre: n, ciclo, escuela: String(escuela || ''),
+    grados: limpiarLista(grados).filter(g => GRADOS.includes(g)), diagnostico: String(diagnostico || ''),
+    basadaEn, pasos, cerrada: false, creadoEn: ahoraISO(), actualizadoEn: ahoraISO(),
+  };
+}
+
+/** Copia una secuencia para otro ciclo. Conserva el orden anterior de cada paso para comparar. */
+export function clonarSecuencia(base, datos = {}) {
+  const pasos = base.pasos.map((p, i) => ({
+    ...nuevoPaso({ recursoId: p.recursoId, versionId: p.versionId, nota: p.nota }),
+    ordenAnterior: i + 1,
+  }));
+  return crearSecuencia({
+    nombre: datos.nombre || base.nombre, ciclo: datos.ciclo, escuela: datos.escuela ?? base.escuela,
+    grados: datos.grados || base.grados, diagnostico: datos.diagnostico || '', basadaEn: base.id, pasos,
+  });
+}
+
+/** Mueve un paso delta posiciones (−1 arriba, +1 abajo). Devuelve un arreglo nuevo. */
+export function moverPaso(pasos, pasoId, delta) {
+  const i = pasos.findIndex(p => p.id === pasoId);
+  if (i < 0) throw new Error('Paso no encontrado');
+  const j = Math.max(0, Math.min(pasos.length - 1, i + delta));
+  const copia = [...pasos];
+  const [p] = copia.splice(i, 1);
+  copia.splice(j, 0, p);
+  return copia;
 }

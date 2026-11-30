@@ -5,6 +5,7 @@ import {
   TIPOS_RECURSO, USOS, GRADOS, MODALIDADES, ROLES_ARCHIVO, ESTADOS_VERSION, CAMPOS_FORMATIVOS, ASIGNATURAS_SUGERIDAS,
   RELACIONES, limpiarLista, cicloDeFecha, categoriaFormato,
 } from '../modelo.js';
+import { crearIndice, similares } from '../busqueda.js';
 import { campo, select, casillas, leerCasillas, selectorTemas, entradaLista, toast, intentar, chipEstado } from './comun.js';
 import { seleccion } from './seleccion.js';
 
@@ -112,6 +113,19 @@ async function revisarDuplicados(cat, archivos, avisoEl) {
 
 export function vistaNuevo(cat, contenedor) {
   const ficha = formFicha(cat);
+  // Buscar antes de crear: al escribir el título se muestran materiales parecidos que ya existen.
+  const parecidos = h('div', { class: 'aviso-mini', hidden: true, role: 'status' });
+  const ix = crearIndice(cat.datos);
+  let espera;
+  ficha.el.querySelector('input[name=titulo]').insertAdjacentElement('afterend', parecidos);
+  ficha.el.querySelector('input[name=titulo]').addEventListener('input', (e) => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      const lista = similares(e.target.value, cat.datos.recursos, ix);
+      parecidos.hidden = !lista.length;
+      parecidos.replaceChildren(...(lista.length ? [h('span', {}, '¿Ya existe? '), ...lista.map(({ recurso }) => h('a', { class: 'chip', href: '#/r/' + recurso.id, target: '_blank', rel: 'noopener' }, recurso.titulo))] : []));
+    }, 250);
+  });
   const archivos = selectorArchivos();
   const aviso = h('div', { class: 'aviso', hidden: true });
   let confirmadoDup = false;

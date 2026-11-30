@@ -135,3 +135,22 @@ export function duplicadosDe({ hash, nombre, tamano }, archivos) {
   const probables = archivos.filter(a => !ids.has(a.id) && nombre && normalizar(a.nombre) === normalizar(nombre) && tamano != null && a.tamano === tamano);
   return { exactos, probables };
 }
+
+const VACIAS = new Set(['para', 'como', 'sobre', 'entre', 'desde', 'hasta', 'with', 'tema', 'clase', 'grado', 'primero', 'segundo', 'tercero', 'version', 'final', 'copia']);
+
+/**
+ * «Buscar antes de crear»: recursos cuyo título, temas o asignaturas comparten palabras con un título nuevo.
+ * Devuelve [{ recurso, coincidencias }] ordenado de más a menos parecido.
+ */
+export function similares(titulo, recursos, ix, max = 5) {
+  const palabras = [...new Set(normalizar(titulo).split(/[^a-z0-9ñ]+/).filter(p => p.length >= 4 && !VACIAS.has(p)))];
+  if (!palabras.length) return [];
+  const res = [];
+  for (const r of recursos) {
+    if (r.archivado) continue;
+    const texto = normalizar([r.titulo, ...r.asignaturas, ...r.temaIds.map(id => ix.temasPorId.get(id)?.nombre)].filter(Boolean).join(' '));
+    const n = palabras.filter(p => texto.includes(p)).length;
+    if (n && n >= Math.min(2, palabras.length)) res.push({ recurso: r, coincidencias: n });
+  }
+  return res.sort((a, b) => b.coincidencias - a.coincidencias || (b.recurso.actualizadoEn || '').localeCompare(a.recurso.actualizadoEn || '')).slice(0, max);
+}

@@ -5,7 +5,7 @@
 import { COLECCIONES } from '../modelo.js';
 
 const BD = 'biblioteca-pedagogica';
-const VERSION_BD = 1;
+const VERSION_BD = 2; // 2: agrega «secuencias» (onupgradeneeded crea los almacenes que falten)
 
 function abrir() {
   return new Promise((res, rej) => {

@@ -206,3 +206,43 @@ test('un paquete no puede hacerse pasar por César', async () => {
   assert.equal(cat.version(r.versionId).estado, 'pendiente_revision');
   assert.equal(cat.recurso(r.recursoId).procedencia.grados.origen, 'ia');
 });
+
+test('secuencias: clonar para otro ciclo, reordenar y aplicar sin tocar el historial', async () => {
+  const cat = await nuevo();
+  const a = await cat.registrarRecurso({ ficha: { titulo: 'Mesoamérica' }, version: { estado: 'elegida_cesar' } });
+  const b = await cat.registrarRecurso({ ficha: { titulo: 'Olmecas' } });
+  const c = await cat.registrarRecurso({ ficha: { titulo: 'Mexicas' } });
+  const s = await cat.crearSecuencia({ nombre: 'Historia 2°', ciclo: '2026-2027', escuela: 'Teocalli', grados: ['2'] });
+  for (const r of [a, b, c]) await cat.agregarPaso(s.id, { recursoId: r.recursoId });
+  assert.equal(cat.secuencia(s.id).pasos[0].versionId, a.versionId, 'toma la versión elegida');
+  await cat.aplicarPaso(s.id, cat.secuencia(s.id).pasos[0].id, '2026-09-07');
+  await assert.rejects(cat.quitarPaso(s.id, cat.secuencia(s.id).pasos[0].id), /historial/);
+  await cat.cerrarSecuencia(s.id);
+  await assert.rejects(cat.agregarPaso(s.id, { recursoId: a.recursoId }), /cerrada/);
+
+  const n = await cat.clonarSecuencia(s.id, { ciclo: '2027-2028', diagnostico: 'El grupo domina Mesoamérica' });
+  await cat.moverPaso(n.id, cat.secuencia(n.id).pasos[0].id, +2);
+  const pasos = cat.secuencia(n.id).pasos;
+  assert.deepEqual(pasos.map(p => p.ordenAnterior), [2, 3, 1]);
+  assert.ok(pasos.every(p => !p.aplicado && !p.fechaPrevista));
+  const vieja = cat.secuencia(s.id);
+  assert.equal(vieja.pasos[0].aplicado, true, 'la secuencia del ciclo anterior queda igual');
+  assert.equal(vieja.pasos[0].recursoId, a.recursoId);
+  const uso = cat.usosDe(a.recursoId)[0];
+  assert.equal(uso.ciclo, '2026-2027');
+  assert.equal(uso.ordenPrevisto, 1);
+  assert.equal(uso.ordenAplicado, 1);
+  await assert.rejects(cat.crearSecuencia({ nombre: 'x', ciclo: '2027' }), /Ciclo/);
+});
+
+test('buscar antes de crear: encuentra títulos parecidos', async () => {
+  const { similares, crearIndice } = await import('../app/js/busqueda.js');
+  const cat = await nuevo();
+  await cat.registrarRecurso({ ficha: { titulo: 'Cuadernillo de la llegada de los europeos a América' } });
+  await cat.registrarRecurso({ ficha: { titulo: 'Fracciones equivalentes' } });
+  const ix = crearIndice(cat.datos);
+  const r = similares('Llegada de los Europeos (presentación)', cat.datos.recursos, ix);
+  assert.equal(r.length, 1);
+  assert.match(r[0].recurso.titulo, /europeos/);
+  assert.equal(similares('Juego', cat.datos.recursos, ix).length, 0);
+});

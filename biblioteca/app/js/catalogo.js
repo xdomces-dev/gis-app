@@ -5,7 +5,7 @@ import { sha256, ahoraISO, hoyISO, nuevoId } from './util.js';
 import {
   COLECCIONES, crearRecurso, cambiosFicha, crearVersion, crearArchivo, rutaArchivo, siguienteNumero,
   elegirVersion, recomendarVersion, crearContexto, crearTema, crearColeccion, crearNota, estadoPermitido,
-  RELACIONES, VERSION_MODELO,
+  RELACIONES, VERSION_MODELO, crearSecuencia, clonarSecuencia, moverPaso, nuevoPaso,
 } from './modelo.js';
 import { duplicadosDe } from './busqueda.js';
 import { CRITERIOS_INICIALES } from './datos/criterios.js';
@@ -78,6 +78,13 @@ export function crearCatalogo(almacen) {
     await actualizar('importaciones', clave, { estado: r.fallos.length ? 'incompleta' : 'completa', reporte, fecha: ahoraISO() });
     avisar();
     return reporte;
+  }
+
+  function abierta(id) {
+    const s = buscar('secuencias', id);
+    if (!s) throw new Error('Secuencia no encontrada');
+    if (s.cerrada) throw new Error('Esta secuencia está cerrada (historial). Clónala para otro ciclo.');
+    return s;
   }
 
   const api = {
@@ -192,9 +199,9 @@ export function crearCatalogo(almacen) {
       return { guardados: res.guardados.map(a => a.nombre), fallos: res.fallos };
     },
 
-    async elegir(versionId) {
+    async elegir(versionId, evidencia) {
       const v = buscar('versiones', versionId);
-      await aplicarCambios(elegirVersion(buscar('recursos', v.recursoId), datos.versiones, versionId));
+      await aplicarCambios(elegirVersion(buscar('recursos', v.recursoId), datos.versiones, versionId, evidencia || undefined));
       avisar();
     },
 
@@ -288,6 +295,99 @@ export function crearCatalogo(almacen) {
       await guardar('criterios', nuevo);
       avisar();
       return nuevo;
+    },
+
+    // ---------- Secuencias ----------
+    secuencia: (id) => buscar('secuencias', id),
+
+    async crearSecuencia(d) { const s = crearSecuencia(d); await guardar('secuencias', s); avisar(); return s; },
+
+    /** Copia para otro ciclo. La secuencia base no se modifica. */
+    async clonarSecuencia(baseId, d) {
+      const base = buscar('secuencias', baseId);
+      if (!base) throw new Error('Secuencia no encontrada');
+      const s = clonarSecuencia(base, d);
+      await guardar('secuencias', s);
+      avisar();
+      return s;
+    },
+
+    async editarSecuencia(id, cambios) {
+      const s = abierta(id);
+      const p = {};
+      for (const k of ['nombre', 'escuela', 'diagnostico']) if (k in cambios) p[k] = String(cambios[k] || '');
+      if ('grados' in cambios) p.grados = cambios.grados;
+      if (p.nombre === '') throw new Error('La secuencia necesita nombre');
+      await actualizar('secuencias', s.id, { ...p, actualizadoEn: ahoraISO() });
+      avisar();
+    },
+
+    async agregarPaso(id, d) {
+      const s = abierta(id);
+      if (!buscar('recursos', d.recursoId)) throw new Error('Recurso no encontrado');
+      const r = buscar('recursos', d.recursoId);
+      const paso = nuevoPaso({ versionId: r.versionElegidaId || null, ...d });
+      await actualizar('secuencias', s.id, { pasos: [...s.pasos, paso], actualizadoEn: ahoraISO() });
+      avisar();
+      return paso;
+    },
+
+    async moverPaso(id, pasoId, delta) {
+      const s = abierta(id);
+      await actualizar('secuencias', s.id, { pasos: moverPaso(s.pasos, pasoId, delta), actualizadoEn: ahoraISO() });
+      avisar();
+    },
+
+    async editarPaso(id, pasoId, cambios) {
+      const s = abierta(id);
+      const pasos = s.pasos.map(p => {
+        if (p.id !== pasoId) return p;
+        const n = { ...p };
+        if ('fechaPrevista' in cambios) {
+          if (cambios.fechaPrevista && !/^\d{4}-\d{2}-\d{2}$/.test(cambios.fechaPrevista)) throw new Error('Fecha con formato AAAA-MM-DD');
+          n.fechaPrevista = cambios.fechaPrevista || '';
+        }
+        if ('nota' in cambios) n.nota = String(cambios.nota || '');
+        if ('versionId' in cambios) n.versionId = cambios.versionId || null;
+        return n;
+      });
+      await actualizar('secuencias', s.id, { pasos, actualizadoEn: ahoraISO() });
+      avisar();
+    },
+
+    /** Quitar solo pasos aún no aplicados: lo aplicado es historial. */
+    async quitarPaso(id, pasoId) {
+      const s = abierta(id);
+      const p = s.pasos.find(x => x.id === pasoId);
+      if (p?.aplicado) throw new Error('Un paso ya aplicado no se quita: es parte del historial');
+      await actualizar('secuencias', s.id, { pasos: s.pasos.filter(x => x.id !== pasoId), actualizadoEn: ahoraISO() });
+      avisar();
+    },
+
+    /** Marca un paso como aplicado y registra el uso en clase (vista temporal). */
+    async aplicarPaso(id, pasoId, fechaAplicada) {
+      const s = abierta(id);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaAplicada || '')) throw new Error('Indica la fecha en que se aplicó');
+      const i = s.pasos.findIndex(x => x.id === pasoId);
+      const p = s.pasos[i];
+      if (!p) throw new Error('Paso no encontrado');
+      if (p.aplicado) throw new Error('Este paso ya está marcado como aplicado');
+      const ordenAplicado = s.pasos.filter(x => x.aplicado).length + 1;
+      const ctx = await api.registrarUso({
+        recursoId: p.recursoId, versionId: p.versionId, escuela: s.escuela, ciclo: s.ciclo, grados: s.grados,
+        fechaPrevista: p.fechaPrevista, fechaAplicada, ordenPrevisto: i + 1, ordenAplicado,
+        notasClase: p.nota ? 'Secuencia «' + s.nombre + '»: ' + p.nota : 'Secuencia «' + s.nombre + '»',
+      });
+      const pasos = s.pasos.map(x => x.id === pasoId ? { ...x, aplicado: true, fechaAplicada, ordenAplicado, contextoId: ctx.id } : x);
+      await actualizar('secuencias', s.id, { pasos, actualizadoEn: ahoraISO() });
+      avisar();
+    },
+
+    /** Cerrar = el ciclo terminó. Ya no se edita; se conserva como historial y se puede clonar. */
+    async cerrarSecuencia(id) {
+      const s = abierta(id);
+      await actualizar('secuencias', s.id, { cerrada: true, cerradaEn: hoyISO() });
+      avisar();
     },
 
     async archivar(recursoId, valor = true) {

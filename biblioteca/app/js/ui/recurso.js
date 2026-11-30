@@ -34,7 +34,9 @@ export function vistaRecurso(cat, contenedor, id) {
     cab,
     h('div', { class: 'detalle' },
       h('section', { class: 'col-principal' },
-        h('h2', {}, `Versiones (${versiones.length})`),
+        h('div', { class: 'fila', style: { justifyContent: 'space-between' } },
+          h('h2', {}, `Versiones (${versiones.length})`),
+          versiones.length > 1 ? h('button', { class: 'btn btn-sm', type: 'button', onclick: () => compararVersiones(cat, r, versiones, usos) }, '⚖ Comparar versiones') : null),
         versiones.length > 1 && !r.versionElegidaId ? h('p', { class: 'aviso' }, 'Hay varias versiones y ninguna marcada como elegida. La más reciente no es necesariamente la mejor: compáralas y elige.') : null,
         ...[...versiones].reverse().map(v => tarjetaVersion(cat, r, v, usos)),
         derivados.length ? h('div', {}, h('h2', {}, 'Propuestas derivadas de este material'),
@@ -241,4 +243,74 @@ function bloqueNotas(cat, r) {
     h('h3', {}, 'Notas y decisiones'),
     notas.length ? h('ul', { class: 'lista-notas' }, notas.map(n => h('li', {}, h('small', { class: 'tenue' }, `${fmtFecha(n.fecha)} · ${n.tipo}${n.autor === 'ia' ? ' · IA' : ''}`), h('p', {}, n.texto)))) : null,
     texto, h('div', { class: 'fila' }, tipo, h('button', { class: 'btn btn-sm', type: 'button', onclick: () => intentar(() => cat.agregarNota({ sobreTipo: 'recurso', sobreId: r.id, texto: texto.value, tipo: tipo.value }), 'Nota guardada') }, 'Agregar nota')));
+}
+
+/**
+ * Comparación lado a lado para elegir con evidencia: archivos, consigna, cambios, usos en clase
+ * y los criterios de diseño vigentes. La elección guarda la justificación (no se inventa aprobación:
+ * la decide César con un clic, y queda escrito por qué).
+ */
+function compararVersiones(cat, r, versiones, usos) {
+  const candidatas = versiones.filter(v => v.estado !== 'sustituida');
+  const inicial = new Set((candidatas.length >= 2 ? candidatas : versiones).slice(-3).map(v => v.id));
+  const criterios = cat.datos.criterios.filter(c => c.vigente !== false && (!c.coleccionId || r.coleccionIds.includes(c.coleccionId)));
+  modal('Comparar versiones de «' + r.titulo + '»', (cerrar) => {
+    const elegidas = new Set(inicial);
+    const marcas = {}; // criterioId → versionId → '✓' | '✗'
+    const motivo = h('textarea', { rows: 2, placeholder: 'Por qué esta versión (exactitud, legibilidad, adecuación al grado, cómo funcionó en clase…)', 'aria-label': 'Motivo de la elección' });
+    const tabla = h('div', { class: 'comparar' });
+    const pintar = () => {
+      const vs = versiones.filter(v => elegidas.has(v.id));
+      tabla.style.setProperty('--cols', String(Math.max(vs.length, 1)));
+      const col = (v) => {
+        const archivos = cat.archivosDe(v.id);
+        const caja = h('div', { class: 'comparar-previa' });
+        const img = archivos.find(a => /^image\//.test(a.mime) || /\.(png|jpe?g|gif|webp)$/i.test(a.nombre));
+        if (img) vistaPrevia(cat, img).then(el => caja.replaceChildren(el));
+        const usadas = usos.filter(u => u.versionId === v.id);
+        return h('div', { class: 'comparar-col' + (v.id === r.versionElegidaId ? ' version-elegida' : '') },
+          h('div', { class: 'version-cab' }, h('strong', { class: 'mono' }, 'v' + v.numero), chipEstado(v.estado)),
+          v.etiqueta ? h('small', {}, v.etiqueta) : null,
+          caja,
+          h('ul', { class: 'lista-compacta' }, archivos.map(a => h('li', {}, a.nombre, h('small', { class: 'tenue' }, ' ' + (a.formato || ''))))),
+          v.consigna ? h('p', {}, h('strong', {}, 'Consigna: '), v.consigna) : null,
+          v.cambios ? h('p', {}, h('strong', {}, 'Cambios: '), v.cambios) : null,
+          v.notas ? h('p', {}, h('strong', {}, 'Notas: '), v.notas) : null,
+          h('p', {}, usadas.length ? `📅 Usada en clase ${usadas.length}×` : h('span', { class: 'tenue' }, 'Sin uso en clase registrado')),
+          ...usadas.filter(u => u.notasClase).map(u => h('p', { class: 'tenue' }, '«' + u.notasClase + '»')));
+      };
+      const filaCriterio = (c) => h('div', { class: 'comparar-fila' },
+        h('div', { class: 'comparar-criterio' }, h('small', { class: 'mono' }, c.codigo + ' '), c.texto),
+        h('div', { class: 'comparar-marcas' }, vs.map(v => {
+          const s = select('m', { si: '✓ cumple', no: '✗ no cumple' }, marcas[c.id]?.[v.id] || '', { vacio: 'v' + v.numero + ': —' });
+          s.setAttribute('aria-label', `Criterio ${c.codigo} en v${v.numero}`);
+          s.addEventListener('change', () => { (marcas[c.id] ||= {})[v.id] = s.value; });
+          return s;
+        })));
+      tabla.replaceChildren(
+        h('div', { class: 'comparar-cols' }, vs.map(col)),
+        criterios.length ? h('details', { class: 'mas' }, h('summary', {}, `Revisar con tus criterios (${criterios.length})`), criterios.map(filaCriterio)) : null,
+        campo('Motivo', motivo),
+        h('div', { class: 'fila-botones' }, vs.map(v => h('button', { class: 'btn btn-primario', type: 'button', onclick: () => elegir(v) }, `★ Elegir v${v.numero}`))));
+    };
+    const elegir = async (v) => {
+      const resumen = criterios.map(c => {
+        const m = marcas[c.id]?.[v.id];
+        return m ? `${c.codigo} ${m === 'si' ? '✓' : '✗'}` : null;
+      }).filter(Boolean).join(', ');
+      const texto = [`Elegida por César tras comparar ${[...elegidas].map(id => 'v' + cat.version(id).numero).join(', ')}`, motivo.value.trim() ? 'Motivo: ' + motivo.value.trim() : '', resumen ? 'Criterios: ' + resumen : ''].filter(Boolean).join('. ');
+      const ok = await intentar(async () => {
+        await cat.elegir(v.id, texto);
+        await cat.agregarNota({ sobreTipo: 'recurso', sobreId: r.id, tipo: 'decision', texto: `v${v.numero} elegida. ${texto}` });
+      }, `v${v.numero} elegida; la decisión quedó en las notas`);
+      if (ok !== undefined) cerrar();
+    };
+    const selector = h('div', { class: 'casillas' }, versiones.map(v => {
+      const i = h('input', { type: 'checkbox', checked: elegidas.has(v.id) });
+      i.addEventListener('change', () => { if (i.checked) elegidas.add(v.id); else elegidas.delete(v.id); pintar(); });
+      return h('label', { class: 'casilla' }, i, h('span', {}, `v${v.numero}`));
+    }));
+    pintar();
+    return h('div', {}, h('p', { class: 'tenue' }, 'La versión más reciente no es necesariamente la mejor. Elige con evidencia; si no hay suficiente, déjalo pendiente.'), campo('Versiones a comparar', selector), tabla);
+  }, { ancho: true });
 }

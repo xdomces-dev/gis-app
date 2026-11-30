@@ -272,3 +272,27 @@ progress { width: 100%; margin-top: .6rem; accent-color: var(--accent); }
   .lateral, .acciones, .version-acciones, .archivo-acciones, .toast { display: none !important; }
   .principal { margin: 0; }
 }
+
+/* ---------- Secuencias ---------- */
+.pasos { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .5rem; }
+.paso { display: flex; gap: .7rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--rs); padding: .6rem .8rem; }
+.paso-aplicado { border-left: 4px solid var(--green); }
+.paso-num { font-size: 1.1rem; font-weight: 700; color: var(--accent); min-width: 1.6rem; }
+.paso-cuerpo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem; }
+.paso-controles { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
+.paso-controles input[type=date] { width: auto; min-height: 32px; padding: .2rem .4rem; }
+.paso-controles select { width: auto; max-width: 100%; min-height: 32px; font-size: .82rem; padding: .2rem .4rem; }
+.btn-icono:disabled { opacity: .7; cursor: default; }
+
+/* ---------- Comparar versiones ---------- */
+.comparar-cols { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: .8rem; margin-bottom: .8rem; }
+.comparar-col { border: 1px solid var(--border); border-radius: var(--rs); padding: .6rem; font-size: .88rem; overflow-wrap: anywhere; }
+.comparar-previa:empty { display: none; }
+.comparar-fila { display: grid; grid-template-columns: 1fr auto; gap: .5rem; align-items: center; padding: .3rem 0; border-bottom: 1px solid var(--surface2); }
+.comparar-criterio { font-size: .88rem; }
+.comparar-marcas { display: flex; gap: .3rem; flex-wrap: wrap; }
+.comparar-marcas select { width: auto; min-height: 30px; font-size: .8rem; padding: .1rem .3rem; }
+@media (max-width: 860px) {
+  .comparar-cols { grid-template-columns: 1fr; }
+  .comparar-fila { grid-template-columns: 1fr; }
+}

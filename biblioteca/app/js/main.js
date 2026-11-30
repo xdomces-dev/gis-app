@@ -7,6 +7,7 @@ import { vistaRecurso } from './ui/recurso.js';
 import { vistaNuevo, vistaDerivar } from './ui/formularios.js';
 import { vistaTemas, vistaColecciones, vistaTiempo, vistaCriterios } from './ui/organizar.js';
 import { vistaRespaldo } from './ui/respaldo.js';
+import { vistaSecuencias, vistaSecuencia } from './ui/secuencias.js';
 import { toast } from './ui/comun.js';
 
 const app = document.getElementById('app');
@@ -22,10 +23,12 @@ const RUTAS = [
   { re: /^#\/tiempo$/, vista: vistaTiempo, nav: 'tiempo', reactiva: true },
   { re: /^#\/criterios$/, vista: vistaCriterios, nav: 'criterios', reactiva: true },
   { re: /^#\/respaldo$/, vista: vistaRespaldo, nav: 'respaldo', reactiva: true },
+  { re: /^#\/secuencias$/, vista: vistaSecuencias, nav: 'secuencias', reactiva: true },
+  { re: /^#\/s\/([\w-]+)$/, vista: (c, el, p, m) => vistaSecuencia(c, el, m[1]), nav: 'secuencias', reactiva: true },
 ];
 
 const NAV = [
-  ['catalogo', '#/', '📚', 'Catálogo'], ['nuevo', '#/nuevo', '＋', 'Agregar'], ['tiempo', '#/tiempo', '🗓️', 'Vista temporal'],
+  ['catalogo', '#/', '📚', 'Catálogo'], ['nuevo', '#/nuevo', '＋', 'Agregar'], ['tiempo', '#/tiempo', '🗓️', 'Vista temporal'], ['secuencias', '#/secuencias', '🔢', 'Secuencias'],
   ['temas', '#/temas', '🧭', 'Temas'], ['colecciones', '#/colecciones', '🗂️', 'Colecciones'], ['criterios', '#/criterios', '✦', 'Criterios'],
   ['respaldo', '#/respaldo', '💾', 'Respaldo'],
 ];

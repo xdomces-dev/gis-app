@@ -10,9 +10,9 @@ export function toast(texto, tipo = 'ok') {
   toast._t = setTimeout(() => { t.className = 'toast'; }, tipo === 'error' ? 6000 : 3000);
 }
 
-/** Ejecuta una acción y muestra el error si falla. */
+/** Ejecuta una acción y muestra el error si falla. Devuelve undefined solo si falló (true si no hubo resultado). */
 export async function intentar(fn, ok) {
-  try { const r = await fn(); if (ok) toast(ok); return r; }
+  try { const r = await fn(); if (ok) toast(ok); return r === undefined ? true : r; }
   catch (e) { console.error(e); toast(e.message || String(e), 'error'); return undefined; }
 }
 

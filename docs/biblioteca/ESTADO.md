@@ -1,14 +1,14 @@
 # Estado actual
 
 **Fase:** esqueleto y programación hechos por orden de César (2026-11-27). La app funciona en **modo local** (este navegador). **No** se ha activado la nube ni se han buscado archivos.
-**Última actualización:** 2026-11-27.
+**Última actualización:** 2026-11-30.
 
 ## Qué existe hoy
 
-- App en `biblioteca/` (ver `biblioteca/README.md`): catálogo, búsqueda y filtros cruzados, ficha mínima, versiones con estados y evidencia, elegir versión sin borrar, correcciones, adaptaciones y propuestas derivadas, usos en clase con fecha prevista/aplicada, vista temporal, temas (con los 140 de GIS), colecciones y proyectos, criterios versionados, respaldo ZIP que se abre sin la app, importación sin duplicados, vista previa aislada de HTML.
+- App en `biblioteca/` (ver `biblioteca/README.md`): catálogo, búsqueda y filtros cruzados, ficha mínima, versiones con estados y evidencia, elegir versión sin borrar, correcciones, adaptaciones y propuestas derivadas, usos en clase con fecha prevista/aplicada, vista temporal, temas (con los 140 de GIS), colecciones y proyectos, criterios versionados, respaldo ZIP que se abre sin la app, importación sin duplicados, vista previa aislada de HTML, **secuencias por ciclo** (clonar para otro ciclo y reordenar según diagnóstico sin tocar el historial), **comparar versiones** con tus criterios antes de elegir, y **buscar antes de crear**.
 - Herramientas para Claude Code: `inventario.mjs` (Fase 2, solo lectura) y `empaquetar.mjs` (publicación, ver `PUBLICACION.md`).
 - Reglas de Storage probadas en el emulador; propuesta de reglas de Firestore (no aplicada).
-- Pruebas: 27 unitarias, flujo completo en Chromium (escritorio y teléfono), modo nube contra emuladores.
+- Pruebas: 29 unitarias, flujo completo en Chromium (escritorio y teléfono), modo nube contra emuladores.
 
 ## Siguiente paso concreto
 
@@ -85,3 +85,18 @@ César: «Haz todo el esqueleto y planeación; ya luego buscamos los archivos; h
 - El proyecto real de Firebase (no se desplegó). CORS del bucket real. Rendimiento con miles de archivos reales.
 
 **Siguiente paso:** el que elija César en «Siguiente paso concreto».
+
+### Sesión 3 — 2026-11-30 (Claude Code, nube)
+
+César: «continúa». Se programó lo que no depende de sus decisiones pendientes.
+
+**Terminado**
+- Secuencias por ciclo (`#/secuencias`): pasos con recurso y versión, fecha prevista, subir/bajar, «aplicado» (registra el uso en clase con orden previsto y aplicado), cerrar ciclo (queda como historial) y clonar para el siguiente ciclo con diagnóstico; la copia muestra «antes n°» cuando un paso cambia de lugar.
+- Comparar versiones lado a lado (archivos, consigna, cambios, usos en clase, criterios vigentes) y elegir con motivo; la justificación queda como evidencia y como nota de decisión.
+- Buscar antes de crear: al escribir el título en «Agregar» aparecen recursos parecidos.
+- Corrección: varias ventanas (p. ej. «Editar ficha») no se cerraban al guardar.
+
+**Comprobado**
+- `npm test` 29/29; `tests/e2e.mjs` 17 comprobaciones (incluye las tres funciones nuevas y teléfono); `tests/nube/correr.sh` pasa.
+
+**Pendiente:** lo mismo que en «Siguiente paso concreto» (decisiones de César).
