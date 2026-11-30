@@ -197,9 +197,25 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.tarjeta').length === 2);
   paso('publicación por paquete: devuelve enlace y el reintento no duplica');
 
+  // Importar carpeta
+  const dirCarpeta = join(tmp, 'ciclo-2026-2027', 'Geografia');
+  mkdirSync(dirCarpeta, { recursive: true });
+  writeFileSync(join(dirCarpeta, 'Relieve.pptx'), 'pptx de prueba');
+  writeFileSync(join(dirCarpeta, 'Relieve.pdf'), 'pdf de prueba');
+  writeFileSync(join(dirCarpeta, '~$Relieve.pptx'), 'temporal');
+  await page.goto(base + '#/importar');
+  await page.locator('input[type=file]').setInputFiles(join(tmp, 'ciclo-2026-2027'));
+  await page.getByRole('heading', { name: 'Revisión antes de importar' }).waitFor();
+  await page.getByRole('button', { name: 'Importar 1 material(es)' }).click();
+  await page.getByText('Importación terminada: 1 material(es) nuevos.').waitFor();
+  await page.goto(base + '#/importar');
+  await page.locator('input[type=file]').setInputFiles(join(tmp, 'ciclo-2026-2027'));
+  await page.getByText('Ya en la biblioteca').waitFor();
+  paso('importar carpeta: agrupa .pptx + .pdf en un material, omite temporales y no duplica al repetir');
+
   // Teléfono
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const r of ['#/', '#/nuevo', '#/tiempo', '#/respaldo', '#/temas', '#/secuencias']) {
+  for (const r of ['#/', '#/nuevo', '#/tiempo', '#/respaldo', '#/temas', '#/secuencias', '#/importar']) {
     await page.goto(base + r);
     await page.waitForTimeout(250);
     const ancho = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);

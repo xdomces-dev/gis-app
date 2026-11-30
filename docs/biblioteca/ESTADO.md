@@ -114,3 +114,17 @@ César: «a otro proyecto en Firebase» (responde Q3) y «buscar archivos está 
 - `npm test` 30/30; `tests/e2e.mjs` pasa; `tests/nube/correr.sh`: reglas Storage 9/9, Firestore 9/9 y flujo en la nube.
 
 **Siguiente paso:** César crea el proyecto de Firebase (pasos en `biblioteca/README.md`) y pide las exportaciones de datos de Claude y ChatGPT.
+
+### Sesión 5 — 2026-11-30 (Claude Code, nube)
+
+César: «tú haz todo el proyecto; tienes todas las libertades». Luego: «si no quiero que sea de pago, ¿qué puedo hacer?».
+
+**Terminado**
+- «Importar carpeta» (`#/importar`): agrupa archivos del mismo material, omite temporales, evita duplicados por huella (también copias idénticas dentro de la carpeta) y no duplica al repetir.
+
+**Comprobado**
+- `npm test` 33/33; `tests/e2e.mjs` pasa (incluye importar carpeta).
+
+**No posible desde la sesión en la nube:** crear el proyecto de Firebase o activar facturación (sin credenciales de Google de César), leer sus equipos o sus conversaciones.
+
+**Pregunta abierta (Q5):** sin pago — propuesta: catálogo en Firebase Spark (gratis) + archivos en el Google Drive de César mediante la app (permiso `drive.file`). Alternativas: seguir en modo local, o Blaze dentro de la cuota sin costo. Esperando respuesta.

@@ -296,3 +296,8 @@ progress { width: 100%; margin-top: .6rem; accent-color: var(--accent); }
   .comparar-cols { grid-template-columns: 1fr; }
   .comparar-fila { grid-template-columns: 1fr; }
 }
+
+/* ---------- Importar carpeta ---------- */
+.lista-importar { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .4rem; }
+.lista-importar > li { background: var(--surface); border: 1px solid var(--border); border-radius: var(--rs); padding: .5rem .7rem; overflow-wrap: anywhere; }
+.lista-importar > li.grupo-ya_importado { opacity: .8; background: #f7f7f5; }

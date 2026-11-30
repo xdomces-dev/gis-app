@@ -18,6 +18,7 @@ Abrir <http://localhost:5180>. Los datos se guardan **solo en ese navegador** (I
 | Pantalla | Qué permite |
 |---|---|
 | Catálogo | Buscar en título, temas, archivos, consignas, notas y usos; filtros cruzados (tipo, formato, uso, grado, asignatura, campo, tema, colección, ciclo, escuela, estado de versión, por clasificar); miniaturas; seleccionar materiales para combinarlos |
+| Importar carpeta | Elegir una carpeta completa (Chrome/Edge de computadora): agrupa archivos del mismo material (p. ej. `.pptx` + `.pdf`), omite temporales, salta lo que ya está (por huella) y no duplica al repetir. Todo entra «pendiente de revisión» con tipo y etiquetas inferidos |
 | Agregar | Muestra materiales parecidos al escribir el título (buscar antes de crear); ficha mínima (solo el título es obligatorio), varios archivos y enlaces por versión con su rol (final, editable, miniatura…), aviso de duplicados por huella SHA-256 antes de guardar |
 | Ficha del recurso | Comparar versiones con tus criterios y elegir con motivo; datos con su procedencia (✓ confirmado por César / ? propuesto o inferido), versiones con estado y evidencia, elegir versión (la anterior queda «sustituida», nunca se borra), corregir o adaptar, vista previa, abrir, descargar, imprimir, usos en clase (fecha prevista ≠ aplicada ≠ fecha del archivo), notas y decisiones, propuestas derivadas |
 | Combinar | Propuesta **derivada**: recurso nuevo que guarda sus materiales de origen, la consigna de transformación y qué cambió |
@@ -61,7 +62,7 @@ biblioteca/
 
 ```bash
 cd biblioteca
-npm test                      # 30 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
+npm test                      # 33 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
 node tests/e2e.mjs            # flujo completo en Chromium (modo local), HTML aislado, teléfono 390 px
 bash tests/nube/correr.sh     # modo nube contra emuladores de Firebase (requiere Java): reglas de Firestore y Storage + flujo
 ```
