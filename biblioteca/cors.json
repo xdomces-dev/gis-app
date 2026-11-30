@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://PROYECTO_PENDIENTE.web.app", "https://PROYECTO_PENDIENTE.firebaseapp.com"],
+    "origin": ["https://biblioteca-pedagogica-5152b.web.app", "https://biblioteca-pedagogica-5152b.firebaseapp.com"],
     "method": ["GET"],
     "maxAgeSeconds": 3600
   }

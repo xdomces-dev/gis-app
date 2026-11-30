@@ -26,11 +26,12 @@ export const CONFIG = {
   firebase: {
     // Proyecto PROPIO de la biblioteca (no el de GIS). Copiar de Firebase Console ›
     // Configuración del proyecto › Tus apps › App web. Estos valores son públicos por diseño.
-    apiKey: 'PENDIENTE',
-    authDomain: 'PROYECTO_PENDIENTE.firebaseapp.com',
-    projectId: 'PROYECTO_PENDIENTE',
-    storageBucket: 'PROYECTO_PENDIENTE.firebasestorage.app',
-    appId: 'PENDIENTE',
+    apiKey: 'AIzaSyBc3_9An3Z3snegefmjupxDqENqxaicJVE',
+    authDomain: 'biblioteca-pedagogica-5152b.firebaseapp.com',
+    projectId: 'biblioteca-pedagogica-5152b',
+    storageBucket: 'biblioteca-pedagogica-5152b.firebasestorage.app',
+    messagingSenderId: '681629260053',
+    appId: '1:681629260053:web:e16cb49dc6922414d5b11c',
   },
   // Tamaño máximo por archivo (debe coincidir con storage.rules).
   maxBytesArchivo: 200 * 1024 * 1024,
