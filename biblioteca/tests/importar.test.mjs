@@ -59,3 +59,21 @@ test('grupo parcial: sube solo lo nuevo y anota dónde estaba lo demás', async 
   assert.deepEqual(cat.archivosDelRecurso(nuevo.id).map(a => a.nombre), ['Mexicas.pptx']);
   assert.match(cat.notasDe('recurso', nuevo.id)[0].texto, /Ya existía/);
 });
+
+test('sugiere no importar trámites y datos de alumnos (desmarcados, César decide)', async () => {
+  const { sugerenciaExcluir } = await import('../app/js/importar-carpeta.js');
+  assert.equal(sugerenciaExcluir('2026-2027/Direccion/Oficio_comision.docx'), 'trámite administrativo');
+  assert.equal(sugerenciaExcluir('2026-2027/Lista de asistencia 2A.xlsx'), 'datos de alumnos');
+  assert.equal(sugerenciaExcluir('2026-2027/CTE/Minuta octubre.pdf'), 'trámite administrativo');
+  assert.equal(sugerenciaExcluir('2026-2027/Calificaciones_P1.xlsx'), 'datos de alumnos');
+  assert.equal(sugerenciaExcluir('2026-2027/Historia/Mexicas.pptx'), '');
+  assert.equal(sugerenciaExcluir('2026-2027/Planeacion/Planeacion semana 3.docx'), '', 'una planeación es material pedagógico');
+  assert.equal(sugerenciaExcluir('2026-2027/Ciencias/Actividad celula.pdf'), '', '«actividad» no es «acta»');
+  const { grupos } = agruparArchivos([f('X/Oficio comision.pdf', 'a'), f('X/Juego fracciones.html', 'b')]);
+  assert.equal(grupos.find(g => g.titulo === 'Oficio comision').incluir, false);
+  assert.equal(grupos.find(g => g.titulo === 'Juego fracciones').incluir, undefined);
+  const cat = crearCatalogo(crearAlmacenMemoria()); await cat.cargar();
+  await revisarGrupos(cat, grupos);
+  const res = await importarGrupos(cat, grupos);
+  assert.deepEqual(res.creados.map(c => c.titulo), ['Juego fracciones']);
+});

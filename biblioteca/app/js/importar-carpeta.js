@@ -16,6 +16,19 @@ export function esDudoso(nombre, tamano) {
   return tamano === 0 || DUDOSOS.some(re => re.test(nombre)) || nombre.startsWith('.');
 }
 
+// Sugerencias para NO importar (César decide; solo se desmarcan en la revisión).
+// Se buscan en el nombre del archivo y de sus carpetas, sin acentos ni mayúsculas.
+export const PATRONES_EXCLUIR = [
+  ['datos de alumnos', /\b(lista(s)? de (asistencia|alumnos)|asistencia|calificaciones|boleta(s)?|curp|expediente(s)?|inscripcion(es)?|reinscripcion|datos (personales|de alumnos)|tutores|padres de familia|directorio|kardex|historial academico|certificado(s)?|nee|usaer|ficha (medica|de identificacion)|evidencias? de alumnos)\b/],
+  ['trámite administrativo', /\b(oficio(s)?|acta(s)?|minuta(s)?|constancia(s)?|solicitud(es)?|formato(s)? (oficial|sep)|siged|sisep|siae|estadistica 911|911|plantilla de personal|nomina|incidencia(s)?|permiso(s)?|justificante(s)?|recibo(s)?|factura(s)?|comprobante(s)?|inventario|reporte (mensual|administrativo)|informe (de )?(supervision|direccion)|ruta de mejora|pemc|consejo tecnico|cte|carta compromiso|carta bajo protesta|curriculum|cv)\b/],
+];
+
+export function sugerenciaExcluir(ruta) {
+  const t = normalizar(ruta).replace(/[_\-.]+/g, ' ');
+  for (const [motivo, re] of PATRONES_EXCLUIR) if (re.test(t)) return motivo;
+  return '';
+}
+
 const TIPO_POR_CATEGORIA = { presentacion: 'presentacion', html: 'actividad_interactiva', video: 'video', imagen: 'imagen' };
 
 function base(nombre) {
@@ -50,6 +63,8 @@ export function agruparArchivos(archivos) {
         : (c === 'imagen' && hayOtro ? 'miniatura' : 'final');
     }
     const principal = g.archivos.find(a => a.rol === 'final') || g.archivos[0];
+    g.sugerencia = sugerenciaExcluir(g.clave + ' ' + g.archivos.map(a => a.ruta).join(' '));
+    if (g.sugerencia) g.incluir = false;
     g.tipo = TIPO_POR_CATEGORIA[categoriaFormato(principal)] || (g.archivos.some(a => categoriaFormato(a) === 'presentacion') ? 'presentacion' : '');
   }
   return { grupos: [...grupos.values()].sort((a, b) => a.clave.localeCompare(b.clave, 'es')), omitidos };

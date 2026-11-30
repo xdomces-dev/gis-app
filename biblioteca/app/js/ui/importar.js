@@ -44,6 +44,7 @@ export function vistaImportar(cat, contenedor) {
       h('div', { class: 'bloque' },
         h('h2', {}, 'Revisión antes de importar'),
         h('p', {}, `${estado.grupos.length} material(es) encontrados: ${nuevos.length} nuevos o con archivos nuevos, ${ya} ya estaban en la biblioteca. ${estado.omitidos.length} archivo(s) omitidos (temporales, vacíos o del sistema).`),
+        estado.grupos.some(g => g.sugerencia && g.estado !== 'ya_importado') ? h('p', { class: 'aviso-mini' }, `${estado.grupos.filter(g => g.sugerencia && g.estado !== 'ya_importado').length} material(es) parecen trámites administrativos o tienen datos de alumnos: quedaron desmarcados. Revísalos; si alguno sí es material de clase, márcalo.`) : null,
         h('p', { class: 'tenue' }, 'Se agrupan por carpeta y nombre: «Tema.pptx» y «Tema.pdf» quedan en un mismo material. Tipo y etiquetas se deducen y quedan como «inferidos» hasta que los confirmes. Todo entra como «pendiente de revisión».'),
         h('div', { class: 'fila-botones izq' }, btn, h('button', { class: 'btn', type: 'button', onclick: () => { estado = null; vistaImportar(cat, contenedor); } }, 'Cancelar'))),
       h('ul', { class: 'lista-importar' }, estado.grupos.map(g => {
@@ -52,6 +53,7 @@ export function vistaImportar(cat, contenedor) {
         return h('li', { class: 'grupo-' + g.estado },
           h('label', { class: 'casilla' }, casilla, h('strong', {}, g.titulo)),
           g.estado === 'ya_importado' ? chip('Ya en la biblioteca', 'chip-uso') : g.estado === 'parcial' ? chip('Algunos archivos ya estaban', 'chip-pendiente') : null,
+          g.sugerencia && g.estado !== 'ya_importado' ? chip('¿' + g.sugerencia + '? desmarcado', 'chip-pendiente') : null,
           g.tipo ? chip(TIPOS_RECURSO[g.tipo], 'chip-tipo') : null,
           h('small', { class: 'tenue' }, ' ' + (g.carpeta || '(raíz)')),
           h('ul', { class: 'lista-compacta' }, g.archivos.map(a => h('li', {}, a.nombre, h('small', { class: 'tenue' }, ` · ${ROLES_ARCHIVO[a.rol]} · ${fmtBytes(a.tamano)}`),
