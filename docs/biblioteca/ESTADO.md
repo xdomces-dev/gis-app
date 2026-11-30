@@ -163,3 +163,11 @@ César: «esto último está complicado» (publicar + enviar UID + volver a publ
 **Comprobado:** `npm test` 36/36; emuladores: reglas de Firestore 14/14 (reclamar, no re-reclamar, no cambiar dueño, aislamiento), flujos Storage y Drive.
 
 **Siguiente paso:** en su computadora, César abre Claude Code en `gis-app` y dice «publica la biblioteca»; luego entra con Google en https://biblioteca-pedagogica-5152b.web.app.
+
+### Sesión 9 — 2026-11-30
+
+**Hecho por César en Leviatan (con Claude Code local):** publicó la biblioteca (`firebase deploy --only firestore:rules,hosting`) y entró con Google. Comprobado desde la nube: https://biblioteca-pedagogica-5152b.web.app responde 200. Su cuenta quedó como dueña.
+
+**Pendiente de comprobar con uso real:** subir un material (archivo a Drive), verlo, descargarlo y recargar.
+
+**Siguiente paso:** prueba real con un material; luego «Importar carpeta» con la carpeta 2026–2027 (Fase 2/5).
