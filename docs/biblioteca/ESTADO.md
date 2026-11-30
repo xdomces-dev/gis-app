@@ -145,3 +145,9 @@ César: «voy a pagar… son 17 pesos el mes… en Drive… ya tengo almacenamie
 **No comprobado:** Google Drive real y «Entrar con Google» real (requieren el proyecto y el ID de cliente de César).
 
 **Siguiente paso:** César crea el proyecto (pasos en `biblioteca/README.md › Activar la nube`) y envía `firebaseConfig`, ID de cliente web e ID del proyecto.
+
+### Sesión 7 — 2026-11-30
+
+César creó el proyecto `biblioteca-pedagogica-5152b` (Firestore Standard, Google como método de acceso) y envió `firebaseConfig` y el ID de cliente web. La app quedó configurada (`backend: 'firebase'`, `archivos: 'drive'`).
+
+**Siguiente paso:** César publica desde su computadora (`firebase deploy --only firestore:rules,hosting` en `biblioteca/`), entra con Google y envía el UID que muestra la pantalla «Sin permiso» para cerrar el acceso a su cuenta.

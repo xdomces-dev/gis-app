@@ -1,8 +1,8 @@
 // Configuración de la biblioteca.
 //
 // backend:
-//   'local'    → datos en este navegador (IndexedDB). No usa servicios en la nube. ES EL VALOR ACTUAL.
-//   'firebase' → Firebase Auth + Firestore + Storage en el PROYECTO PROPIO de la biblioteca
+//   'local'    → datos en este navegador (IndexedDB). No usa servicios en la nube (pruebas: ?backend=local).
+//   'firebase' → VALOR ACTUAL. Firebase Auth + Firestore en el PROYECTO PROPIO de la biblioteca
 //                (separado de GIS, D-15). Activarlo cuando exista ese proyecto y César lo autorice
 //                (Storage exige el plan Blaze; ver biblioteca/README.md › Activar la nube).
 //
@@ -13,7 +13,7 @@
 // claves privadas, cuentas de servicio ni claves de IA.
 
 export const CONFIG = {
-  backend: 'local',
+  backend: 'firebase',
   OWNER_UID: '',
   // Dónde van los archivos en modo nube: 'drive' (Google Drive de César, D-17; Firebase gratis)
   // o 'storage' (Cloud Storage for Firebase, requiere plan Blaze).
@@ -21,7 +21,7 @@ export const CONFIG = {
   google: {
     // Google Cloud Console › APIs y servicios › Credenciales › ID de cliente de OAuth (aplicación web).
     // Es público por diseño. Ver biblioteca/README.md › Activar la nube.
-    clientId: 'PENDIENTE.apps.googleusercontent.com',
+    clientId: '681629260053-nat8hgj4c7mvmki21nff31unad0keeth.apps.googleusercontent.com',
   },
   firebase: {
     // Proyecto PROPIO de la biblioteca (no el de GIS). Copiar de Firebase Console ›
