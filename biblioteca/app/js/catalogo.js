@@ -5,7 +5,7 @@ import { sha256, ahoraISO, hoyISO, nuevoId } from './util.js';
 import {
   COLECCIONES, crearRecurso, cambiosFicha, crearVersion, crearArchivo, rutaArchivo, siguienteNumero,
   elegirVersion, recomendarVersion, crearContexto, crearTema, crearColeccion, crearNota, estadoPermitido,
-  RELACIONES, VERSION_MODELO, crearSecuencia, clonarSecuencia, moverPaso, nuevoPaso,
+  RELACIONES, VERSION_MODELO, normalizarRegistro, crearSecuencia, clonarSecuencia, moverPaso, nuevoPaso,
 } from './modelo.js';
 import { duplicadosDe } from './busqueda.js';
 import { CRITERIOS_INICIALES } from './datos/criterios.js';
@@ -93,7 +93,7 @@ export function crearCatalogo(almacen) {
     alCambiar(f) { oyentes.add(f); return () => oyentes.delete(f); },
 
     async cargar() {
-      for (const c of COLECCIONES) datos[c] = await almacen.listar(c);
+      for (const c of COLECCIONES) datos[c] = (await almacen.listar(c)).filter(o => o && o.id).map(o => normalizarRegistro(c, o));
       if (datos.criterios.length === 0) {
         for (const cr of CRITERIOS_INICIALES) await guardar('criterios', { ...cr });
       }

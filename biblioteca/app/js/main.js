@@ -80,7 +80,7 @@ function pantallaLogin(almacen, error) {
     const msg = h('p', { class: 'error', role: 'alert' }, error || '');
     const form = h('form', { class: 'login' },
       h('div', { class: 'marca marca-login' }, h('span', { 'aria-hidden': 'true' }, '📚'), h('span', {}, 'Biblioteca', h('small', {}, 'Pedagógica'))),
-      h('p', {}, 'Biblioteca privada. Entra con tu cuenta de GIS.'),
+      h('p', {}, 'Biblioteca privada. Entra con tu cuenta de la biblioteca.'),
       h('label', { class: 'campo' }, h('span', { class: 'campo-etq' }, 'Correo'), h('input', { type: 'email', name: 'correo', required: true, autocomplete: 'username' })),
       h('label', { class: 'campo' }, h('span', { class: 'campo-etq' }, 'Contraseña'), h('input', { type: 'password', name: 'contrasena', required: true, autocomplete: 'current-password' })),
       msg,
@@ -95,9 +95,12 @@ function pantallaLogin(almacen, error) {
   });
 }
 
+let almacenActual = null;
+
 async function arrancar() {
   app.replaceChildren(h('p', { class: 'cargando' }, 'Abriendo la biblioteca…'));
   const almacen = await elegirAlmacen();
+  almacenActual = almacen;
   let usuario = null, error = '';
   try { usuario = await almacen.iniciar(); } catch (e) { error = e.message; }
   if (almacen.requiereLogin && !usuario) usuario = await pantallaLogin(almacen, error);
@@ -113,6 +116,9 @@ async function arrancar() {
 
 arrancar().catch(e => {
   console.error(e);
-  app.replaceChildren(h('div', { class: 'aviso' }, h('p', {}, 'No se pudo abrir la biblioteca.'), h('p', {}, e.message || String(e))));
-  toast(e.message || String(e), 'error');
+  const sinPermiso = /permission-denied|insufficient permissions|storage\/unauthorized/i.test((e.code || '') + ' ' + (e.message || ''));
+  const texto = sinPermiso ? 'Sin permiso: esta cuenta no tiene acceso a la biblioteca.' : (e.message || String(e));
+  app.replaceChildren(h('main', { class: 'pantalla-login' }, h('div', { class: 'login' },
+    h('p', {}, h('strong', {}, 'No se pudo abrir la biblioteca.')), h('p', { role: 'alert' }, texto),
+    almacenActual?.salir ? h('button', { class: 'btn btn-primario', type: 'button', onclick: async () => { await almacenActual.salir(); location.replace(location.pathname + location.search); } }, 'Salir') : null)));
 });

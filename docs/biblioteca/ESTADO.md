@@ -1,7 +1,7 @@
 # Estado actual
 
 **Fase:** esqueleto y programación hechos por orden de César (2026-11-27). La app funciona en **modo local** (este navegador). **No** se ha activado la nube ni se han buscado archivos.
-**Última actualización:** 2026-11-30.
+**Última actualización:** 2026-11-30 (tarde).
 
 ## Qué existe hoy
 
@@ -21,9 +21,9 @@ César elige uno:
 
 | ID | Pregunta | Bloquea |
 |---|---|---|
-| Q1 | **Respondida en parte (2026-11-27):** los materiales están en las computadoras; el inventario se hará con Claude Code local. **Falta:** rutas exactas y otras ubicaciones (Descargas, archivos de WhatsApp). | Fase 2 |
+| Q1 | **Respondida en parte:** los materiales están en la computadora, la laptop y las conversaciones de Claude y ChatGPT (2026-11-30). **Falta:** rutas exactas en cada equipo y las exportaciones de datos de Claude y ChatGPT. | Fase 2 |
 | Q2 | Los «niveles de gradualidad» no están en el código de GIS. ¿Dónde viven? (La app ya tiene un campo libre «Gradualidad o dificultad».) | Ajustar ese campo |
-| Q3 | ¿Biblioteca en el mismo proyecto Firebase de GIS (`docenteappd`) o en uno nuevo? ¿Activar Blaze (tarjeta, con alerta de presupuesto) para Storage? | Uso en la nube y en el teléfono |
+| Q3 | **Respondida (2026-11-30):** proyecto de Firebase **propio** (D-15). **Falta:** que César lo cree y active Blaze (pasos en `biblioteca/README.md`). | Uso en la nube y en el teléfono |
 | Q4 | **Respondida (2026-11-27):** inventario en un **repo privado nuevo**. **Falta:** que César lo cree. | Fase 2 |
 
 ## Bloqueos
@@ -100,3 +100,17 @@ César: «continúa». Se programó lo que no depende de sus decisiones pendient
 - `npm test` 29/29; `tests/e2e.mjs` 17 comprobaciones (incluye las tres funciones nuevas y teléfono); `tests/nube/correr.sh` pasa.
 
 **Pendiente:** lo mismo que en «Siguiente paso concreto» (decisiones de César).
+
+### Sesión 4 — 2026-11-30 (Claude Code, nube)
+
+César: «a otro proyecto en Firebase» (responde Q3) y «buscar archivos está en la memoria de Claude-ChatGPT y en mi computadora y laptop».
+
+**Terminado**
+- Configuración preparada para un proyecto propio: `config.js` con valores PENDIENTE, `.firebaserc` sin el proyecto de GIS, `firestore.rules` propias (solo César, solo `bib_*`, sin borrar), `firebase.json` con Firestore + Storage + Hosting, pasos de activación en `biblioteca/README.md`.
+- La app avisa «Sin permiso» cuando una cuenta ajena entra y ofrece «Salir»; tolera registros incompletos.
+- Fuentes actualizadas (`FUENTES.md`, D-16).
+
+**Comprobado**
+- `npm test` 30/30; `tests/e2e.mjs` pasa; `tests/nube/correr.sh`: reglas Storage 9/9, Firestore 9/9 y flujo en la nube.
+
+**Siguiente paso:** César crea el proyecto de Firebase (pasos en `biblioteca/README.md`) y pide las exportaciones de datos de Claude y ChatGPT.

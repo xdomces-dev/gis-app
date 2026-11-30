@@ -53,8 +53,7 @@ biblioteca/
     inventario.mjs        inventario de SOLO LECTURA de carpetas (Fase 2)
     empaquetar.mjs        crea paquetes de publicación (ver docs/biblioteca/PUBLICACION.md)
   tests/                  pruebas (node:test), e2e en Chromium, pruebas en la nube con emuladores
-  storage.rules           reglas de Storage (UID_DE_CESAR por reemplazar)
-  firestore-biblioteca.rules  PROPUESTA de reglas de Firestore (no aplicada)
+  firestore.rules, storage.rules   reglas del proyecto propio (UID_DE_CESAR por reemplazar), probadas en emulador
   firebase.json, .firebaserc, cors.json
 ```
 
@@ -62,9 +61,9 @@ biblioteca/
 
 ```bash
 cd biblioteca
-npm test                      # 29 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
+npm test                      # 30 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
 node tests/e2e.mjs            # flujo completo en Chromium (modo local), HTML aislado, teléfono 390 px
-bash tests/nube/correr.sh     # modo nube contra emuladores de Firebase (requiere Java); reglas de Storage + flujo
+bash tests/nube/correr.sh     # modo nube contra emuladores de Firebase (requiere Java): reglas de Firestore y Storage + flujo
 ```
 
 ## Herramientas para Claude Code
@@ -77,15 +76,32 @@ node herramientas/inventario.mjs --raiz "D:\Escuela\2026-2027" --salida "C:\bibl
 node herramientas/empaquetar.mjs --titulo "Juego del cuerpo humano" --tipo juego --grados 1 --salida ./paquetes juego.html portada.png:miniatura
 ```
 
-## Activar la nube (NO hecho; requiere autorización de César)
+## Activar la nube (proyecto propio, D-15) — NO hecho todavía
 
-Decisiones pendientes: Q3 (mismo proyecto `docenteappd` o uno nuevo) y P-04 (plan Blaze para Storage). Pasos, cuando se autoricen:
+La biblioteca va en **su propio proyecto de Firebase**, separado de GIS: costos, cuentas y datos separados.
+Ese proyecto tiene sus propias cuentas: tu usuario de GIS **no** existe ahí; se crea uno nuevo.
 
-1. Activar Blaze con alerta de presupuesto; crear o verificar el bucket (región con cuota sin costo: `us-central1`, `us-east1` o `us-west1`).
-2. Reemplazar `UID_DE_CESAR` en `storage.rules` y poner el mismo UID en `app/js/config.js` (`OWNER_UID`).
-3. Crear el sitio de Hosting (`firebase hosting:sites:create <nombre>`) y ponerlo en `firebase.json` (`SITIO_PENDIENTE`).
-4. Poner ese dominio en `cors.json` y aplicarlo: `gsutil cors set cors.json gs://<bucket>` (lo necesitan la vista previa de HTML, la descarga y el respaldo).
-5. Cambiar `backend` a `'firebase'` en `app/js/config.js`.
-6. Desde `biblioteca/`: `firebase deploy --only storage,hosting` (después de `git push`, como indica CLAUDE.md).
-7. Opcional: aplicar `firestore-biblioteca.rules` (toca las reglas de GIS; probar con el emulador antes).
-8. Pasar los datos del modo local: Respaldo › ZIP en modo local → Importar en modo nube.
+**Lo hace César** (en <https://console.firebase.google.com>, con su cuenta de Google):
+
+1. *Agregar proyecto* (p. ej. «biblioteca-pedagogica»). Google Analytics no hace falta.
+2. *Authentication › Comenzar › Correo electrónico/contraseña* (activar). En *Usuarios › Agregar usuario*, crear su cuenta y **copiar el UID**.
+3. *Firestore Database › Crear base de datos*, en modo producción.
+4. Cambiar al plan **Blaze** (pide tarjeta) y crear una **alerta de presupuesto** en Google Cloud. La alerta avisa por correo, pero no detiene el gasto.
+5. *Storage › Comenzar*, en una región con cuota sin costo: `us-central1`, `us-east1` o `us-west1`.
+6. *Configuración del proyecto › Tus apps › Web (</>)*: registrar la app y copiar el bloque `firebaseConfig`.
+7. Enviar a Claude: el `firebaseConfig`, el ID del proyecto y el UID. **Nunca la contraseña.**
+
+**Lo hace Claude** con esos datos: llenar `app/js/config.js` (`backend: 'firebase'`, `OWNER_UID`), poner el UID en `firestore.rules` y `storage.rules`, el ID en `.firebaserc` y el dominio en `cors.json`, y volver a correr las pruebas.
+
+**Despliegue** (en la computadora de César, después de `git push`):
+
+```bash
+cd biblioteca
+firebase login                                    # una vez
+firebase deploy --only firestore:rules,storage,hosting
+```
+
+**CORS del bucket** (necesario para vista previa de HTML, descarga y respaldo): en la consola de Google Cloud abrir *Cloud Shell*, subir `cors.json` y ejecutar
+`gcloud storage buckets update gs://<ID>.firebasestorage.app --cors-file=cors.json`.
+
+**Pasar los datos del modo local**: Respaldo › ZIP en modo local → abrir la app en la nube → Respaldo › Importar.

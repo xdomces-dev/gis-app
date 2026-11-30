@@ -20,6 +20,6 @@ const casos = [
   ['César NO escribe fuera de biblioteca/', () => assertFails(uploadBytes(ref(cesar, 'otra/cesar123/x.pdf'), b))],
 ];
 let fallas = 0;
-for (const [n, f] of casos) { try { await f(); console.log('✓', n); } catch (e) { fallas++; console.log('✗', n, e.message); } }
+for (const [n, f] of casos) { try { await f(); console.log('✓ storage:', n); } catch (e) { fallas++; console.log('✗ storage:', n, e.message); } }
 await env.cleanup();
 process.exit(fallas ? 1 : 0);

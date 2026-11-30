@@ -13,7 +13,12 @@ export function toast(texto, tipo = 'ok') {
 /** Ejecuta una acción y muestra el error si falla. Devuelve undefined solo si falló (true si no hubo resultado). */
 export async function intentar(fn, ok) {
   try { const r = await fn(); if (ok) toast(ok); return r === undefined ? true : r; }
-  catch (e) { console.error(e); toast(e.message || String(e), 'error'); return undefined; }
+  catch (e) {
+    console.error(e);
+    const sinPermiso = /permission-denied|storage\/unauthorized|insufficient permissions/i.test((e.code || '') + ' ' + (e.message || ''));
+    toast(sinPermiso ? 'Sin permiso: esta cuenta no tiene acceso a la biblioteca.' : (e.message || String(e)), 'error');
+    return undefined;
+  }
 }
 
 export function modal(titulo, contenido, { ancho = false } = {}) {

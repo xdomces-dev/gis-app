@@ -1,0 +1,28 @@
+rules_version = '2';
+
+// Reglas de Firestore del PROYECTO PROPIO de la biblioteca (separado de GIS, decisión D-15).
+// ANTES DE DESPLEGAR: reemplazar UID_DE_CESAR por el UID de la cuenta de César en ESE proyecto
+// (Firebase Console › Authentication › Usuarios). El UID no es secreto.
+//
+// - Solo la cuenta de César lee y escribe, y solo en users/{su uid}/bib_*.
+// - Ningún registro se borra (la biblioteca archiva, no elimina).
+// - El id guardado dentro del documento debe coincidir con el id del documento.
+// - Todo lo demás de la base queda cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function esCesar(uid) {
+      return request.auth != null && request.auth.uid == uid && uid == 'UID_DE_CESAR';
+    }
+
+    match /users/{uid}/{coleccion}/{docId} {
+      allow read: if esCesar(uid) && coleccion.matches('bib_.*');
+      allow create, update: if esCesar(uid) && coleccion.matches('bib_.*')
+        && request.resource.data.id == docId;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

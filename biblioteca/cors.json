@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://SITIO_PENDIENTE.web.app"],
+    "origin": ["https://PROYECTO_PENDIENTE.web.app", "https://PROYECTO_PENDIENTE.firebaseapp.com"],
     "method": ["GET"],
     "maxAgeSeconds": 3600
   }

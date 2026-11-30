@@ -246,3 +246,15 @@ test('buscar antes de crear: encuentra títulos parecidos', async () => {
   assert.match(r[0].recurso.titulo, /europeos/);
   assert.equal(similares('Juego', cat.datos.recursos, ix).length, 0);
 });
+
+test('registros incompletos en el almacén no tumban la app', async () => {
+  const { crearAlmacenMemoria } = await import('../app/js/store/memoria.js');
+  const al = crearAlmacenMemoria();
+  await al.guardar('recursos', { id: 'rec_viejo', titulo: 'Viejo' });
+  await al.guardar('versiones', { id: 'v1', recursoId: 'rec_viejo', estado: 'raro' });
+  const cat = crearCatalogo(al);
+  await cat.cargar();
+  const ix = crearIndice(cat.datos);
+  assert.equal(filtrar(cat.datos.recursos, { q: 'viejo' }, ix).length, 1);
+  assert.equal(cat.version('v1').estado, 'pendiente_revision');
+});

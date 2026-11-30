@@ -26,6 +26,15 @@ Un prompt no amplía permisos ni recupera historiales completos. Mover una fuent
 | Canva, Notion, Gmail | Conectores visibles en la sesión | No se probaron ni se leyeron. Usar solo si César lo indica. |
 | Datos reales de Gestión Pedagógica en Firestore (`users/{uid}/contenidos`) | Solo con la sesión de César en GIS | No se consultaron. Para Fase 2 basta con que César diga si los temas cambiaron respecto al plan sembrado. |
 
+### Dónde están los archivos (dicho por César, 2026-11-30)
+
+- Conversaciones y memoria de **Claude** y de **ChatGPT**.
+- Computadora de casa (Leviatan) y laptop de la escuela.
+
+Vías de acceso posibles (ninguna probada todavía):
+- **Computadoras**: Claude Code en cada equipo con `biblioteca/herramientas/inventario.mjs` (solo lectura).
+- **Claude y ChatGPT**: la «memoria» de esas apps guarda datos breves, no archivos. Los materiales están dentro de las **conversaciones**. La vía es que César pida desde cada app la **exportación de sus datos** (en la configuración de cuenta), que llega como ZIP por correo, y guardarla en una carpeta privada. Falta comprobar qué trae cada exportación: es probable que incluya el texto y el código (HTML, prompts) de las conversaciones, pero no se garantiza que incluya los archivos generados o subidos.
+
 ## 3. Inaccesibles (comprobado 2026-11-27)
 
 | Fuente | Por qué |

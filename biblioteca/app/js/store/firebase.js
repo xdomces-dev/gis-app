@@ -23,6 +23,9 @@ export function crearAlmacenFirebase(config) {
 
     async cargarSDK() {
       if (fb) return;
+      if (!config.emuladores && /PENDIENTE/.test(JSON.stringify(config.firebase))) {
+        throw new Error('Falta la configuración del proyecto de Firebase de la biblioteca en app/js/config.js (ver biblioteca/README.md › Activar la nube).');
+      }
       const [app, au, fs, st] = await Promise.all([
         import(`${SDK}/firebase-app.js`), import(`${SDK}/firebase-auth.js`),
         import(`${SDK}/firebase-firestore.js`), import(`${SDK}/firebase-storage.js`),

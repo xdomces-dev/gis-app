@@ -41,14 +41,8 @@ try {
   await page.locator('input[name=correo]').fill('otro@prueba.local');
   await page.locator('input[name=contrasena]').fill('prueba123');
   await page.getByRole('button', { name: 'Entrar' }).click();
-  await page.getByText('Tu biblioteca está vacía').waitFor({ timeout: 30000 });
-  await page.goto(base + '#/nuevo');
-  await page.locator('input[name=titulo]').fill('Intento de otra cuenta');
-  await page.locator('.zona-archivos input[type=file]').setInputFiles(join(tmp, 'rubrica.txt'));
-  await page.getByRole('button', { name: 'Guardar en la biblioteca' }).click();
-  await page.waitForURL(/#\/r\//);
-  await page.getByText(/fallaron: rubrica\.txt/).waitFor();
-  paso('otra cuenta: las reglas de Storage rechazan el archivo y la app informa qué falló');
+  await page.getByText('Sin permiso: esta cuenta no tiene acceso a la biblioteca.').waitFor({ timeout: 30000 });
+  paso('otra cuenta: las reglas no la dejan ni abrir la biblioteca, y la app lo dice claro');
   await page.getByRole('button', { name: 'Salir' }).click();
 
   await page.locator('input[name=correo]').fill('cesar@prueba.local');

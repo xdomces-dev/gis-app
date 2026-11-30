@@ -406,3 +406,22 @@ export function moverPaso(pasos, pasoId, delta) {
   copia.splice(j, 0, p);
   return copia;
 }
+
+/**
+ * Completa campos faltantes de registros leídos del almacén (versiones anteriores del modelo,
+ * restauraciones parciales o ediciones a mano) para que la app no se caiga con datos incompletos.
+ */
+export function normalizarRegistro(coleccion, o) {
+  const lista = (v) => (Array.isArray(v) ? v : []);
+  if (coleccion === 'recursos') {
+    return { ...o, titulo: String(o.titulo || '(sin título)'), usos: lista(o.usos), grados: lista(o.grados), asignaturas: lista(o.asignaturas),
+      camposFormativos: lista(o.camposFormativos), temaIds: lista(o.temaIds), coleccionIds: lista(o.coleccionIds), modalidades: lista(o.modalidades),
+      etiquetas: lista(o.etiquetas), procedencia: o.procedencia || {}, descripcion: o.descripcion || '', gradualidad: o.gradualidad || '', tipoRecurso: o.tipoRecurso || '' };
+  }
+  if (coleccion === 'versiones') return { ...o, origenVersionIds: lista(o.origenVersionIds), evidenciasEstado: lista(o.evidenciasEstado), estado: ESTADOS_VERSION[o.estado] ? o.estado : 'pendiente_revision', relacion: RELACIONES[o.relacion] ? o.relacion : 'original', numero: o.numero || 1 };
+  if (coleccion === 'contextos') return { ...o, grados: lista(o.grados) };
+  if (coleccion === 'colecciones') return { ...o, ciclos: lista(o.ciclos), nombre: String(o.nombre || '(sin nombre)') };
+  if (coleccion === 'temas') return { ...o, nombre: String(o.nombre || '(sin nombre)') };
+  if (coleccion === 'secuencias') return { ...o, pasos: lista(o.pasos), grados: lista(o.grados) };
+  return o;
+}
