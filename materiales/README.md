@@ -5,6 +5,7 @@ Páginas sueltas para el aula, independientes de la app GIS (no se publican con 
 | Carpeta | Qué es | Cómo se usa |
 |---|---|---|
 | `duelo-teocalli/` | Concurso «100 estudiantes dijeron · Duelo Teocalli» para proyectar. Lo controla solo el docente. | Descargar `index.html` y abrirlo con doble clic en Chrome o Edge. Funciona sin internet. |
+| `english-verbs/` | Concurso «100 Estudiantes · English Verbs Challenge»: 30 verbos en 4 rondas, por turnos entre dos equipos, con temporizador, robo y 4 opciones de colores opcionales. Lo controla solo el docente. | Descargar `index.html` y abrirlo con doble clic. Funciona sin internet. Teclas: Espacio, A, R, C, X, B, V, N, Z. |
 | `cuadernillo-colon/` | Examen en video «La llegada de los europeos a América» (Historia). Una sola entrega por teléfono. | Publicar `index.html` en Netlify y compartir el enlace por WhatsApp. |
 
 ## Temas del concurso
