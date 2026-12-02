@@ -92,6 +92,8 @@ input,select{font:inherit}
 .badge.pts{background:var(--yellow);color:#2a0f5c}
 .qlabel{font-weight:800;color:#8fd3ff;font-size:clamp(16px,1.8vw,36px)}
 .qword{font-size:clamp(46px,7vw,140px);line-height:1;color:#fff;text-shadow:0 0 30px #7b3ff2,0 6px 0 #3a1780;letter-spacing:.02em;word-break:break-word}
+.qword.math{font-size:clamp(56px,8vw,160px);color:#fff;letter-spacing:.04em;text-shadow:0 0 30px #2f7bf6,0 6px 0 #3a1780}
+.opt .num{font-size:1.15em}
 .qword.small{font-size:clamp(36px,5vw,100px)}
 .qhint{font-weight:800;color:var(--muted);font-size:clamp(14px,1.4vw,28px)}
 .blanks{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap}
@@ -354,10 +356,14 @@ const TEMAS_EN = [
   {id:"verbos",    nombre:"Verbos",               en:"VERBS",         icono:"🏃", art:"un", uno:"verbo",     varios:"verbos",     items:VERBOS},
   {id:"adjetivos", nombre:"Adjetivos",            en:"ADJECTIVES",    icono:"😃", art:"un", uno:"adjetivo",  varios:"adjetivos",  items:ADJETIVOS},
   {id:"comida",    nombre:"Comida y bebida",      en:"FOOD & DRINKS", icono:"🍎", art:"un", uno:"alimento",  varios:"alimentos",  items:COMIDA},
-  {id:"cuerpo",    nombre:"Partes del cuerpo",    en:"BODY PARTS",    icono:"🧍", art:"una", uno:"parte del cuerpo", varios:"partes del cuerpo",   items:CUERPO}
+  {id:"cuerpo",    nombre:"Partes del cuerpo",    en:"BODY PARTS",    icono:"🧍", art:"una", uno:"parte del cuerpo", varios:"partes del cuerpo",   items:CUERPO},
+  /* Matemáticas: las operaciones se generan al azar en cada partida (ver buildMathPlan) */
+  {id:"mate",      nombre:"Matemáticas básicas",  en:"MATH",          titulo:"MATH CHALLENGE", icono:"🧮", art:"una", uno:"operación", varios:"operaciones", items:[], math:true}
 ];
+const tituloDe = t=> t.titulo || `ENGLISH ${t.en} CHALLENGE`;
 let TEMA = TEMAS_EN[0], ITEMS = VERBOS;
 function setTema(id){ TEMA = TEMAS_EN.find(t=>t.id===id) || TEMAS_EN[0]; ITEMS = TEMA.items; }
+const rondas = ()=> TEMA.math ? RONDAS_MATE : RONDAS;
 const cap = s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* Rondas: 10 + 10 + 5 + 5 = 30 palabras, sin repetir */
@@ -370,6 +376,17 @@ const RONDAS = [
    desc:()=>`Aparece ${TEMA.art} ${TEMA.uno} con letras faltantes y su significado. Deletreen la palabra completa.`},
   {nombre:"EL DESAFÍO FINAL",      sub:"Cinco retos que suben de nivel", pts:20, n:5,
    desc:()=>"Traducir, identificar y escribir. Cada acierto vale 20 puntos: ¡todavía se puede remontar!"}
+];
+/* Rondas de Matemáticas: 10 + 10 + 5 + 5 = 30 operaciones */
+const RONDAS_MATE = [
+  {nombre:"TABLAS DE MULTIPLICAR", pts:10, n:10,
+   desc:()=>"Aparece una multiplicación de las tablas del 2 al 10. Digan el resultado lo más rápido posible."},
+  {nombre:"SUMAS",                 pts:10, n:10,
+   desc:()=>"Sumas de dos y tres cifras, varias con «llevar». Pueden resolverlas en el pintarrón."},
+  {nombre:"RESTAS",                pts:15, n:5,
+   desc:()=>"Restas de dos y tres cifras con «pedir prestado». Revisen bien antes de contestar."},
+  {nombre:"EL DESAFÍO FINAL",      pts:20, n:5,
+   desc:()=>"Sumas y restas de tres cifras, el número que falta y operaciones combinadas: primero se resuelve el paréntesis. Cada acierto vale 20 puntos."}
 ];
 /* Tipos de pregunta del desafío final, de menor a mayor dificultad */
 const FINAL_TIPOS = ["esen","enes","comp","write","comphard"];
@@ -409,7 +426,57 @@ function turnText(t){ const i=G.teams[t].cur, n=playerName(t,i); return `PERSONA
    ARMADO DE LA PARTIDA (30 verbos sin repetir)
    =================================================================== */
 function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+/* 4 opciones numéricas: la correcta y 3 distractores cercanos, positivos y distintos */
+function numOpts(ans, extra){
+  const set=new Set([ans]);
+  shuffle([ans+1,ans-1,ans+10,ans-10,ans+2,...(extra||[])]).forEach(x=>{ if(set.size<4 && x>=0 && Number.isInteger(x)) set.add(x); });
+  for(let k=3; set.size<4; k++) set.add(ans+k);
+  return shuffle([...set]);
+}
+function mq(round, label, expr, ans, extra, steps){ return {math:true, round, label, expr, ans, opts:numOpts(ans,extra), steps:steps||""}; }
+function buildMathPlan(){
+  const plan=[], seen=new Set(), uniq=k=>{ if(seen.has(k)) return false; seen.add(k); return true; };
+  // Ronda 1: tablas del 2 al 10 (más peso a las del 6 al 9), sin repetir pareja
+  while(plan.length<10){
+    const a=Math.random()<.65?rnd(6,9):rnd(2,10), b=rnd(3,10);
+    if(!uniq("x"+Math.min(a,b)+"-"+Math.max(a,b))) continue;
+    plan.push(mq(0,"¿Cuánto es?",`${a} × ${b}`,a*b,[a*(b+1),(a+1)*b,a*(b-1)]));
+  }
+  // Ronda 2: sumas; 7 de dos cifras (5 con llevar) y 3 de tres + dos cifras con llevar
+  for(let i=0;plan.length<20;){
+    let a,b;
+    if(i<7){ a=rnd(23,89); b=rnd(17,79); if(i<5 && a%10+b%10<10) continue; }
+    else { a=rnd(105,480); b=rnd(26,95); if(a%10+b%10<10) continue; }
+    if(!uniq("s"+a+"+"+b)) continue;
+    plan.push(mq(1,"¿Cuánto es?",`${a} + ${b}`,a+b,[a+b-9,a+b+11]));
+    i++;
+  }
+  // Ronda 3: restas con pedir prestado; 3 de dos cifras y 2 de tres menos dos cifras
+  for(let i=0;plan.length<25;){
+    let a,b;
+    if(i<3){ a=rnd(52,98); b=rnd(17,a-12); } else { a=rnd(120,500); b=rnd(25,95); }
+    if(a%10>=b%10 || a-b<5) continue;
+    if(!uniq("r"+a+"-"+b)) continue;
+    plan.push(mq(2,"¿Cuánto es?",`${a} − ${b}`,a-b,[a-b+9,a-b-11]));
+    i++;
+  }
+  // Ronda 4: dificultad progresiva
+  let a,b,c;
+  do{ a=rnd(125,465); b=rnd(137,389); }while(a%10+b%10<10);
+  plan.push(mq(3,"¿Cuánto es?",`${a} + ${b}`,a+b,[a+b-100,a+b+100]));
+  do{ a=rnd(400,900); b=rnd(126,a-60); }while(a%10>=b%10);
+  plan.push(mq(3,"¿Cuánto es?",`${a} − ${b}`,a-b,[a-b+100,a-b-100]));
+  a=rnd(6,9); b=rnd(6,9);
+  plan.push(mq(3,"¿Qué número falta?",`${a} × ▢ = ${a*b}`,b,[b+1,b-1,b+2], `${a} × ${b} = ${a*b}`));
+  a=rnd(6,9); b=rnd(6,9); c=rnd(12,48);
+  plan.push(mq(3,"¿Cuánto es?",`(${a} × ${b}) + ${c}`,a*b+c,[a*b,a*(b+c),a*b+c+10], `${a} × ${b} = ${a*b}  →  ${a*b} + ${c} = ${a*b+c}`));
+  a=rnd(6,9); b=rnd(6,9); c=rnd(11,a*b-15);
+  plan.push(mq(3,"¿Cuánto es?",`(${a} × ${b}) − ${c}`,a*b-c,[a*b,a*b-c+10,a*b-c-10], `${a} × ${b} = ${a*b}  →  ${a*b} − ${c} = ${a*b-c}`));
+  return plan;
+}
 function buildPlan(){
+  if(TEMA.math) return buildMathPlan();
   const ids=shuffle([...ITEMS.keys()]);
   const largo=i=>ITEMS[i].en.length>=4;          // para completar solo palabras de 4+ letras
   const r3=ids.filter(largo).slice(0,5);
@@ -516,7 +583,7 @@ function toast(t){ document.querySelectorAll(".toast").forEach(x=>x.remove()); c
    ACCIONES DEL DOCENTE
    =================================================================== */
 const curQ=()=>G.plan[G.qi];
-const ptsNow=()=>RONDAS[curQ().round].pts;
+const ptsNow=()=>rondas()[curQ().round].pts;
 function startGame(){
   G.plan=buildPlan(); G.qi=0; G.q=newQState();
   G.teams.forEach(t=>{ t.score=0; t.correct=0; t.cur=0; });
@@ -577,7 +644,7 @@ function topBar(){
   const inGame=G.phase!=="setup";
   const q=inGame&&G.plan.length&&G.qi<G.plan.length?curQ():null;
   return `<header class="top">
-    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">ENGLISH ${esc(TEMA.en)} CHALLENGE${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(RONDAS[q.round].nombre)}`:""}</span></div>
+    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">${esc(tituloDe(TEMA))}${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(rondas()[q.round].nombre)}`:""}</span></div>
     <div class="tools">
       ${G.phase==="play"||G.phase==="intro"?`<button class="tool" id="bUndo" ${UNDO.length?"":"disabled"} title="Deshacer (Z)">↶ Deshacer</button>${G.phase==="play"?`<button class="tool" id="bPts">± Corregir puntos</button>`:""}`:""}
       <button class="tool" id="bSound">${G.sound?"🔊 Sonido":"🔇 Sin sonido"}</button>
@@ -594,13 +661,13 @@ function setupView(){
       <div class="p3">${[0,1,2].map(i=>`<input id="p${t}${i}" maxlength="20" value="${esc(tm.players[i])}" placeholder="Personaje ${i+1}" aria-label="Personaje ${i+1} del equipo ${t?"rojo":"azul"}">`).join("")}</div>
     </div>`; };
   return `<div class="screen">
-    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">ENGLISH ${esc(TEMA.en)} CHALLENGE</h2></div>
+    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">${esc(tituloDe(TEMA))}</h2></div>
     <div class="temas" role="radiogroup" aria-label="Tema del juego">${TEMAS_EN.map(t=>`<button class="tema ${t.id===TEMA.id?"on":""}" role="radio" aria-checked="${t.id===TEMA.id}" data-tema="${t.id}"><span class="ic">${t.icono}</span><b>${esc(t.nombre)}</b><small>${esc(t.en)} · 30</small></button>`).join("")}</div>
     <div class="setup">${card(0)}${card(1)}</div>
     <div class="opts-row">
       <label>⏱ Tiempo por pregunta
         <select id="tsec">${[10,15,20,30].map(s=>`<option value="${s}" ${G.timerSec===s?"selected":""}>${s} segundos</option>`).join("")}</select></label>
-      <label class="chk"><input type="checkbox" id="kah" ${G.kahoot?"checked":""}> Mostrar 4 opciones de colores en las traducciones</label>
+      <label class="chk"><input type="checkbox" id="kah" ${G.kahoot?"checked":""}> Mostrar 4 opciones de colores</label>
       <label class="chk"><input type="checkbox" id="snd" ${G.sound?"checked":""}> Sonidos</label>
     </div>
     <button class="big display" id="bStart">▶ COMENZAR</button>
@@ -608,7 +675,7 @@ function setupView(){
   </div>`;
 }
 function introView(){
-  const q=curQ(), R=RONDAS[q.round];
+  const q=curQ(), R=rondas()[q.round];
   return `<div class="screen rintro">
     <div class="rn display">RONDA ${q.round+1} DE 4</div>
     <div class="rt display">${esc(R.nombre)}</div>
@@ -629,8 +696,33 @@ function teamCard(t){
     <b class="pts num">${tm.score}</b>
   </div>`;
 }
+function verdictHTML(){
+  const r=G.q.result;
+  return r ? `<div class="verdict good">✔ ${esc(teamName(r.team))} ${r.steal?"¡robó!":"acertó"} +${r.pts}</div>`
+           : `<div class="verdict bad">Nadie acertó: no hay puntos</div>`;
+}
+function mathHTML(){
+  const P=curQ(), q=G.q, R=rondas()[P.round];
+  const k=G.plan.filter(x=>x.round===P.round).indexOf(P)+1;
+  const shapes=["▲","◆","●","■"];
+  const expr = q.revealed && P.expr.includes("▢") ? P.expr.replace("▢", String(P.ans)) : P.expr + (P.expr.includes("=")?"":" = ?");
+  const body = G.kahoot ? `<div class="opts">${P.opts.map((n,i)=>`<div class="opt k${i} ${q.revealed?(n===P.ans?"win":"dim"):""} display"><span class="sh">${shapes[i]}</span><span class="num">${n}</span></div>`).join("")}</div>` : "";
+  let ans="";
+  if(q.revealed){
+    ans = G.kahoot ? `<div class="answer slim">${P.steps?`<div class="alt">${esc(P.steps)}</div>`:""}${verdictHTML()}</div>`
+                   : `<div class="answer"><div class="a num">${P.ans}</div>${P.steps?`<div class="alt">${esc(P.steps)}</div>`:""}</div>${verdictHTML()}`;
+  }
+  return `<div class="qcard ${ui.enter?"enter":""}">
+    <div class="qmeta"><span class="badge">RONDA ${P.round+1} · ${esc(R.nombre)} · Pregunta ${k} de ${R.n}</span><span class="badge">Operación ${G.qi+1} de 30</span><span class="badge pts">${R.pts} PUNTOS</span></div>
+    <div class="qlabel">${esc(P.label)}</div>
+    <div class="qword num math">${esc(expr)}</div>
+    ${body}
+    ${ans}
+  </div>`;
+}
 function questionHTML(){
-  const P=curQ(), V=ITEMS[P.v], q=G.q, R=RONDAS[P.round];
+  if(curQ().math) return mathHTML();
+  const P=curQ(), V=ITEMS[P.v], q=G.q, R=rondas()[P.round];
   const nInRound=G.plan.filter(x=>x.round===P.round), k=nInRound.indexOf(P)+1;
   let label="", word="", body="", small=false;
   const kah=G.kahoot&&(P.type==="esen"||P.type==="enes");
@@ -785,7 +877,7 @@ function pointsModal(){
 
 /* ---------- inicio ---------- */
 (function init(){
-  TEMAS_EN.forEach(t=>{ if(t.items.length!==30) console.warn(`${t.nombre}: se esperaban 30 palabras y hay ${t.items.length}`); });
+  TEMAS_EN.forEach(t=>{ if(!t.math && t.items.length!==30) console.warn(`${t.nombre}: se esperaban 30 palabras y hay ${t.items.length}`); });
   const had=load();
   if(!G.tema) G.tema="verbos";
   setTema(G.tema);
