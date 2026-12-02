@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 Estudiantes · English Verbs Challenge</title>
+<title>100 Estudiantes · Retos VS</title>
 <style>
 :root{
   --night:#0b0a2e; --violet:#2a1670; --purple:#7b3ff2; --yellow:#ffd23f; --gold:#ffb300;
@@ -92,6 +92,8 @@ input,select{font:inherit}
 .badge.pts{background:var(--yellow);color:#2a0f5c}
 .qlabel{font-weight:800;color:#8fd3ff;font-size:clamp(16px,1.8vw,36px)}
 .qword{font-size:clamp(46px,7vw,140px);line-height:1;color:#fff;text-shadow:0 0 30px #7b3ff2,0 6px 0 #3a1780;letter-spacing:.02em;word-break:break-word}
+.qword.math{font-size:clamp(56px,8vw,160px);color:#fff;letter-spacing:.04em;text-shadow:0 0 30px #2f7bf6,0 6px 0 #3a1780}
+.opt .num{font-size:1.15em}
 .qword.small{font-size:clamp(36px,5vw,100px)}
 .qhint{font-weight:800;color:var(--muted);font-size:clamp(14px,1.4vw,28px)}
 .blanks{display:flex;gap:.8vw;justify-content:center;flex-wrap:wrap}
@@ -103,7 +105,7 @@ input,select{font:inherit}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:1vh 1vw}
 .opt{display:flex;align-items:center;gap:1vw;border-radius:14px;padding:1.1vh 1.2vw;color:#fff;font-size:clamp(20px,2.4vw,48px);text-align:left;box-shadow:inset 0 -6px 0 #0004;transition:opacity .4s,transform .4s}
 .opt .sh{font-size:.8em;width:1.4em;text-align:center}
-.opt.k0{background:var(--k1)} .opt.k1{background:var(--k2)} .opt.k2{background:var(--k3)} .opt.k3{background:var(--k4)}
+.opt.k0{background:var(--k1)} .opt.k1{background:var(--k2)} .opt.k2{background:var(--k3);color:#1a0f00} .opt.k3{background:var(--k4)}
 .opt.dim{opacity:.7;filter:grayscale(.8)}
 .opt.win{outline:6px solid #fff;transform:scale(1.03);animation:glow 1s ease-in-out infinite alternate}
 @keyframes glow{to{box-shadow:0 0 36px #fff}}
@@ -133,12 +135,27 @@ input,select{font:inherit}
 
 /* ---------- inicio / intro de ronda / final ---------- */
 .screen{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;overflow:auto}
-.hero h1{margin:0;font-size:clamp(44px,7.2vw,150px);line-height:.95;color:var(--yellow);
+.hero h1{margin:0;font-size:clamp(40px,5.6vw,120px);line-height:.95;color:var(--yellow);
   text-shadow:0 0 40px #ffb300aa,0 6px 0 #c2185b,0 12px 0 #4a0a8a}
 .hero h1 span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 .hero h1 span:nth-child(2){animation-delay:.2s}
 @keyframes bob{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-14px)}}
 .hero h2{margin:.6vh 0 0;font-size:clamp(18px,2.4vw,48px);color:#8fd3ff;letter-spacing:.18em;text-shadow:0 0 18px #2f7bf6}
+.temas{display:flex;gap:1.2vw;justify-content:center;flex-wrap:wrap;align-items:flex-end}
+.mgrupo{display:flex;flex-direction:column;align-items:center;gap:.4vh}
+.mgrupo .mt{font-weight:900;font-size:clamp(11px,.9vw,18px);color:#8fd3ff;letter-spacing:.08em}
+.mrow2{display:flex;gap:.5vw}
+.htema{margin-top:.4vh;font-weight:900;color:var(--yellow);font-size:clamp(14px,1.4vw,28px)}
+.ptile{display:inline-block;min-width:1.7em;padding:.05em .35em;border:.08em solid #fff;border-radius:.16em;background:#ffffff14;font-family:Georgia,"Times New Roman",serif;font-weight:700;box-shadow:0 0 30px #7b3ff2}
+.opt.sym{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.blanks span.sp{min-width:clamp(14px,1.6vw,32px);background:none;border:none}
+.tema{display:flex;flex-direction:column;align-items:center;gap:.2vh;min-width:7.5vw;border-radius:16px;padding:.6vh .8vw;color:#fff;
+  background:#ffffff14;border:3px solid #ffffff40;transition:transform .15s}
+.tema .ic{font-size:clamp(24px,2.4vw,48px);line-height:1}
+.tema b{font-size:clamp(13px,1.1vw,22px)} .tema small{font-weight:800;color:var(--muted);font-size:clamp(10px,.8vw,16px)}
+.tema:hover{transform:translateY(-3px);border-color:var(--yellow)}
+.tema.on{background:linear-gradient(180deg,#ffe98a,var(--gold));color:#2a0f5c;border-color:#fff;box-shadow:0 0 24px #ffb300aa}
+.tema.on small{color:#5a3a00}
 .setup{display:grid;grid-template-columns:1fr 1fr;gap:1.6vw;width:min(1200px,94vw)}
 .tcard{border-radius:20px;padding:1.4vh 1.2vw;border:4px solid #ffffff55;text-align:left;box-shadow:0 10px 30px #0007}
 .tcard.t0{background:linear-gradient(160deg,#4f95ff,var(--blue-d))}
@@ -240,20 +257,214 @@ const VERBOS = [
   {en:"paint",  es:"Pintar",         acepta:["pintar"]}
 ];
 
-/* Rondas: 10 + 10 + 5 + 5 = 30 verbos, sin repetir */
+const ADJETIVOS = [
+  {en:"big",       es:"Grande",            acepta:["grande"]},
+  {en:"small",     es:"Pequeño",           acepta:["pequeño","chico"]},
+  {en:"tall",      es:"Alto",              acepta:["alto (de estatura)"], pista:"ALTO (de estatura)"},
+  {en:"short",     es:"Bajo / corto",      acepta:["bajo (de estatura)","corto"], pista:"BAJO (de estatura) / CORTO"},
+  {en:"happy",     es:"Feliz",             acepta:["feliz","contento"]},
+  {en:"sad",       es:"Triste",            acepta:["triste"]},
+  {en:"angry",     es:"Enojado",           acepta:["enojado","molesto"]},
+  {en:"tired",     es:"Cansado",           acepta:["cansado"]},
+  {en:"hungry",    es:"Hambriento",        acepta:["hambriento","con hambre"]},
+  {en:"new",       es:"Nuevo",             acepta:["nuevo"]},
+  {en:"old",       es:"Viejo",             acepta:["viejo","antiguo"]},
+  {en:"young",     es:"Joven",             acepta:["joven"]},
+  {en:"hot",       es:"Caliente",          acepta:["caliente","caluroso"]},
+  {en:"cold",      es:"Frío",              acepta:["frío"]},
+  {en:"fast",      es:"Rápido",            acepta:["rápido","veloz"]},
+  {en:"slow",      es:"Lento",             acepta:["lento"]},
+  {en:"easy",      es:"Fácil",             acepta:["fácil"]},
+  {en:"difficult", es:"Difícil",           acepta:["difícil"]},
+  {en:"beautiful", es:"Hermoso",           acepta:["hermoso","bonito","bello"]},
+  {en:"ugly",      es:"Feo",               acepta:["feo"]},
+  {en:"clean",     es:"Limpio",            acepta:["limpio"]},
+  {en:"dirty",     es:"Sucio",             acepta:["sucio"]},
+  {en:"good",      es:"Bueno",             acepta:["bueno"]},
+  {en:"bad",       es:"Malo",              acepta:["malo"]},
+  {en:"funny",     es:"Divertido",         acepta:["divertido","chistoso","gracioso"]},
+  {en:"boring",    es:"Aburrido",          acepta:["aburrido"]},
+  {en:"strong",    es:"Fuerte",            acepta:["fuerte"]},
+  {en:"weak",      es:"Débil",             acepta:["débil"]},
+  {en:"expensive", es:"Caro",              acepta:["caro","costoso"]},
+  {en:"cheap",     es:"Barato",            acepta:["barato"]}
+];
+const COMIDA = [
+  {en:"apple",      es:"Manzana",          acepta:["manzana"]},
+  {en:"banana",     es:"Plátano",          acepta:["plátano"]},
+  {en:"orange",     es:"Naranja",          acepta:["naranja"]},
+  {en:"grape",      es:"Uva",              acepta:["uva"]},
+  {en:"strawberry", es:"Fresa",            acepta:["fresa"]},
+  {en:"lemon",      es:"Limón",            acepta:["limón"]},
+  {en:"watermelon", es:"Sandía",           acepta:["sandía"]},
+  {en:"bread",      es:"Pan",              acepta:["pan"]},
+  {en:"cheese",     es:"Queso",            acepta:["queso"]},
+  {en:"milk",       es:"Leche",            acepta:["leche"]},
+  {en:"water",      es:"Agua",             acepta:["agua"]},
+  {en:"juice",      es:"Jugo",             acepta:["jugo"]},
+  {en:"egg",        es:"Huevo",            acepta:["huevo"]},
+  {en:"rice",       es:"Arroz",            acepta:["arroz"]},
+  {en:"beans",      es:"Frijoles",         acepta:["frijoles"]},
+  {en:"meat",       es:"Carne",            acepta:["carne"]},
+  {en:"chicken",    es:"Pollo",            acepta:["pollo"]},
+  {en:"fish",       es:"Pescado",          acepta:["pescado","pez"], pista:"PESCADO (para comer)"},
+  {en:"soup",       es:"Sopa",             acepta:["sopa"]},
+  {en:"sugar",      es:"Azúcar",           acepta:["azúcar"]},
+  {en:"salt",       es:"Sal",              acepta:["sal"]},
+  {en:"butter",     es:"Mantequilla",      acepta:["mantequilla"]},
+  {en:"cookie",     es:"Galleta",          acepta:["galleta"]},
+  {en:"cake",       es:"Pastel",           acepta:["pastel"]},
+  {en:"candy",      es:"Dulce",            acepta:["dulce","caramelo"]},
+  {en:"tomato",     es:"Jitomate",         acepta:["jitomate","tomate"]},
+  {en:"potato",     es:"Papa",             acepta:["papa"]},
+  {en:"onion",      es:"Cebolla",          acepta:["cebolla"]},
+  {en:"corn",       es:"Maíz",             acepta:["maíz","elote"]},
+  {en:"coffee",     es:"Café",             acepta:["café"]}
+];
+const CUERPO = [
+  {en:"head",     es:"Cabeza",             acepta:["cabeza"]},
+  {en:"hair",     es:"Cabello",            acepta:["cabello","pelo"]},
+  {en:"face",     es:"Cara",               acepta:["cara","rostro"]},
+  {en:"eye",      es:"Ojo",                acepta:["ojo"]},
+  {en:"ear",      es:"Oreja",              acepta:["oreja","oído"]},
+  {en:"nose",     es:"Nariz",              acepta:["nariz"]},
+  {en:"mouth",    es:"Boca",               acepta:["boca"]},
+  {en:"tooth",    es:"Diente",             acepta:["diente"]},
+  {en:"tongue",   es:"Lengua",             acepta:["lengua"]},
+  {en:"neck",     es:"Cuello",             acepta:["cuello"]},
+  {en:"shoulder", es:"Hombro",             acepta:["hombro"]},
+  {en:"arm",      es:"Brazo",              acepta:["brazo"]},
+  {en:"elbow",    es:"Codo",               acepta:["codo"]},
+  {en:"hand",     es:"Mano",               acepta:["mano"]},
+  {en:"finger",   es:"Dedo de la mano",    acepta:["dedo (de la mano)"], pista:"DEDO (de la mano)", evita:"toe"},
+  {en:"leg",      es:"Pierna",             acepta:["pierna"]},
+  {en:"knee",     es:"Rodilla",            acepta:["rodilla"]},
+  {en:"foot",     es:"Pie",                acepta:["pie"]},
+  {en:"toe",      es:"Dedo del pie",       acepta:["dedo (del pie)"], pista:"DEDO (del pie)", evita:"finger"},
+  {en:"back",     es:"Espalda",            acepta:["espalda"]},
+  {en:"chest",    es:"Pecho",              acepta:["pecho"]},
+  {en:"stomach",  es:"Estómago",           acepta:["estómago","panza"]},
+  {en:"heart",    es:"Corazón",            acepta:["corazón"]},
+  {en:"brain",    es:"Cerebro",            acepta:["cerebro"]},
+  {en:"bone",     es:"Hueso",              acepta:["hueso"]},
+  {en:"skin",     es:"Piel",               acepta:["piel"]},
+  {en:"lips",     es:"Labios",             acepta:["labios"]},
+  {en:"chin",     es:"Barbilla",           acepta:["barbilla","mentón"]},
+  {en:"nail",     es:"Uña",                acepta:["uña"]},
+  {en:"eyebrow",  es:"Ceja",               acepta:["ceja"]}
+];
+
+/* Geografía: es = país (se muestra), en = capital (respuesta) */
+const CAPITALES = [
+  {en:"Ciudad de México", es:"México",          acepta:["México"], tambien:["CDMX"]},
+  {en:"Washington",       es:"Estados Unidos",  acepta:["Estados Unidos","EUA"], tambien:["Washington D. C."]},
+  {en:"Ottawa",           es:"Canadá",          acepta:["Canadá"]},
+  {en:"La Habana",        es:"Cuba",            acepta:["Cuba"]},
+  {en:"Bogotá",           es:"Colombia",        acepta:["Colombia"]},
+  {en:"Caracas",          es:"Venezuela",       acepta:["Venezuela"]},
+  {en:"Lima",             es:"Perú",            acepta:["Perú"]},
+  {en:"Santiago",         es:"Chile",           acepta:["Chile"], tambien:["Santiago de Chile"]},
+  {en:"Buenos Aires",     es:"Argentina",       acepta:["Argentina"]},
+  {en:"Brasilia",         es:"Brasil",          acepta:["Brasil"]},
+  {en:"Quito",            es:"Ecuador",         acepta:["Ecuador"]},
+  {en:"Montevideo",       es:"Uruguay",         acepta:["Uruguay"]},
+  {en:"Asunción",         es:"Paraguay",        acepta:["Paraguay"]},
+  {en:"San José",         es:"Costa Rica",      acepta:["Costa Rica"]},
+  {en:"Tegucigalpa",      es:"Honduras",        acepta:["Honduras"]},
+  {en:"Managua",          es:"Nicaragua",       acepta:["Nicaragua"]},
+  {en:"Madrid",           es:"España",          acepta:["España"]},
+  {en:"París",            es:"Francia",         acepta:["Francia"]},
+  {en:"Roma",             es:"Italia",          acepta:["Italia"]},
+  {en:"Berlín",           es:"Alemania",        acepta:["Alemania"]},
+  {en:"Londres",          es:"Reino Unido",     acepta:["Reino Unido","Inglaterra"]},
+  {en:"Lisboa",           es:"Portugal",        acepta:["Portugal"]},
+  {en:"Moscú",            es:"Rusia",           acepta:["Rusia"]},
+  {en:"Atenas",           es:"Grecia",          acepta:["Grecia"]},
+  {en:"El Cairo",         es:"Egipto",          acepta:["Egipto"]},
+  {en:"Tokio",            es:"Japón",           acepta:["Japón"]},
+  {en:"Pekín",            es:"China",           acepta:["China"], tambien:["Beijing"]},
+  {en:"Nueva Delhi",      es:"India",           acepta:["India"]},
+  {en:"Canberra",         es:"Australia",       acepta:["Australia"]},
+  {en:"Seúl",             es:"Corea del Sur",   acepta:["Corea del Sur"]}
+];
+/* Ciencias: es = símbolo químico (se muestra), en = nombre del elemento (respuesta) */
+const ELEMENTOS = [
+  {en:"Hidrógeno", es:"H",  acepta:["H"]},  {en:"Helio",     es:"He", acepta:["He"]},
+  {en:"Litio",     es:"Li", acepta:["Li"]}, {en:"Carbono",   es:"C",  acepta:["C"]},
+  {en:"Nitrógeno", es:"N",  acepta:["N"]},  {en:"Oxígeno",   es:"O",  acepta:["O"]},
+  {en:"Flúor",     es:"F",  acepta:["F"]},  {en:"Neón",      es:"Ne", acepta:["Ne"]},
+  {en:"Sodio",     es:"Na", acepta:["Na"]}, {en:"Magnesio",  es:"Mg", acepta:["Mg"]},
+  {en:"Aluminio",  es:"Al", acepta:["Al"]}, {en:"Silicio",   es:"Si", acepta:["Si"]},
+  {en:"Fósforo",   es:"P",  acepta:["P"]},  {en:"Azufre",    es:"S",  acepta:["S"]},
+  {en:"Cloro",     es:"Cl", acepta:["Cl"]}, {en:"Argón",     es:"Ar", acepta:["Ar"]},
+  {en:"Potasio",   es:"K",  acepta:["K"]},  {en:"Calcio",    es:"Ca", acepta:["Ca"]},
+  {en:"Hierro",    es:"Fe", acepta:["Fe"]}, {en:"Cobre",     es:"Cu", acepta:["Cu"]},
+  {en:"Zinc",      es:"Zn", acepta:["Zn"]}, {en:"Plata",     es:"Ag", acepta:["Ag"]},
+  {en:"Oro",       es:"Au", acepta:["Au"]}, {en:"Mercurio",  es:"Hg", acepta:["Hg"]},
+  {en:"Plomo",     es:"Pb", acepta:["Pb"]}, {en:"Estaño",    es:"Sn", acepta:["Sn"]},
+  {en:"Yodo",      es:"I",  acepta:["I"]},  {en:"Níquel",    es:"Ni", acepta:["Ni"]},
+  {en:"Uranio",    es:"U",  acepta:["U"]},  {en:"Platino",   es:"Pt", acepta:["Pt"]}
+];
+
+/* ===================================================================
+   TEMAS DEL JUEGO  ·  para agregar uno: crea una lista de 30 palabras
+   con el mismo formato y agrégala aquí.
+   art / uno / varios: artículo y nombre de cada palabra en las instrucciones.
+   materia: grupo en el menú de inicio.
+   Temas que no son de inglés: rn (nombres de ronda), lab (textos de la
+   pregunta) y rd (instrucciones de cada ronda). keepEs: no pasar a
+   mayúsculas lo que se muestra (p. ej. símbolos químicos).
+   =================================================================== */
+const TEMAS_EN = [
+  {id:"verbos",    materia:"Inglés", nombre:"Verbos",               en:"VERBS",         icono:"🏃", art:"un", uno:"verbo",     varios:"verbos",     items:VERBOS},
+  {id:"adjetivos", materia:"Inglés", nombre:"Adjetivos",            en:"ADJECTIVES",    icono:"😃", art:"un", uno:"adjetivo",  varios:"adjetivos",  items:ADJETIVOS},
+  {id:"comida",    materia:"Inglés", nombre:"Comida y bebida",      en:"FOOD & DRINKS", icono:"🍎", art:"un", uno:"alimento",  varios:"alimentos",  items:COMIDA},
+  {id:"cuerpo",    materia:"Inglés", nombre:"Partes del cuerpo",    en:"BODY PARTS",    icono:"🧍", art:"una", uno:"parte del cuerpo", varios:"partes del cuerpo",   items:CUERPO},
+  /* Matemáticas: las operaciones se generan al azar en cada partida (ver buildMathPlan) */
+  {id:"mate",      materia:"Matemáticas", nombre:"Tablas, sumas y restas", icono:"🧮", art:"una", uno:"operación", varios:"operaciones", items:[], math:true},
+  {id:"capitales", materia:"Geografía", nombre:"Capitales del mundo", icono:"🌎", art:"una", uno:"capital", varios:"capitales", items:CAPITALES,
+   rn:{ida:"¿CUÁL ES LA CAPITAL?", vuelta:"¿DE QUÉ PAÍS ES?", comp:"COMPLETA LA CAPITAL"},
+   lab:{ida:"¿Cuál es la capital de…?", vuelta:"¿De qué país es la capital?", comp:"Completa el nombre de la capital", write:"Escriban la capital en el pintarrón", hint:"País"},
+   rd:["Aparece un país. Digan cuál es su capital.","Aparece una capital. Digan de qué país es.","Aparece una capital con letras faltantes y su país. Deletreen el nombre completo."]},
+  {id:"elementos", materia:"Ciencias", nombre:"Elementos químicos", icono:"⚗️", art:"un", uno:"elemento", varios:"elementos", items:ELEMENTOS, keepEs:true,
+   rn:{ida:"¿QUÉ ELEMENTO ES?", vuelta:"¿CUÁL ES SU SÍMBOLO?", comp:"COMPLETA EL ELEMENTO"},
+   lab:{ida:"¿Qué elemento tiene este símbolo?", vuelta:"¿Cuál es su símbolo químico?", comp:"Completa el nombre del elemento", write:"Escriban el nombre del elemento en el pintarrón", hint:"Símbolo"},
+   rd:["Aparece un símbolo químico. Digan qué elemento es.","Aparece el nombre de un elemento. Digan su símbolo químico.","Aparece un elemento con letras faltantes y su símbolo. Deletreen el nombre completo."]}
+];
+const LAB_EN = {ida:"¿Cómo se dice en inglés?", vuelta:"¿Qué significa?", comp:"Completa la palabra", write:"Escríbanlo en inglés en el pintarrón", hint:"Significado"};
+const LAB = ()=> TEMA.lab || LAB_EN;
+const upEs = x=> TEMA.keepEs ? x : x.toUpperCase();
+const sinEsp = x=> x.replace(/ /g,"");
+let TEMA = TEMAS_EN[0], ITEMS = VERBOS;
+function setTema(id){ TEMA = TEMAS_EN.find(t=>t.id===id) || TEMAS_EN[0]; ITEMS = TEMA.items; }
+const rondas = ()=> TEMA.math ? RONDAS_MATE : RONDAS;
+const cap = s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* Rondas: 10 + 10 + 5 + 5 = 30 palabras, sin repetir */
 const RONDAS = [
-  {nombre:"TRADUCE EL VERBO",      sub:"Español → inglés",      pts:10, n:10,
-   desc:"Aparece un verbo en español. Digan o escriban cómo se dice en inglés."},
-  {nombre:"¿QUÉ SIGNIFICA?",       sub:"Inglés → español",      pts:10, n:10,
-   desc:"Aparece un verbo en inglés. Digan qué significa en español."},
-  {nombre:"COMPLETA LA PALABRA",   sub:"Ortografía",            pts:15, n:5,
-   desc:"Aparece un verbo con letras faltantes y su significado. Deletreen la palabra completa."},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.ida : TEMA.id==="verbos" ? "TRADUCE EL VERBO" : "TRADUCE LA PALABRA"; },      pts:10, n:10,
+   desc:()=>TEMA.rd ? TEMA.rd[0] : `Aparece ${TEMA.art} ${TEMA.uno} en español. Digan o escriban cómo se dice en inglés.`},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.vuelta : "¿QUÉ SIGNIFICA?"; },       pts:10, n:10,
+   desc:()=>TEMA.rd ? TEMA.rd[1] : `Aparece ${TEMA.art} ${TEMA.uno} en inglés. Digan qué significa en español.`},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.comp : "COMPLETA LA PALABRA"; },   pts:15, n:5,
+   desc:()=>TEMA.rd ? TEMA.rd[2] : `Aparece ${TEMA.art} ${TEMA.uno} con letras faltantes y su significado. Deletreen la palabra completa.`},
   {nombre:"EL DESAFÍO FINAL",      sub:"Cinco retos que suben de nivel", pts:20, n:5,
-   desc:"Traducir, identificar y escribir. Cada acierto vale 20 puntos: ¡todavía se puede remontar!"}
+   desc:()=>"Cinco retos mezclados que suben de nivel. Cada acierto vale 20 puntos: ¡todavía se puede remontar!"}
+];
+/* Rondas de Matemáticas: 10 + 10 + 5 + 5 = 30 operaciones */
+const RONDAS_MATE = [
+  {nombre:"TABLAS DE MULTIPLICAR", pts:10, n:10,
+   desc:()=>"Aparece una multiplicación de las tablas del 2 al 10. Digan el resultado lo más rápido posible."},
+  {nombre:"SUMAS",                 pts:10, n:10,
+   desc:()=>"Sumas de dos y tres cifras, varias con «llevar». Pueden resolverlas en el pintarrón."},
+  {nombre:"RESTAS",                pts:15, n:5,
+   desc:()=>"Restas de dos y tres cifras con «pedir prestado». Revisen bien antes de contestar."},
+  {nombre:"EL DESAFÍO FINAL",      pts:20, n:5,
+   desc:()=>"Sumas y restas de tres cifras, el número que falta y operaciones combinadas: primero se resuelve el paréntesis. Cada acierto vale 20 puntos."}
 ];
 /* Tipos de pregunta del desafío final, de menor a mayor dificultad */
 const FINAL_TIPOS = ["esen","enes","comp","write","comphard"];
-const STORE = "english-verbs-100-v1";
+const STORE = "retos-vs-100-v1";
 
 /* ===================================================================
    ESTADO
@@ -265,12 +476,14 @@ const REDUCED=window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)"
 let G=null, UNDO=[], ui={enter:true, newX:null, fx:0};
 
 function fresh(){
-  return {phase:"setup", sound:true, timerSec:20, kahoot:true,
+  return {phase:"setup", tema:"verbos", sound:true, timerSec:20, kahoot:true,
     teams:[{name:"",players:["","",""],cur:0,score:0,correct:0},{name:"",players:["","",""],cur:0,score:0,correct:0}],
     plan:[], qi:0, q:null, timer:{left:20000,running:false,endsAt:0}};
 }
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify({G,UNDO})); }catch(e){} }
+const STORE_ANTES = "english-verbs-100-v1";
 function load(){
+  try{ if(!localStorage.getItem(STORE) && localStorage.getItem(STORE_ANTES)){ localStorage.setItem(STORE, localStorage.getItem(STORE_ANTES)); localStorage.removeItem(STORE_ANTES); } }catch(e){}
   try{ const d=JSON.parse(localStorage.getItem(STORE)); if(d&&d.G&&d.G.phase){ G=d.G; UNDO=Array.isArray(d.UNDO)?d.UNDO:[]; return true; } }catch(e){}
   G=fresh(); UNDO=[]; return false;
 }
@@ -289,12 +502,62 @@ function turnText(t){ const i=G.teams[t].cur, n=playerName(t,i); return `PERSONA
    ARMADO DE LA PARTIDA (30 verbos sin repetir)
    =================================================================== */
 function shuffle(a){ const b=a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; }
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+/* 4 opciones numéricas: la correcta y 3 distractores cercanos, positivos y distintos */
+function numOpts(ans, extra){
+  const set=new Set([ans]);
+  shuffle([ans+1,ans-1,ans+10,ans-10,ans+2,...(extra||[])]).forEach(x=>{ if(set.size<4 && x>=0 && Number.isInteger(x)) set.add(x); });
+  for(let k=3; set.size<4; k++) set.add(ans+k);
+  return shuffle([...set]);
+}
+function mq(round, label, expr, ans, extra, steps){ return {math:true, round, label, expr, ans, opts:numOpts(ans,extra), steps:steps||""}; }
+function buildMathPlan(){
+  const plan=[], seen=new Set(), uniq=k=>{ if(seen.has(k)) return false; seen.add(k); return true; };
+  // Ronda 1: tablas del 2 al 10 (más peso a las del 6 al 9), sin repetir pareja
+  while(plan.length<10){
+    const a=Math.random()<.65?rnd(6,9):rnd(2,10), b=rnd(3,10);
+    if(!uniq("x"+Math.min(a,b)+"-"+Math.max(a,b))) continue;
+    plan.push(mq(0,"¿Cuánto es?",`${a} × ${b}`,a*b,[a*(b+1),(a+1)*b,a*(b-1)]));
+  }
+  // Ronda 2: sumas; 7 de dos cifras (5 con llevar) y 3 de tres + dos cifras con llevar
+  for(let i=0;plan.length<20;){
+    let a,b;
+    if(i<7){ a=rnd(23,89); b=rnd(17,79); if(i<5 && a%10+b%10<10) continue; }
+    else { a=rnd(105,480); b=rnd(26,95); if(a%10+b%10<10) continue; }
+    if(!uniq("s"+a+"+"+b)) continue;
+    plan.push(mq(1,"¿Cuánto es?",`${a} + ${b}`,a+b,[a+b-9,a+b+11]));
+    i++;
+  }
+  // Ronda 3: restas con pedir prestado; 3 de dos cifras y 2 de tres menos dos cifras
+  for(let i=0;plan.length<25;){
+    let a,b;
+    if(i<3){ a=rnd(52,98); b=rnd(17,a-12); } else { a=rnd(120,500); b=rnd(25,95); }
+    if(a%10>=b%10 || a-b<5) continue;
+    if(!uniq("r"+a+"-"+b)) continue;
+    plan.push(mq(2,"¿Cuánto es?",`${a} − ${b}`,a-b,[a-b+9,a-b-11]));
+    i++;
+  }
+  // Ronda 4: dificultad progresiva
+  let a,b,c;
+  do{ a=rnd(125,465); b=rnd(137,389); }while(a%10+b%10<10);
+  plan.push(mq(3,"¿Cuánto es?",`${a} + ${b}`,a+b,[a+b-100,a+b+100]));
+  do{ a=rnd(400,900); b=rnd(126,a-60); }while(a%10>=b%10);
+  plan.push(mq(3,"¿Cuánto es?",`${a} − ${b}`,a-b,[a-b+100,a-b-100]));
+  a=rnd(6,9); b=rnd(6,9);
+  plan.push(mq(3,"¿Qué número falta?",`${a} × ▢ = ${a*b}`,b,[b+1,b-1,b+2], `${a} × ${b} = ${a*b}`));
+  a=rnd(6,9); b=rnd(6,9); c=rnd(12,48);
+  plan.push(mq(3,"¿Cuánto es?",`(${a} × ${b}) + ${c}`,a*b+c,[a*b,a*(b+c),a*b+c+10], `${a} × ${b} = ${a*b}  →  ${a*b} + ${c} = ${a*b+c}`));
+  a=rnd(6,9); b=rnd(6,9); c=rnd(11,a*b-15);
+  plan.push(mq(3,"¿Cuánto es?",`(${a} × ${b}) − ${c}`,a*b-c,[a*b,a*b-c+10,a*b-c-10], `${a} × ${b} = ${a*b}  →  ${a*b} − ${c} = ${a*b-c}`));
+  return plan;
+}
 function buildPlan(){
-  const ids=shuffle([...VERBOS.keys()]);
-  const largo=i=>VERBOS[i].en.length>=4;          // para completar solo verbos de 4+ letras
+  if(TEMA.math) return buildMathPlan();
+  const ids=shuffle([...ITEMS.keys()]);
+  const largo=i=>sinEsp(ITEMS[i].en).length>=4;          // para completar solo palabras de 4+ letras
   const r3=ids.filter(largo).slice(0,5);
   let resto=ids.filter(i=>!r3.includes(i));
-  const fin=resto.filter(largo).slice(0,5).sort((a,b)=>VERBOS[a].en.length-VERBOS[b].en.length || VERBOS[a].en.localeCompare(VERBOS[b].en));
+  const fin=resto.filter(largo).slice(0,5).sort((a,b)=>sinEsp(ITEMS[a].en).length-sinEsp(ITEMS[b].en).length || ITEMS[a].en.localeCompare(ITEMS[b].en));
   resto=shuffle(resto.filter(i=>!fin.includes(i)));
   const plan=[];
   resto.slice(0,10).forEach(v=>plan.push(mkQ(v,0,"esen")));
@@ -305,13 +568,13 @@ function buildPlan(){
 }
 function mkQ(v,round,type){
   const q={v,round,type};
-  const V=VERBOS[v];
+  const V=ITEMS[v];
   if(type==="esen"||type==="enes"){
-    const pool=shuffle([...VERBOS.keys()].filter(i=>i!==v && VERBOS[i].en!==V.evita && VERBOS[i].evita!==V.en)).slice(0,3);
+    const pool=shuffle([...ITEMS.keys()].filter(i=>i!==v && ITEMS[i].en!==V.evita && ITEMS[i].evita!==V.en)).slice(0,3);
     q.opts=shuffle([v,...pool]);
   }
   if(type==="comp"||type==="comphard"){
-    const L=V.en.length, pos=shuffle([...Array(L).keys()].slice(1));
+    const L=sinEsp(V.en).length, pos=shuffle([...Array(V.en.length).keys()].slice(1).filter(i=>V.en[i]!==" "));
     const k=type==="comp" ? Math.max(1,Math.round(L*.35)) : Math.min(L-1,Math.max(2,Math.round(L*.6)));
     q.gaps=pos.slice(0,k).sort((a,b)=>a-b);
   }
@@ -396,7 +659,7 @@ function toast(t){ document.querySelectorAll(".toast").forEach(x=>x.remove()); c
    ACCIONES DEL DOCENTE
    =================================================================== */
 const curQ=()=>G.plan[G.qi];
-const ptsNow=()=>RONDAS[curQ().round].pts;
+const ptsNow=()=>rondas()[curQ().round].pts;
 function startGame(){
   G.plan=buildPlan(); G.qi=0; G.q=newQState();
   G.teams.forEach(t=>{ t.score=0; t.correct=0; t.cur=0; });
@@ -411,7 +674,7 @@ function pickTeam(t){
 function markCorrect(){
   const q=G.q, t=q.answering; if(t==null||q.revealed) return;
   const pts=ptsNow(), tm=G.teams[t];
-  tm.score+=pts; tm.correct++; q.result={team:t,pts,steal:q.tried[1-t]}; q.tried[t]=true;
+  tm.score+=pts; tm.correct++; q.result={team:t,pts,steal:!q.tried[t] && q.tried[1-t]}; q.tried[t]=true;
   q.log.push({t,ok:true,p:tm.cur}); tm.cur=(tm.cur+1)%3;
   q.revealed=true; q.answering=null; tPause();
   SFX.ok(); okFx(pts); setTimeout(()=>confetti(TCOL[t],90),150);
@@ -457,7 +720,7 @@ function topBar(){
   const inGame=G.phase!=="setup";
   const q=inGame&&G.plan.length&&G.qi<G.plan.length?curQ():null;
   return `<header class="top">
-    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">ENGLISH VERBS CHALLENGE${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(RONDAS[q.round].nombre)}`:""}</span></div>
+    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">RETOS VS · ${esc(TEMA.materia)}: ${esc(TEMA.nombre)}${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(rondas()[q.round].nombre)}`:""}</span></div>
     <div class="tools">
       ${G.phase==="play"||G.phase==="intro"?`<button class="tool" id="bUndo" ${UNDO.length?"":"disabled"} title="Deshacer (Z)">↶ Deshacer</button>${G.phase==="play"?`<button class="tool" id="bPts">± Corregir puntos</button>`:""}`:""}
       <button class="tool" id="bSound">${G.sound?"🔊 Sonido":"🔇 Sin sonido"}</button>
@@ -474,25 +737,26 @@ function setupView(){
       <div class="p3">${[0,1,2].map(i=>`<input id="p${t}${i}" maxlength="20" value="${esc(tm.players[i])}" placeholder="Personaje ${i+1}" aria-label="Personaje ${i+1} del equipo ${t?"rojo":"azul"}">`).join("")}</div>
     </div>`; };
   return `<div class="screen">
-    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">ENGLISH VERBS CHALLENGE</h2></div>
+    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">RETOS VS</h2><div class="htema">${TEMA.icono} ${esc(TEMA.materia)} · ${esc(TEMA.nombre)}</div></div>
+    <div class="temas" role="radiogroup" aria-label="Tema del juego">${[...new Set(TEMAS_EN.map(t=>t.materia))].map(mt=>`<div class="mgrupo"><span class="mt">${esc(mt)}</span><div class="mrow2">${TEMAS_EN.filter(t=>t.materia===mt).map(t=>`<button class="tema ${t.id===TEMA.id?"on":""}" role="radio" aria-checked="${t.id===TEMA.id}" tabindex="${t.id===TEMA.id?0:-1}" data-tema="${t.id}"><span class="ic">${t.icono}</span><b>${esc(t.nombre)}</b><small>30 ${esc(t.varios)}</small></button>`).join("")}</div></div>`).join("")}</div>
     <div class="setup">${card(0)}${card(1)}</div>
     <div class="opts-row">
       <label>⏱ Tiempo por pregunta
         <select id="tsec">${[10,15,20,30].map(s=>`<option value="${s}" ${G.timerSec===s?"selected":""}>${s} segundos</option>`).join("")}</select></label>
-      <label class="chk"><input type="checkbox" id="kah" ${G.kahoot?"checked":""}> Mostrar 4 opciones de colores en las traducciones</label>
+      <label class="chk"><input type="checkbox" id="kah" ${G.kahoot?"checked":""}> Mostrar 4 opciones de colores</label>
       <label class="chk"><input type="checkbox" id="snd" ${G.sound?"checked":""}> Sonidos</label>
     </div>
     <button class="big display" id="bStart">▶ COMENZAR</button>
-    <p class="hint">30 verbos en 4 rondas · Los nombres son opcionales · Teclas: Espacio tiempo · A / R equipo · C correcto · X incorrecto · B robo · V revelar · N siguiente</p>
+    <p class="hint">30 ${TEMA.varios} en 4 rondas · Los nombres son opcionales · Teclas: Espacio tiempo · A / R equipo · C correcto · X incorrecto · B robo · V revelar · N siguiente</p>
   </div>`;
 }
 function introView(){
-  const q=curQ(), R=RONDAS[q.round];
+  const q=curQ(), R=rondas()[q.round];
   return `<div class="screen rintro">
     <div class="rn display">RONDA ${q.round+1} DE 4</div>
     <div class="rt display">${esc(R.nombre)}</div>
-    <div class="rd">${esc(R.desc)}</div>
-    <div class="rp display">${R.n} verbos · ${R.pts} puntos por acierto</div>
+    <div class="rd">${esc(R.desc())}</div>
+    <div class="rp display">${R.n} ${TEMA.varios} · ${R.pts} puntos por acierto</div>
     <div class="scorechips"><span class="chip t0 display">${esc(teamName(0))}: ${G.teams[0].score}</span><span class="chip t1 display">${esc(teamName(1))}: ${G.teams[1].score}</span></div>
     <button class="big display" id="bBegin">Comenzar ronda ▶</button>
   </div>`;
@@ -508,38 +772,66 @@ function teamCard(t){
     <b class="pts num">${tm.score}</b>
   </div>`;
 }
+function verdictHTML(){
+  const r=G.q.result;
+  return r ? `<div class="verdict good">✔ ${esc(teamName(r.team))} ${r.steal?"¡robó!":"acertó"} +${r.pts}</div>`
+           : `<div class="verdict bad">Nadie acertó: no hay puntos</div>`;
+}
+function mathHTML(){
+  const P=curQ(), q=G.q, R=rondas()[P.round];
+  const k=G.plan.filter(x=>x.round===P.round).indexOf(P)+1;
+  const shapes=["▲","◆","●","■"];
+  const expr = q.revealed && P.expr.includes("▢") ? P.expr.replace("▢", String(P.ans)) : P.expr + (P.expr.includes("=")?"":" = ?");
+  const body = G.kahoot ? `<div class="opts">${P.opts.map((n,i)=>`<div class="opt k${i} ${q.revealed?(n===P.ans?"win":"dim"):""} display"><span class="sh">${shapes[i]}</span><span class="num">${n}</span></div>`).join("")}</div>` : "";
+  let ans="";
+  if(q.revealed){
+    ans = G.kahoot ? `<div class="answer slim">${P.steps?`<div class="alt">${esc(P.steps)}</div>`:""}${verdictHTML()}</div>`
+                   : `<div class="answer"><div class="a num">${P.ans}</div>${P.steps?`<div class="alt">${esc(P.steps)}</div>`:""}</div>${verdictHTML()}`;
+  }
+  return `<div class="qcard ${ui.enter?"enter":""}">
+    <div class="qmeta"><span class="badge">RONDA ${P.round+1} · ${esc(R.nombre)} · Pregunta ${k} de ${R.n}</span><span class="badge">Operación ${G.qi+1} de 30</span><span class="badge pts">${R.pts} PUNTOS</span></div>
+    <div class="qlabel">${esc(P.label)}</div>
+    <div class="qword num math">${esc(expr)}</div>
+    ${body}
+    ${ans}
+  </div>`;
+}
 function questionHTML(){
-  const P=curQ(), V=VERBOS[P.v], q=G.q, R=RONDAS[P.round];
+  if(curQ().math) return mathHTML();
+  const P=curQ(), V=ITEMS[P.v], q=G.q, R=rondas()[P.round];
   const nInRound=G.plan.filter(x=>x.round===P.round), k=nInRound.indexOf(P)+1;
   let label="", word="", body="", small=false;
   const kah=G.kahoot&&(P.type==="esen"||P.type==="enes");
-  if(P.type==="esen"){ label="¿Cómo se dice en inglés?"; word=V.pista||V.es.toUpperCase(); small=word.length>12; }
-  else if(P.type==="enes"){ label="¿Qué significa?"; word=V.en.toUpperCase(); }
-  else if(P.type==="write"){ label="Escríbanlo en inglés en el pintarrón"; word=V.pista||V.es.toUpperCase(); small=word.length>12; }
-  else { label=P.type==="comphard"?"Completa la palabra (nivel difícil)":"Completa la palabra";
-    body=`<div class="blanks">${V.en.toUpperCase().split("").map((ch,i)=>P.gaps.includes(i)?`<span class="gap ${q.revealed?"show":""} num">${q.revealed?esc(ch):"_"}</span>`:`<span class="num">${esc(ch)}</span>`).join("")}</div>
-      <div class="qhint">Significado: ${esc(V.es.toLowerCase())}</div>`; }
+  const L=LAB();
+  if(P.type==="esen"){ label=L.ida; word=V.pista||upEs(V.es); small=word.length>12; }
+  else if(P.type==="enes"){ label=L.vuelta; word=V.en.toUpperCase(); small=word.length>12; }
+  else if(P.type==="write"){ label=L.write; word=V.pista||upEs(V.es); small=word.length>12; }
+  else { label=P.type==="comphard"?L.comp+" (nivel difícil)":L.comp;
+    body=`<div class="blanks">${V.en.toUpperCase().split("").map((ch,i)=>ch===" "?`<span class="sp"></span>`:P.gaps.includes(i)?`<span class="gap ${q.revealed?"show":""} num">${q.revealed?esc(ch):"_"}</span>`:`<span class="num">${esc(ch)}</span>`).join("")}</div>
+      <div class="qhint">${esc(L.hint)}: ${esc(TEMA.lab?V.es:V.es.toLowerCase())}</div>`; }
   if(kah){
     const shapes=["▲","◆","●","■"];
-    body=`<div class="opts">${P.opts.map((v,i)=>{ const txt=P.type==="esen"?VERBOS[v].en.toUpperCase():VERBOS[v].es;
-      return `<div class="opt k${i} ${q.revealed?(v===P.v?"win":"dim"):""} display"><span class="sh">${shapes[i]}</span>${esc(txt)}</div>`; }).join("")}</div>`;
+    body=`<div class="opts">${P.opts.map((v,i)=>{ const txt=P.type==="esen"?ITEMS[v].en.toUpperCase():ITEMS[v].es;
+      return `<div class="opt k${i} ${q.revealed?(v===P.v?"win":"dim"):""} display ${TEMA.keepEs&&P.type==="enes"?"sym":""}"><span class="sh">${shapes[i]}</span>${esc(txt)}</div>`; }).join("")}</div>`;
   }
   let ans="";
   if(q.revealed){
     const main = P.type==="enes" ? V.es : V.en.toUpperCase();
     const alt = P.type==="enes" ? (V.acepta.length>1?`También válido: ${V.acepta.join(" · ")}`:"")
-              : (P.type==="comp"||P.type==="comphard") ? "" : `Significado: ${V.acepta.join(" · ")}`;
+              : (P.type==="comp"||P.type==="comphard") ? ""
+              : TEMA.lab ? (V.tambien?`También válido: ${V.tambien.join(" · ")}`:"")
+              : `Significado: ${V.acepta.join(" · ")}`;
     const r=q.result;
     const verdict = r ? `<div class="verdict good">✔ ${esc(teamName(r.team))} ${r.steal?"¡robó!":"acertó"} +${r.pts}</div>`
                       : `<div class="verdict bad">Nadie acertó: no hay puntos</div>`;
     // con las 4 opciones, la casilla correcta ya se ilumina: solo se agrega el significado y el resultado
     ans = kah ? `<div class="answer slim">${alt?`<div class="alt">${esc(alt)}</div>`:""}${verdict}</div>`
-              : `<div class="answer"><div class="a display">${esc(main)}</div>${alt?`<div class="alt">${esc(alt)}</div>`:""}</div>${verdict}`;
+              : `<div class="answer"><div class="a display">${TEMA.keepEs&&P.type==="enes"?`<span class="ptile">${esc(main)}</span>`:esc(main)}</div>${alt?`<div class="alt">${esc(alt)}</div>`:""}</div>${verdict}`;
   }
   return `<div class="qcard ${ui.enter?"enter":""}">
-    <div class="qmeta"><span class="badge">RONDA ${P.round+1} · ${esc(R.nombre)} · Pregunta ${k} de ${R.n}</span><span class="badge">Verbo ${G.qi+1} de 30</span><span class="badge pts">${R.pts} PUNTOS</span></div>
+    <div class="qmeta"><span class="badge">RONDA ${P.round+1} · ${esc(R.nombre)} · Pregunta ${k} de ${R.n}</span><span class="badge">${esc(cap(TEMA.uno))} ${G.qi+1} de 30</span><span class="badge pts">${R.pts} PUNTOS</span></div>
     ${label?`<div class="qlabel">${esc(label)}</div>`:""}
-    ${word?`<div class="qword display ${small?"small":""}">${esc(word)}</div>`:""}
+    ${word?`<div class="qword display ${small?"small":""}">${TEMA.keepEs&&(P.type==="esen"||P.type==="write")?`<span class="ptile">${esc(word)}</span>`:esc(word)}</div>`:""}
     ${body}
     ${ans}
   </div>`;
@@ -602,7 +894,7 @@ function bind(){
   on("bPts",pointsModal);
   on("bReset",()=>confirmBox("¿Reiniciar la partida?","Se borran los puntos y vuelves a la pantalla de inicio. Los nombres de los equipos se conservan.","Sí, reiniciar",()=>{
     stopConfetti(); const keep=G.teams.map(t=>({name:t.name,players:t.players.slice()})); const s=G.sound, ts=G.timerSec, k=G.kahoot;
-    G=fresh(); G.sound=s; G.timerSec=ts; G.kahoot=k; G.teams.forEach((t,i)=>{ t.name=keep[i].name; t.players=keep[i].players; }); UNDO=[]; ui.finalFx=false; save(); render(); }));
+    const tm=G.tema; G=fresh(); G.tema=tm; G.sound=s; G.timerSec=ts; G.kahoot=k; G.teams.forEach((t,i)=>{ t.name=keep[i].name; t.players=keep[i].players; }); UNDO=[]; ui.finalFx=false; save(); render(); }));
   // inicio
   [0,1].forEach(t=>{
     const n=$("tn"+t); if(n) n.addEventListener("input",e=>{ G.teams[t].name=e.target.value; save(); });
@@ -612,6 +904,14 @@ function bind(){
   const k=$("kah"); if(k) k.addEventListener("change",e=>{ G.kahoot=e.target.checked; save(); });
   const sn=$("snd"); if(sn) sn.addEventListener("change",e=>{ G.sound=e.target.checked; save(); render(); });
   on("bStart",()=>{ startGame(); save(); render(); });
+  document.querySelectorAll("[data-tema]").forEach(b=>{
+    b.addEventListener("click",()=>{ G.tema=b.dataset.tema; setTema(G.tema); save(); render(); });
+    b.addEventListener("keydown",e=>{
+      const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(!d) return;
+      e.preventDefault(); const ids=TEMAS_EN.map(t=>t.id), i=(ids.indexOf(G.tema)+d+ids.length)%ids.length;
+      G.tema=ids[i]; setTema(G.tema); save(); render(); const nb=document.querySelector(`[data-tema="${G.tema}"]`); if(nb) nb.focus();
+    });
+  });
   on("bBegin",()=>act(beginRound));
   // juego
   on("bTime",()=>{ G.timer.running?tPause():tStart(); render(); });
@@ -635,13 +935,26 @@ document.addEventListener("keydown",e=>{
   else if(k==="c") click("bOk"); else if(k==="x") click("bBad"); else if(k==="b") click("bSteal");
   else if(k==="v") click("bRev"); else if(k==="n") click("bNext"); else if(k==="z") click("bUndo");
 });
+/* Mantiene Tab dentro de la ventana; Escape cierra; al cerrar regresa el foco */
+function trapModal(bg, close){
+  const back=document.activeElement;
+  bg.addEventListener("keydown",e=>{
+    if(e.key==="Escape"){ e.preventDefault(); close(); return; }
+    if(e.key!=="Tab") return;
+    const f=[...bg.querySelectorAll("button,input")]; if(!f.length) return;
+    const i=f.indexOf(document.activeElement), n=(i+(e.shiftKey?-1:1)+f.length)%f.length;
+    e.preventDefault(); f[n].focus();
+  });
+  return ()=>{ if(back && document.body.contains(back)) back.focus(); };
+}
 function confirmBox(title,text,yes,onYes){
   const bg=document.createElement("div"); bg.className="modal-bg";
   bg.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><h3 class="display">${esc(title)}</h3><p>${esc(text)}</p>
     <div class="mact"><button class="pb" id="mNo">Cancelar</button><button class="pb bad" id="mYes">${esc(yes)}</button></div></div>`;
   document.body.appendChild(bg); $("mNo").focus();
-  const close=()=>bg.remove(); $("mNo").onclick=close; bg.addEventListener("click",e=>{ if(e.target===bg) close(); });
-  bg.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  let restore=()=>{};
+  const close=()=>{ bg.remove(); restore(); }; $("mNo").onclick=close; bg.addEventListener("click",e=>{ if(e.target===bg) close(); });
+  restore=trapModal(bg, close);
   $("mYes").onclick=()=>{ close(); onYes(); };
 }
 function pointsModal(){
@@ -655,7 +968,9 @@ function pointsModal(){
     <div class="mact"><button class="pb" id="mNo">Cancelar</button><button class="pb ok" id="mYes">Guardar</button></div></div>`;
   document.body.appendChild(bg);
   bg.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{ const [t,d]=b.dataset.d.split(",").map(Number); const i=$("ms"+t); i.value=Math.max(0,(+i.value||0)+d); });
-  const close=()=>bg.remove(); $("mNo").onclick=close; bg.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+  let restore=()=>{};
+  const close=()=>{ bg.remove(); restore(); }; $("mNo").onclick=close;
+  restore=trapModal(bg, close);
   $("mYes").onclick=()=>{ const v=[0,1].map(t=>Math.max(0,Math.round(+$("ms"+t).value||0))); close();
     act(()=>{ G.teams[0].score=v[0]; G.teams[1].score=v[1]; }); toast("Puntos corregidos"); };
   $("ms0").focus();
@@ -663,8 +978,10 @@ function pointsModal(){
 
 /* ---------- inicio ---------- */
 (function init(){
-  if(VERBOS.length!==30) console.warn("Se esperaban 30 verbos y hay "+VERBOS.length);
+  TEMAS_EN.forEach(t=>{ if(!t.math && t.items.length!==30) console.warn(`${t.nombre}: se esperaban 30 palabras y hay ${t.items.length}`); });
   const had=load();
+  if(!G.tema) G.tema="verbos";
+  setTema(G.tema);
   if(G.timer && G.timer.running){ G.timer.left=Math.max(0,G.timer.endsAt-Date.now()); G.timer.running=false; }
   render();
   if(had && G.phase!=="setup") toast("Partida recuperada (el tiempo quedó en pausa)");
