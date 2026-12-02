@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>100 Estudiantes · English Verbs Challenge</title>
+<title>100 Estudiantes · Retos VS</title>
 <style>
 :root{
   --night:#0b0a2e; --violet:#2a1670; --purple:#7b3ff2; --yellow:#ffd23f; --gold:#ffb300;
@@ -135,14 +135,21 @@ input,select{font:inherit}
 
 /* ---------- inicio / intro de ronda / final ---------- */
 .screen{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;text-align:center;overflow:auto}
-.hero h1{margin:0;font-size:clamp(44px,7.2vw,150px);line-height:.95;color:var(--yellow);
+.hero h1{margin:0;font-size:clamp(40px,5.6vw,120px);line-height:.95;color:var(--yellow);
   text-shadow:0 0 40px #ffb300aa,0 6px 0 #c2185b,0 12px 0 #4a0a8a}
 .hero h1 span{display:inline-block;animation:bob 2.6s ease-in-out infinite}
 .hero h1 span:nth-child(2){animation-delay:.2s}
 @keyframes bob{0%,80%,100%{transform:translateY(0)}88%{transform:translateY(-14px)}}
 .hero h2{margin:.6vh 0 0;font-size:clamp(18px,2.4vw,48px);color:#8fd3ff;letter-spacing:.18em;text-shadow:0 0 18px #2f7bf6}
-.temas{display:flex;gap:1vw;justify-content:center;flex-wrap:wrap}
-.tema{display:flex;flex-direction:column;align-items:center;gap:.2vh;min-width:9vw;border-radius:16px;padding:.8vh 1.2vw;color:#fff;
+.temas{display:flex;gap:1.2vw;justify-content:center;flex-wrap:wrap;align-items:flex-end}
+.mgrupo{display:flex;flex-direction:column;align-items:center;gap:.4vh}
+.mgrupo .mt{font-weight:900;font-size:clamp(11px,.9vw,18px);color:#8fd3ff;letter-spacing:.08em}
+.mrow2{display:flex;gap:.5vw}
+.htema{margin-top:.4vh;font-weight:900;color:var(--yellow);font-size:clamp(14px,1.4vw,28px)}
+.ptile{display:inline-block;min-width:1.7em;padding:.05em .35em;border:.08em solid #fff;border-radius:.16em;background:#ffffff14;font-family:Georgia,"Times New Roman",serif;font-weight:700;box-shadow:0 0 30px #7b3ff2}
+.opt.sym{font-family:Georgia,"Times New Roman",serif;font-weight:700}
+.blanks span.sp{min-width:clamp(14px,1.6vw,32px);background:none;border:none}
+.tema{display:flex;flex-direction:column;align-items:center;gap:.2vh;min-width:7.5vw;border-radius:16px;padding:.6vh .8vw;color:#fff;
   background:#ffffff14;border:3px solid #ffffff40;transition:transform .15s}
 .tema .ic{font-size:clamp(24px,2.4vw,48px);line-height:1}
 .tema b{font-size:clamp(13px,1.1vw,22px)} .tema small{font-weight:800;color:var(--muted);font-size:clamp(10px,.8vw,16px)}
@@ -347,20 +354,87 @@ const CUERPO = [
   {en:"eyebrow",  es:"Ceja",               acepta:["ceja"]}
 ];
 
+/* Geografía: es = país (se muestra), en = capital (respuesta) */
+const CAPITALES = [
+  {en:"Ciudad de México", es:"México",          acepta:["México"], tambien:["CDMX"]},
+  {en:"Washington",       es:"Estados Unidos",  acepta:["Estados Unidos","EUA"], tambien:["Washington D. C."]},
+  {en:"Ottawa",           es:"Canadá",          acepta:["Canadá"]},
+  {en:"La Habana",        es:"Cuba",            acepta:["Cuba"]},
+  {en:"Bogotá",           es:"Colombia",        acepta:["Colombia"]},
+  {en:"Caracas",          es:"Venezuela",       acepta:["Venezuela"]},
+  {en:"Lima",             es:"Perú",            acepta:["Perú"]},
+  {en:"Santiago",         es:"Chile",           acepta:["Chile"], tambien:["Santiago de Chile"]},
+  {en:"Buenos Aires",     es:"Argentina",       acepta:["Argentina"]},
+  {en:"Brasilia",         es:"Brasil",          acepta:["Brasil"]},
+  {en:"Quito",            es:"Ecuador",         acepta:["Ecuador"]},
+  {en:"Montevideo",       es:"Uruguay",         acepta:["Uruguay"]},
+  {en:"Asunción",         es:"Paraguay",        acepta:["Paraguay"]},
+  {en:"San José",         es:"Costa Rica",      acepta:["Costa Rica"]},
+  {en:"Tegucigalpa",      es:"Honduras",        acepta:["Honduras"]},
+  {en:"Managua",          es:"Nicaragua",       acepta:["Nicaragua"]},
+  {en:"Madrid",           es:"España",          acepta:["España"]},
+  {en:"París",            es:"Francia",         acepta:["Francia"]},
+  {en:"Roma",             es:"Italia",          acepta:["Italia"]},
+  {en:"Berlín",           es:"Alemania",        acepta:["Alemania"]},
+  {en:"Londres",          es:"Reino Unido",     acepta:["Reino Unido","Inglaterra"]},
+  {en:"Lisboa",           es:"Portugal",        acepta:["Portugal"]},
+  {en:"Moscú",            es:"Rusia",           acepta:["Rusia"]},
+  {en:"Atenas",           es:"Grecia",          acepta:["Grecia"]},
+  {en:"El Cairo",         es:"Egipto",          acepta:["Egipto"]},
+  {en:"Tokio",            es:"Japón",           acepta:["Japón"]},
+  {en:"Pekín",            es:"China",           acepta:["China"], tambien:["Beijing"]},
+  {en:"Nueva Delhi",      es:"India",           acepta:["India"]},
+  {en:"Canberra",         es:"Australia",       acepta:["Australia"]},
+  {en:"Seúl",             es:"Corea del Sur",   acepta:["Corea del Sur"]}
+];
+/* Ciencias: es = símbolo químico (se muestra), en = nombre del elemento (respuesta) */
+const ELEMENTOS = [
+  {en:"Hidrógeno", es:"H",  acepta:["H"]},  {en:"Helio",     es:"He", acepta:["He"]},
+  {en:"Litio",     es:"Li", acepta:["Li"]}, {en:"Carbono",   es:"C",  acepta:["C"]},
+  {en:"Nitrógeno", es:"N",  acepta:["N"]},  {en:"Oxígeno",   es:"O",  acepta:["O"]},
+  {en:"Flúor",     es:"F",  acepta:["F"]},  {en:"Neón",      es:"Ne", acepta:["Ne"]},
+  {en:"Sodio",     es:"Na", acepta:["Na"]}, {en:"Magnesio",  es:"Mg", acepta:["Mg"]},
+  {en:"Aluminio",  es:"Al", acepta:["Al"]}, {en:"Silicio",   es:"Si", acepta:["Si"]},
+  {en:"Fósforo",   es:"P",  acepta:["P"]},  {en:"Azufre",    es:"S",  acepta:["S"]},
+  {en:"Cloro",     es:"Cl", acepta:["Cl"]}, {en:"Argón",     es:"Ar", acepta:["Ar"]},
+  {en:"Potasio",   es:"K",  acepta:["K"]},  {en:"Calcio",    es:"Ca", acepta:["Ca"]},
+  {en:"Hierro",    es:"Fe", acepta:["Fe"]}, {en:"Cobre",     es:"Cu", acepta:["Cu"]},
+  {en:"Zinc",      es:"Zn", acepta:["Zn"]}, {en:"Plata",     es:"Ag", acepta:["Ag"]},
+  {en:"Oro",       es:"Au", acepta:["Au"]}, {en:"Mercurio",  es:"Hg", acepta:["Hg"]},
+  {en:"Plomo",     es:"Pb", acepta:["Pb"]}, {en:"Estaño",    es:"Sn", acepta:["Sn"]},
+  {en:"Yodo",      es:"I",  acepta:["I"]},  {en:"Níquel",    es:"Ni", acepta:["Ni"]},
+  {en:"Uranio",    es:"U",  acepta:["U"]},  {en:"Platino",   es:"Pt", acepta:["Pt"]}
+];
+
 /* ===================================================================
    TEMAS DEL JUEGO  ·  para agregar uno: crea una lista de 30 palabras
    con el mismo formato y agrégala aquí.
    art / uno / varios: artículo y nombre de cada palabra en las instrucciones.
+   materia: grupo en el menú de inicio.
+   Temas que no son de inglés: rn (nombres de ronda), lab (textos de la
+   pregunta) y rd (instrucciones de cada ronda). keepEs: no pasar a
+   mayúsculas lo que se muestra (p. ej. símbolos químicos).
    =================================================================== */
 const TEMAS_EN = [
-  {id:"verbos",    nombre:"Verbos",               en:"VERBS",         icono:"🏃", art:"un", uno:"verbo",     varios:"verbos",     items:VERBOS},
-  {id:"adjetivos", nombre:"Adjetivos",            en:"ADJECTIVES",    icono:"😃", art:"un", uno:"adjetivo",  varios:"adjetivos",  items:ADJETIVOS},
-  {id:"comida",    nombre:"Comida y bebida",      en:"FOOD & DRINKS", icono:"🍎", art:"un", uno:"alimento",  varios:"alimentos",  items:COMIDA},
-  {id:"cuerpo",    nombre:"Partes del cuerpo",    en:"BODY PARTS",    icono:"🧍", art:"una", uno:"parte del cuerpo", varios:"partes del cuerpo",   items:CUERPO},
+  {id:"verbos",    materia:"Inglés", nombre:"Verbos",               en:"VERBS",         icono:"🏃", art:"un", uno:"verbo",     varios:"verbos",     items:VERBOS},
+  {id:"adjetivos", materia:"Inglés", nombre:"Adjetivos",            en:"ADJECTIVES",    icono:"😃", art:"un", uno:"adjetivo",  varios:"adjetivos",  items:ADJETIVOS},
+  {id:"comida",    materia:"Inglés", nombre:"Comida y bebida",      en:"FOOD & DRINKS", icono:"🍎", art:"un", uno:"alimento",  varios:"alimentos",  items:COMIDA},
+  {id:"cuerpo",    materia:"Inglés", nombre:"Partes del cuerpo",    en:"BODY PARTS",    icono:"🧍", art:"una", uno:"parte del cuerpo", varios:"partes del cuerpo",   items:CUERPO},
   /* Matemáticas: las operaciones se generan al azar en cada partida (ver buildMathPlan) */
-  {id:"mate",      nombre:"Matemáticas básicas",  en:"MATH",          titulo:"MATH CHALLENGE", icono:"🧮", art:"una", uno:"operación", varios:"operaciones", items:[], math:true}
+  {id:"mate",      materia:"Matemáticas", nombre:"Tablas, sumas y restas", icono:"🧮", art:"una", uno:"operación", varios:"operaciones", items:[], math:true},
+  {id:"capitales", materia:"Geografía", nombre:"Capitales del mundo", icono:"🌎", art:"una", uno:"capital", varios:"capitales", items:CAPITALES,
+   rn:{ida:"¿CUÁL ES LA CAPITAL?", vuelta:"¿DE QUÉ PAÍS ES?", comp:"COMPLETA LA CAPITAL"},
+   lab:{ida:"¿Cuál es la capital de…?", vuelta:"¿De qué país es la capital?", comp:"Completa el nombre de la capital", write:"Escriban la capital en el pintarrón", hint:"País"},
+   rd:["Aparece un país. Digan cuál es su capital.","Aparece una capital. Digan de qué país es.","Aparece una capital con letras faltantes y su país. Deletreen el nombre completo."]},
+  {id:"elementos", materia:"Ciencias", nombre:"Elementos químicos", icono:"⚗️", art:"un", uno:"elemento", varios:"elementos", items:ELEMENTOS, keepEs:true,
+   rn:{ida:"¿QUÉ ELEMENTO ES?", vuelta:"¿CUÁL ES SU SÍMBOLO?", comp:"COMPLETA EL ELEMENTO"},
+   lab:{ida:"¿Qué elemento tiene este símbolo?", vuelta:"¿Cuál es su símbolo químico?", comp:"Completa el nombre del elemento", write:"Escriban el nombre del elemento en el pintarrón", hint:"Símbolo"},
+   rd:["Aparece un símbolo químico. Digan qué elemento es.","Aparece el nombre de un elemento. Digan su símbolo químico.","Aparece un elemento con letras faltantes y su símbolo. Deletreen el nombre completo."]}
 ];
-const tituloDe = t=> t.titulo || `ENGLISH ${t.en} CHALLENGE`;
+const LAB_EN = {ida:"¿Cómo se dice en inglés?", vuelta:"¿Qué significa?", comp:"Completa la palabra", write:"Escríbanlo en inglés en el pintarrón", hint:"Significado"};
+const LAB = ()=> TEMA.lab || LAB_EN;
+const upEs = x=> TEMA.keepEs ? x : x.toUpperCase();
+const sinEsp = x=> x.replace(/ /g,"");
 let TEMA = TEMAS_EN[0], ITEMS = VERBOS;
 function setTema(id){ TEMA = TEMAS_EN.find(t=>t.id===id) || TEMAS_EN[0]; ITEMS = TEMA.items; }
 const rondas = ()=> TEMA.math ? RONDAS_MATE : RONDAS;
@@ -368,14 +442,14 @@ const cap = s=>s.charAt(0).toUpperCase()+s.slice(1);
 
 /* Rondas: 10 + 10 + 5 + 5 = 30 palabras, sin repetir */
 const RONDAS = [
-  {get nombre(){ return TEMA.id==="verbos" ? "TRADUCE EL VERBO" : "TRADUCE LA PALABRA"; },      sub:"Español → inglés",      pts:10, n:10,
-   desc:()=>`Aparece ${TEMA.art} ${TEMA.uno} en español. Digan o escriban cómo se dice en inglés.`},
-  {nombre:"¿QUÉ SIGNIFICA?",       sub:"Inglés → español",      pts:10, n:10,
-   desc:()=>`Aparece ${TEMA.art} ${TEMA.uno} en inglés. Digan qué significa en español.`},
-  {nombre:"COMPLETA LA PALABRA",   sub:"Ortografía",            pts:15, n:5,
-   desc:()=>`Aparece ${TEMA.art} ${TEMA.uno} con letras faltantes y su significado. Deletreen la palabra completa.`},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.ida : TEMA.id==="verbos" ? "TRADUCE EL VERBO" : "TRADUCE LA PALABRA"; },      pts:10, n:10,
+   desc:()=>TEMA.rd ? TEMA.rd[0] : `Aparece ${TEMA.art} ${TEMA.uno} en español. Digan o escriban cómo se dice en inglés.`},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.vuelta : "¿QUÉ SIGNIFICA?"; },       pts:10, n:10,
+   desc:()=>TEMA.rd ? TEMA.rd[1] : `Aparece ${TEMA.art} ${TEMA.uno} en inglés. Digan qué significa en español.`},
+  {get nombre(){ return TEMA.rn ? TEMA.rn.comp : "COMPLETA LA PALABRA"; },   pts:15, n:5,
+   desc:()=>TEMA.rd ? TEMA.rd[2] : `Aparece ${TEMA.art} ${TEMA.uno} con letras faltantes y su significado. Deletreen la palabra completa.`},
   {nombre:"EL DESAFÍO FINAL",      sub:"Cinco retos que suben de nivel", pts:20, n:5,
-   desc:()=>"Traducir, identificar y escribir. Cada acierto vale 20 puntos: ¡todavía se puede remontar!"}
+   desc:()=>"Cinco retos mezclados que suben de nivel. Cada acierto vale 20 puntos: ¡todavía se puede remontar!"}
 ];
 /* Rondas de Matemáticas: 10 + 10 + 5 + 5 = 30 operaciones */
 const RONDAS_MATE = [
@@ -390,7 +464,7 @@ const RONDAS_MATE = [
 ];
 /* Tipos de pregunta del desafío final, de menor a mayor dificultad */
 const FINAL_TIPOS = ["esen","enes","comp","write","comphard"];
-const STORE = "english-verbs-100-v1";
+const STORE = "retos-vs-100-v1";
 
 /* ===================================================================
    ESTADO
@@ -478,10 +552,10 @@ function buildMathPlan(){
 function buildPlan(){
   if(TEMA.math) return buildMathPlan();
   const ids=shuffle([...ITEMS.keys()]);
-  const largo=i=>ITEMS[i].en.length>=4;          // para completar solo palabras de 4+ letras
+  const largo=i=>sinEsp(ITEMS[i].en).length>=4;          // para completar solo palabras de 4+ letras
   const r3=ids.filter(largo).slice(0,5);
   let resto=ids.filter(i=>!r3.includes(i));
-  const fin=resto.filter(largo).slice(0,5).sort((a,b)=>ITEMS[a].en.length-ITEMS[b].en.length || ITEMS[a].en.localeCompare(ITEMS[b].en));
+  const fin=resto.filter(largo).slice(0,5).sort((a,b)=>sinEsp(ITEMS[a].en).length-sinEsp(ITEMS[b].en).length || ITEMS[a].en.localeCompare(ITEMS[b].en));
   resto=shuffle(resto.filter(i=>!fin.includes(i)));
   const plan=[];
   resto.slice(0,10).forEach(v=>plan.push(mkQ(v,0,"esen")));
@@ -498,7 +572,7 @@ function mkQ(v,round,type){
     q.opts=shuffle([v,...pool]);
   }
   if(type==="comp"||type==="comphard"){
-    const L=V.en.length, pos=shuffle([...Array(L).keys()].slice(1));
+    const L=sinEsp(V.en).length, pos=shuffle([...Array(V.en.length).keys()].slice(1).filter(i=>V.en[i]!==" "));
     const k=type==="comp" ? Math.max(1,Math.round(L*.35)) : Math.min(L-1,Math.max(2,Math.round(L*.6)));
     q.gaps=pos.slice(0,k).sort((a,b)=>a-b);
   }
@@ -644,7 +718,7 @@ function topBar(){
   const inGame=G.phase!=="setup";
   const q=inGame&&G.plan.length&&G.qi<G.plan.length?curQ():null;
   return `<header class="top">
-    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">${esc(tituloDe(TEMA))}${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(rondas()[q.round].nombre)}`:""}</span></div>
+    <div class="brand"><span class="logo display">100 ESTUDIANTES</span><span class="sub">RETOS VS · ${esc(TEMA.materia)}: ${esc(TEMA.nombre)}${q&&G.phase==="play"?` · Ronda ${q.round+1}: ${esc(rondas()[q.round].nombre)}`:""}</span></div>
     <div class="tools">
       ${G.phase==="play"||G.phase==="intro"?`<button class="tool" id="bUndo" ${UNDO.length?"":"disabled"} title="Deshacer (Z)">↶ Deshacer</button>${G.phase==="play"?`<button class="tool" id="bPts">± Corregir puntos</button>`:""}`:""}
       <button class="tool" id="bSound">${G.sound?"🔊 Sonido":"🔇 Sin sonido"}</button>
@@ -661,8 +735,8 @@ function setupView(){
       <div class="p3">${[0,1,2].map(i=>`<input id="p${t}${i}" maxlength="20" value="${esc(tm.players[i])}" placeholder="Personaje ${i+1}" aria-label="Personaje ${i+1} del equipo ${t?"rojo":"azul"}">`).join("")}</div>
     </div>`; };
   return `<div class="screen">
-    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">${esc(tituloDe(TEMA))}</h2></div>
-    <div class="temas" role="radiogroup" aria-label="Tema del juego">${TEMAS_EN.map(t=>`<button class="tema ${t.id===TEMA.id?"on":""}" role="radio" aria-checked="${t.id===TEMA.id}" data-tema="${t.id}"><span class="ic">${t.icono}</span><b>${esc(t.nombre)}</b><small>${esc(t.en)} · 30</small></button>`).join("")}</div>
+    <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">RETOS VS</h2><div class="htema">${TEMA.icono} ${esc(TEMA.materia)} · ${esc(TEMA.nombre)}</div></div>
+    <div class="temas" role="radiogroup" aria-label="Tema del juego">${[...new Set(TEMAS_EN.map(t=>t.materia))].map(mt=>`<div class="mgrupo"><span class="mt">${esc(mt)}</span><div class="mrow2">${TEMAS_EN.filter(t=>t.materia===mt).map(t=>`<button class="tema ${t.id===TEMA.id?"on":""}" role="radio" aria-checked="${t.id===TEMA.id}" data-tema="${t.id}"><span class="ic">${t.icono}</span><b>${esc(t.nombre)}</b><small>30 ${esc(t.varios)}</small></button>`).join("")}</div></div>`).join("")}</div>
     <div class="setup">${card(0)}${card(1)}</div>
     <div class="opts-row">
       <label>⏱ Tiempo por pregunta
@@ -726,22 +800,25 @@ function questionHTML(){
   const nInRound=G.plan.filter(x=>x.round===P.round), k=nInRound.indexOf(P)+1;
   let label="", word="", body="", small=false;
   const kah=G.kahoot&&(P.type==="esen"||P.type==="enes");
-  if(P.type==="esen"){ label="¿Cómo se dice en inglés?"; word=V.pista||V.es.toUpperCase(); small=word.length>12; }
-  else if(P.type==="enes"){ label="¿Qué significa?"; word=V.en.toUpperCase(); }
-  else if(P.type==="write"){ label="Escríbanlo en inglés en el pintarrón"; word=V.pista||V.es.toUpperCase(); small=word.length>12; }
-  else { label=P.type==="comphard"?"Completa la palabra (nivel difícil)":"Completa la palabra";
-    body=`<div class="blanks">${V.en.toUpperCase().split("").map((ch,i)=>P.gaps.includes(i)?`<span class="gap ${q.revealed?"show":""} num">${q.revealed?esc(ch):"_"}</span>`:`<span class="num">${esc(ch)}</span>`).join("")}</div>
-      <div class="qhint">Significado: ${esc(V.es.toLowerCase())}</div>`; }
+  const L=LAB();
+  if(P.type==="esen"){ label=L.ida; word=V.pista||upEs(V.es); small=word.length>12; }
+  else if(P.type==="enes"){ label=L.vuelta; word=V.en.toUpperCase(); small=word.length>12; }
+  else if(P.type==="write"){ label=L.write; word=V.pista||upEs(V.es); small=word.length>12; }
+  else { label=P.type==="comphard"?L.comp+" (nivel difícil)":L.comp;
+    body=`<div class="blanks">${V.en.toUpperCase().split("").map((ch,i)=>ch===" "?`<span class="sp"></span>`:P.gaps.includes(i)?`<span class="gap ${q.revealed?"show":""} num">${q.revealed?esc(ch):"_"}</span>`:`<span class="num">${esc(ch)}</span>`).join("")}</div>
+      <div class="qhint">${esc(L.hint)}: ${esc(TEMA.lab?V.es:V.es.toLowerCase())}</div>`; }
   if(kah){
     const shapes=["▲","◆","●","■"];
     body=`<div class="opts">${P.opts.map((v,i)=>{ const txt=P.type==="esen"?ITEMS[v].en.toUpperCase():ITEMS[v].es;
-      return `<div class="opt k${i} ${q.revealed?(v===P.v?"win":"dim"):""} display"><span class="sh">${shapes[i]}</span>${esc(txt)}</div>`; }).join("")}</div>`;
+      return `<div class="opt k${i} ${q.revealed?(v===P.v?"win":"dim"):""} display ${TEMA.keepEs&&P.type==="enes"?"sym":""}"><span class="sh">${shapes[i]}</span>${esc(txt)}</div>`; }).join("")}</div>`;
   }
   let ans="";
   if(q.revealed){
     const main = P.type==="enes" ? V.es : V.en.toUpperCase();
     const alt = P.type==="enes" ? (V.acepta.length>1?`También válido: ${V.acepta.join(" · ")}`:"")
-              : (P.type==="comp"||P.type==="comphard") ? "" : `Significado: ${V.acepta.join(" · ")}`;
+              : (P.type==="comp"||P.type==="comphard") ? ""
+              : TEMA.lab ? (V.tambien?`También válido: ${V.tambien.join(" · ")}`:"")
+              : `Significado: ${V.acepta.join(" · ")}`;
     const r=q.result;
     const verdict = r ? `<div class="verdict good">✔ ${esc(teamName(r.team))} ${r.steal?"¡robó!":"acertó"} +${r.pts}</div>`
                       : `<div class="verdict bad">Nadie acertó: no hay puntos</div>`;
@@ -752,7 +829,7 @@ function questionHTML(){
   return `<div class="qcard ${ui.enter?"enter":""}">
     <div class="qmeta"><span class="badge">RONDA ${P.round+1} · ${esc(R.nombre)} · Pregunta ${k} de ${R.n}</span><span class="badge">${esc(cap(TEMA.uno))} ${G.qi+1} de 30</span><span class="badge pts">${R.pts} PUNTOS</span></div>
     ${label?`<div class="qlabel">${esc(label)}</div>`:""}
-    ${word?`<div class="qword display ${small?"small":""}">${esc(word)}</div>`:""}
+    ${word?`<div class="qword display ${small?"small":""}">${TEMA.keepEs&&(P.type==="esen"||P.type==="write")?`<span class="ptile">${esc(word)}</span>`:esc(word)}</div>`:""}
     ${body}
     ${ans}
   </div>`;
