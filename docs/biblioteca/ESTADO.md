@@ -184,3 +184,11 @@ César subió el inventario hecho en ChatGPT (`Inventario_Biblioteca_Pedagogica_
 **Comprobado:** `npm test` 39/39; `tests/e2e.mjs` pasa.
 
 **Siguiente paso:** César vuelve a publicar («publica la biblioteca»), importa el catálogo en Respaldo › Importar, y después descarga de ChatGPT los archivos y los pasa por «Importar carpeta».
+
+### Sesión 11 — 2026-12-03
+
+César pidió reunir los materiales de Teocalli 2026–2027 disponibles y subir copias a su «Archivero docente - Teocalli 2026-2027» (Drive) › «09 - Pendientes de clasificar» › **«Lote Claude – Teocalli 2026–2027»**.
+
+**Subido y comprobado en Drive (nombres y tamaños):** Duelo Teocalli (index.html + 6 temas .json), Retos VS, Examen en video «Llegada de los europeos a América», guía de materiales e `INDICE.txt`. Fuente: `materiales/` en `main`. Sin datos de alumnos.
+**No se subió por ya estar en el archivero:** presentación de aparatos y sistemas, inventario ZIP de ChatGPT, versión anterior del Duelo («prueba 100 alumnos.html», mismo tamaño que el commit `accbbbd`).
+**Solo mencionados (en el índice, sin archivo):** 45 archivos del inventario de ChatGPT y el libro de planeación anual.
