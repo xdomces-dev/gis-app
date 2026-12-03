@@ -171,3 +171,16 @@ César: «esto último está complicado» (publicar + enviar UID + volver a publ
 **Pendiente de comprobar con uso real:** subir un material (archivo a Drive), verlo, descargarlo y recargar.
 
 **Siguiente paso:** prueba real con un material; luego «Importar carpeta» con la carpeta 2026–2027 (Fase 2/5).
+
+### Sesión 10 — 2026-12-03
+
+César subió el inventario hecho en ChatGPT (`Inventario_Biblioteca_Pedagogica_1.zip`).
+
+**Terminado**
+- `herramientas/inventario-chatgpt.mjs`: convierte ese inventario al catálogo de la biblioteca con simulación previa. Agrupa variantes como versiones, componentes de cuadernillo en un recurso, vistas previas con su presentación (solo si no hay ambigüedad). Nada aprobado; escuela y ciclo contextuales no se vuelven «usos»; IDs estables (importar dos veces no duplica).
+- Fichas con **archivo pendiente** (solo enlace a ChatGPT): «Abrir en ChatGPT» y «Adjuntar el archivo»; «Importar carpeta» reconoce el archivo descargado por nombre y tamaño y lo pone en su ficha; filtro «Archivo pendiente»; conteo en Respaldo.
+- El catálogo convertido (38 recursos) se entregó a César; probado en la app en modo local sin errores.
+
+**Comprobado:** `npm test` 39/39; `tests/e2e.mjs` pasa.
+
+**Siguiente paso:** César vuelve a publicar («publica la biblioteca»), importa el catálogo en Respaldo › Importar, y después descarga de ChatGPT los archivos y los pasa por «Importar carpeta».

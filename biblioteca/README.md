@@ -62,7 +62,7 @@ biblioteca/
 
 ```bash
 cd biblioteca
-npm test                      # 36 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
+npm test                      # 39 pruebas: modelo, catálogo, versiones, derivadas, ZIP, respaldo, paquetes, herramientas
 node tests/e2e.mjs            # flujo completo en Chromium (modo local), HTML aislado, teléfono 390 px
 bash tests/nube/correr.sh     # emuladores de Firebase (requiere Java): reglas de Firestore y Storage, flujo con Storage y flujo con Drive simulado
 ```
