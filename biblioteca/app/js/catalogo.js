@@ -193,6 +193,28 @@ export function crearCatalogo(almacen) {
       return rep;
     },
 
+    /**
+     * Completa un archivo que estaba registrado solo como enlace (p. ej. del inventario de ChatGPT):
+     * sube el archivo real y lo pone en su misma ficha. El enlace original se conserva como «urlFuente».
+     */
+    async completarArchivo(archivoId, { blob, nombre, mime = '', hash = '', fechaArchivo = '' }) {
+      const a = buscar('archivos', archivoId);
+      if (!a) throw new Error('Archivo no encontrado');
+      if (!a.pendienteBinario) throw new Error('Este archivo ya tiene su contenido guardado');
+      const huella = hash || await sha256(blob);
+      const rutaPropuesta = rutaArchivo(a.recursoId, a.versionId, a.id, nombre || a.nombre);
+      const subido = await almacen.subirArchivo(rutaPropuesta, blob, { mime: mime || blob.type, recursoId: a.recursoId, hash: huella, nombre: nombre || a.nombre });
+      await actualizar('archivos', a.id, {
+        ruta: subido?.ruta || rutaPropuesta, hash: huella, mime: mime || blob.type || '', tamano: blob.size,
+        fechaArchivo: fechaArchivo || a.fechaArchivo || '', pendienteBinario: false, urlFuente: a.url || '', url: '', completadoEn: ahoraISO(),
+      });
+      avisar();
+      return buscar('archivos', a.id);
+    },
+
+    /** Archivos registrados sin contenido todavía (solo enlace a su origen). */
+    archivosPendientes: () => datos.archivos.filter(a => a.pendienteBinario),
+
     async agregarArchivos(versionId, archivos) {
       const v = buscar('versiones', versionId);
       if (!v) throw new Error('Versión no encontrada');

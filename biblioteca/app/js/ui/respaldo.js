@@ -12,6 +12,7 @@ export function vistaRespaldo(cat, contenedor) {
   const conVarias = activos.filter(r => cat.versionesDe(r.id).length > 1);
   const sinElegida = conVarias.filter(r => !r.versionElegidaId).length;
   const sinArchivos = activos.filter(r => !cat.archivosDelRecurso(r.id).length).length;
+  const pendientesTraer = d.archivos.filter(a => a.pendienteBinario).length;
   const pendientesRevision = d.versiones.filter(v => v.estado === 'pendiente_revision').length;
   const inferidos = activos.filter(r => Object.values(r.procedencia || {}).some(p => p.origen !== 'cesar')).length;
   const incompletas = d.importaciones.filter(i => i.estado !== 'completa');
@@ -28,6 +29,7 @@ export function vistaRespaldo(cat, contenedor) {
       li(sinElegida, 'con varias versiones y ninguna elegida', '#/?estado=sin_elegida'),
       li(pendientesRevision, 'versiones pendientes de revisión', '#/?estado=pendiente_revision'),
       li(sinArchivos, 'fichas sin archivo ni enlace'),
+      li(pendientesTraer, 'archivos pendientes de traer (solo enlace a su origen)', '#/?pendientes=1'),
       li(incompletas.length, 'importaciones o publicaciones incompletas')),
     incompletas.length ? h('details', {}, h('summary', {}, 'Ver importaciones incompletas'),
       h('ul', {}, incompletas.map(i => h('li', {}, h('a', { href: '#/r/' + i.reporte?.recursoId }, i.id), ' — ', (i.reporte?.fallos || []).map(f => f.nombre).join(', ') || 'faltan archivos', h('small', { class: 'tenue' }, ' · vuelve a importar el mismo paquete para completarla'))))) : null);

@@ -61,6 +61,7 @@ export function filtrar(recursos, f, ix) {
       if (f.escuela && !cs.some(c => normalizar(c.escuela) === normalizar(f.escuela))) return false;
     }
     if (f.sinClasificar && (r.tipoRecurso && r.temaIds.length && r.grados.length)) return false;
+    if (f.pendientes && !(ix.archivosPorRecurso.get(r.id) || []).some(a => a.pendienteBinario)) return false;
     if (palabras.length) {
       const t = textoRecurso(r, ix);
       if (!palabras.every(p => t.includes(p))) return false;

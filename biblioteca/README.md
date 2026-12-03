@@ -73,6 +73,9 @@ bash tests/nube/correr.sh     # emuladores de Firebase (requiere Java): reglas d
 # Inventario (Fase 2): solo lectura; la salida NO puede quedar en este repo público
 node herramientas/inventario.mjs --raiz "D:\Escuela\2026-2027" --salida "C:\biblioteca-inventario\laptop" --equipo laptop
 
+# Inventario hecho en ChatGPT → catálogo (fichas con archivo pendiente; ver docs/biblioteca/FUENTES.md)
+node herramientas/inventario-chatgpt.mjs inventario.json --salida <carpeta privada>
+
 # Paquete de publicación
 node herramientas/empaquetar.mjs --titulo "Juego del cuerpo humano" --tipo juego --grados 1 --salida ./paquetes juego.html portada.png:miniatura
 ```

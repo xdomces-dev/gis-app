@@ -12,10 +12,10 @@ export function vistaCatalogo(cat, contenedor, params = {}) {
   // Enlaces como #/?tema=… o #/?estado=sin_elegida aplican ese filtro.
   const alias = { tema: 'temaId', coleccion: 'coleccionId' };
   const permitidos = ['tipo', 'formato', 'uso', 'grado', 'asignatura', 'campo', 'temaId', 'coleccionId', 'ciclo', 'escuela', 'estado', 'q'];
-  const desdeEnlace = Object.entries(params).map(([k, v]) => [alias[k] || k, v]).filter(([k]) => permitidos.includes(k) || k === 'sinClasificar');
+  const desdeEnlace = Object.entries(params).map(([k, v]) => [alias[k] || k, v]).filter(([k]) => permitidos.includes(k) || k === 'sinClasificar' || k === 'pendientes');
   if (desdeEnlace.length) {
     for (const k of Object.keys(filtros)) delete filtros[k];
-    for (const [k, v] of desdeEnlace) filtros[k] = k === 'sinClasificar' ? v === '1' : v;
+    for (const [k, v] of desdeEnlace) filtros[k] = k === 'sinClasificar' || k === 'pendientes' ? v === '1' : v;
   }
   const datos = cat.datos;
   const fac = facetas(datos);
@@ -35,6 +35,7 @@ export function vistaCatalogo(cat, contenedor, params = {}) {
     filtro('escuela', 'Escuela', fac.escuelas),
     filtro('estado', 'Versiones', { ...ESTADOS_VERSION, sin_elegida: 'Sin versión elegida' }),
     h('label', { class: 'casilla' }, h('input', { type: 'checkbox', name: 'sinClasificar', checked: !!filtros.sinClasificar }), h('span', {}, 'Por clasificar')),
+    h('label', { class: 'casilla' }, h('input', { type: 'checkbox', name: 'pendientes', checked: !!filtros.pendientes }), h('span', {}, 'Archivo pendiente')),
     h('label', { class: 'casilla' }, h('input', { type: 'checkbox', name: 'verArchivados', checked: !!filtros.verArchivados }), h('span', {}, 'Ver archivados')),
     h('button', { type: 'button', class: 'btn btn-sm', onclick: () => { for (const k of Object.keys(filtros)) delete filtros[k]; prefs.guardar('filtros', filtros); vistaCatalogo(cat, contenedor); } }, 'Limpiar filtros'));
 

@@ -30,6 +30,7 @@ export function vistaImportar(cat, contenedor) {
   const cuerpo = [];
   if (estado) {
     const nuevos = estado.grupos.filter(g => g.estado !== 'ya_importado');
+    const completan = estado.grupos.reduce((s, g) => s + (g.completan?.length || 0), 0);
     const ya = estado.grupos.length - nuevos.length;
     const btn = h('button', { class: 'btn btn-primario', type: 'button' }, `Importar ${nuevos.filter(g => g.incluir !== false).length} material(es)`);
     btn.addEventListener('click', async () => {
@@ -43,6 +44,7 @@ export function vistaImportar(cat, contenedor) {
     cuerpo.push(
       h('div', { class: 'bloque' },
         h('h2', {}, 'Revisión antes de importar'),
+        completan ? h('p', {}, h('strong', {}, `${completan} archivo(s) son los que faltaban en fichas ya registradas`), ' (por ejemplo, del inventario de ChatGPT): se guardarán en esas fichas, sin crear duplicados.') : null,
         h('p', {}, `${estado.grupos.length} material(es) encontrados: ${nuevos.length} nuevos o con archivos nuevos, ${ya} ya estaban en la biblioteca. ${estado.omitidos.length} archivo(s) omitidos (temporales, vacíos o del sistema).`),
         estado.grupos.some(g => g.sugerencia && g.estado !== 'ya_importado') ? h('p', { class: 'aviso-mini' }, `${estado.grupos.filter(g => g.sugerencia && g.estado !== 'ya_importado').length} material(es) parecen trámites administrativos o tienen datos de alumnos: quedaron desmarcados. Revísalos; si alguno sí es material de clase, márcalo.`) : null,
         h('p', { class: 'tenue' }, 'Se agrupan por carpeta y nombre: «Tema.pptx» y «Tema.pdf» quedan en un mismo material. Tipo y etiquetas se deducen y quedan como «inferidos» hasta que los confirmes. Todo entra como «pendiente de revisión».'),
@@ -52,19 +54,21 @@ export function vistaImportar(cat, contenedor) {
         casilla.addEventListener('change', () => { g.incluir = casilla.checked; btn.textContent = `Importar ${nuevos.filter(x => x.incluir !== false).length} material(es)`; });
         return h('li', { class: 'grupo-' + g.estado },
           h('label', { class: 'casilla' }, casilla, h('strong', {}, g.titulo)),
+          g.completan?.length ? chip(`Completa ${g.completan.length} ficha(s) pendiente(s)`, 'chip-uso') : null,
           g.estado === 'ya_importado' ? chip('Ya en la biblioteca', 'chip-uso') : g.estado === 'parcial' ? chip('Algunos archivos ya estaban', 'chip-pendiente') : null,
           g.sugerencia && g.estado !== 'ya_importado' ? chip('¿' + g.sugerencia + '? desmarcado', 'chip-pendiente') : null,
           g.tipo ? chip(TIPOS_RECURSO[g.tipo], 'chip-tipo') : null,
           h('small', { class: 'tenue' }, ' ' + (g.carpeta || '(raíz)')),
           h('ul', { class: 'lista-compacta' }, g.archivos.map(a => h('li', {}, a.nombre, h('small', { class: 'tenue' }, ` · ${ROLES_ARCHIVO[a.rol]} · ${fmtBytes(a.tamano)}`),
             a.yaEnBiblioteca ? h('small', {}, ' · ya está en ', h('a', { href: '#/r/' + a.yaEnBiblioteca.recursoId }, cat.recurso(a.yaEnBiblioteca.recursoId)?.titulo || 'otro recurso')) : null,
-            a.repetidoEn ? h('small', {}, ' · copia idéntica de ' + a.repetidoEn) : null))));
+            a.repetidoEn ? h('small', {}, ' · copia idéntica de ' + a.repetidoEn) : null,
+            a.completa ? h('small', {}, ' · va a su ficha: ', h('a', { href: '#/r/' + a.completa.recursoId }, cat.recurso(a.completa.recursoId)?.titulo || 'ficha')) : null))));
       })),
       estado.omitidos.length ? h('details', {}, h('summary', {}, `Omitidos (${estado.omitidos.length})`), h('ul', { class: 'lista-compacta' }, estado.omitidos.map(o => h('li', {}, `${o.ruta} — ${o.motivo}`)))) : null);
   }
   if (resultado) {
     cuerpo.push(h('div', { class: 'aviso', role: 'status' },
-      h('p', {}, h('strong', {}, `Importación terminada: ${resultado.creados.filter(c => !c.repetida).length} material(es) nuevos.`), ` ${resultado.omitidos.length} omitidos.`),
+      h('p', {}, h('strong', {}, `Importación terminada: ${resultado.creados.filter(c => !c.repetida).length} material(es) nuevos.`), ` ${resultado.completados ? resultado.completados + ' archivo(s) completaron fichas pendientes. ' : ''}${resultado.omitidos.length} omitidos.`),
       resultado.fallos.length ? h('p', {}, 'Con fallos: ' + resultado.fallos.map(f => `${f.titulo} (${f.fallos.map(x => x.nombre + ': ' + x.error).join(', ')})`).join('; ') + '. Vuelve a elegir la carpeta para reintentar: lo ya guardado no se repite.') : null,
       h('p', {}, h('a', { href: '#/?sinClasificar=1' }, 'Ver los materiales por clasificar'))));
   }

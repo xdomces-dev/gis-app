@@ -137,6 +137,7 @@ function tarjetaVersion(cat, r, v, usos) {
 }
 
 function filaArchivo(cat, a) {
+  if (a.pendienteBinario) return filaPendiente(cat, a);
   const caja = h('div', { class: 'previa-caja' });
   const c = categoriaFormato(a);
   const puedeVer = ['imagen', 'pdf', 'html', 'video', 'audio', 'texto'].includes(c) && a.ruta;
@@ -154,6 +155,29 @@ function filaArchivo(cat, a) {
       a.ruta ? h('button', { class: 'btn btn-sm', type: 'button', onclick: () => intentar(() => descargar(cat, a)) }, '⬇ Descargar') : null,
       a.ruta && ['imagen', 'pdf'].includes(c) ? h('button', { class: 'btn btn-sm', type: 'button', onclick: () => imprimir(cat, a) }, '🖨 Imprimir') : null),
     caja);
+}
+
+/** Archivo registrado sin contenido (p. ej. del inventario de ChatGPT): enlace al origen + adjuntar. */
+function filaPendiente(cat, a) {
+  const c = categoriaFormato({ nombre: a.nombre });
+  const input = h('input', { type: 'file', hidden: true, 'aria-label': 'Adjuntar ' + a.nombre });
+  input.addEventListener('change', async () => {
+    const f = input.files[0];
+    if (!f) return;
+    if (a.tamano != null && f.size !== a.tamano && !(await confirmar(`El archivo elegido pesa ${fmtBytes(f.size)} y el registrado ${fmtBytes(a.tamano)}. ¿Es el mismo material?`))) return;
+    await intentar(() => cat.completarArchivo(a.id, { blob: f, nombre: a.nombre, mime: f.type, fechaArchivo: f.lastModified ? new Date(f.lastModified).toISOString() : '' }), 'Archivo guardado en su ficha');
+  });
+  return h('div', { class: 'archivo archivo-pendiente' },
+    h('div', { class: 'archivo-info' },
+      h('span', { 'aria-hidden': 'true' }, ICONOS[c] || '📄'),
+      h('span', { class: 'nombre-archivo' }, a.nombre),
+      h('small', { class: 'mono' }, [a.formato, ROLES_ARCHIVO[a.rol], a.tamano != null ? fmtBytes(a.tamano) : null].filter(Boolean).join(' · ')),
+      chip('Archivo pendiente', 'chip-pendiente')),
+    h('p', { class: 'aviso-mini' }, `El archivo todavía no está en la biblioteca: está en tu ${a.enlacePrivado || 'origen'}. Descárgalo desde ahí y adjúntalo aquí, o pásalo por «Importar carpeta» (se reconoce por nombre y tamaño).`),
+    a.miembrosZip?.length ? h('details', {}, h('summary', {}, `Contiene ${a.miembrosZip.length} archivo(s)`), h('ul', { class: 'lista-compacta' }, a.miembrosZip.map(m => h('li', {}, m.nombre, h('small', { class: 'tenue' }, ` · ${fmtBytes(m.bytes)}${m.uso ? ' · ' + m.uso : ''}`))))) : null,
+    h('div', { class: 'archivo-acciones' },
+      a.url ? h('button', { class: 'btn btn-sm', type: 'button', onclick: () => intentar(() => abrir(cat, a)) }, `↗ Abrir en ${a.enlacePrivado || 'origen'}`) : null,
+      h('button', { class: 'btn btn-sm btn-primario', type: 'button', onclick: () => input.click() }, '📎 Adjuntar el archivo'), input));
 }
 
 async function imprimir(cat, a) {

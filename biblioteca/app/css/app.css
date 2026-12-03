@@ -305,3 +305,5 @@ progress { width: 100%; margin-top: .6rem; accent-color: var(--accent); }
 /* ---------- Aviso de Google Drive ---------- */
 .aviso-drive { margin-left: var(--lateral); display: flex; gap: .7rem; align-items: center; flex-wrap: wrap; background: #fff7e6; border-bottom: 1px solid #f0c98a; color: #5c3a00; padding: .6rem 2rem; }
 @media (max-width: 860px) { .aviso-drive { margin-left: 0; padding: .6rem 16px; } }
+.archivo-pendiente { border: 1px dashed #f0c98a; background: #fffcf5; }
+.bloque { overflow-wrap: anywhere; }

@@ -73,6 +73,8 @@ export function agruparArchivos(archivos) {
 /** Calcula huellas y marca qué ya existe en la biblioteca. */
 export async function revisarGrupos(cat, grupos, alProgresar = () => {}) {
   const existentes = new Map(cat.datos.archivos.filter(a => a.hash).map(a => [a.hash, a]));
+  // Fichas que esperan su archivo (p. ej. inventario de ChatGPT): se reconocen por nombre y tamaño.
+  const pendientes = new Map(cat.datos.archivos.filter(a => a.pendienteBinario && a.tamano != null).map(a => [normalizar(a.nombre) + '|' + a.tamano, a]));
   const vistos = new Map(); // hash → primera ruta en esta misma carpeta (duplicados internos)
   const total = grupos.reduce((s, g) => s + g.archivos.length, 0);
   let n = 0;
@@ -84,11 +86,19 @@ export async function revisarGrupos(cat, grupos, alProgresar = () => {}) {
       a.hash = a.hash || await sha256(a.blob);
       a.yaEnBiblioteca = existentes.get(a.hash) || null;
       a.repetidoEn = !a.yaEnBiblioteca && vistos.has(a.hash) ? vistos.get(a.hash) : null;
+      const clavePendiente = normalizar(a.nombre) + '|' + a.tamano;
+      a.completa = !a.yaEnBiblioteca && !a.repetidoEn && pendientes.has(clavePendiente) ? pendientes.get(clavePendiente) : null;
+      if (a.completa) pendientes.delete(clavePendiente); // un archivo completa una sola ficha
       if (!vistos.has(a.hash)) vistos.set(a.hash, a.ruta);
       alProgresar(++n, total);
     }
-    g.nuevos = g.archivos.filter(a => !a.yaEnBiblioteca && !a.repetidoEn);
-    g.estado = g.nuevos.length === 0 ? 'ya_importado' : (g.nuevos.length < g.archivos.length ? 'parcial' : 'nuevo');
+    g.completan = g.archivos.filter(a => a.completa);
+    g.nuevos = g.archivos.filter(a => !a.yaEnBiblioteca && !a.repetidoEn && !a.completa);
+    g.estado = g.nuevos.length === 0 && g.completan.length === 0 ? 'ya_importado'
+      : g.nuevos.length === 0 ? 'completa_fichas'
+      : (g.nuevos.length < g.archivos.length ? 'parcial' : 'nuevo');
+    // Un archivo que completa una ficha esperada es material ya reconocido: no se desmarca por su nombre.
+    if (g.completan.length && !g.nuevos.length) g.incluir = undefined;
   }
   return grupos;
 }
@@ -103,6 +113,13 @@ export async function importarGrupos(cat, grupos, { alProgresar = () => {} } = {
   let i = 0;
   for (const g of grupos) if (g.estado === 'ya_importado' || g.incluir === false) res.omitidos.push({ titulo: g.titulo, motivo: g.estado === 'ya_importado' ? 'ya estaba en la biblioteca' : 'excluido' });
   for (const g of aImportar) {
+    for (const a of g.completan || []) {
+      try {
+        await cat.completarArchivo(a.completa.id, { blob: a.blob, nombre: a.nombre, mime: a.mime, hash: a.hash, fechaArchivo: a.fecha });
+        res.completados = (res.completados || 0) + 1;
+      } catch (e) { res.fallos.push({ titulo: g.titulo, fallos: [{ nombre: a.nombre, error: e.message || String(e) }] }); }
+    }
+    if (!g.nuevos.length) { alProgresar(++i, aImportar.length); continue; }
     const clave = 'carpeta_' + (await sha256(new TextEncoder().encode(g.nuevos.map(a => a.hash).sort().join('|')).buffer)).slice(0, 32);
     const carpetas = g.carpeta.split('/').filter(Boolean);
     const evidencia = 'Importación de carpeta: ' + (g.carpeta || '(raíz)');
