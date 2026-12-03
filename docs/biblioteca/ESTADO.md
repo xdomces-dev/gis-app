@@ -192,3 +192,16 @@ César pidió reunir los materiales de Teocalli 2026–2027 disponibles y subir 
 **Subido y comprobado en Drive (nombres y tamaños):** Duelo Teocalli (index.html + 6 temas .json), Retos VS, Examen en video «Llegada de los europeos a América», guía de materiales e `INDICE.txt`. Fuente: `materiales/` en `main`. Sin datos de alumnos.
 **No se subió por ya estar en el archivero:** presentación de aparatos y sistemas, inventario ZIP de ChatGPT, versión anterior del Duelo («prueba 100 alumnos.html», mismo tamaño que el commit `accbbbd`).
 **Solo mencionados (en el índice, sin archivo):** 45 archivos del inventario de ChatGPT y el libro de planeación anual.
+
+### Sesión 12 — 2026-12-03
+
+César aclaró que el «Archivero docente» lo creó ChatGPT y pidió una vía para que lo que tiene en ChatGPT entre a la biblioteca con un prompt.
+
+**Terminado**
+- **Respaldo › Importar** acepta ahora el inventario de ChatGPT: `inventario.json` solo (fichas con archivo pendiente) o un **ZIP con `inventario.json` + carpeta `archivos/`**. Crea las fichas sin duplicar y pone cada archivo en su ficha. Emparejamiento: carpeta `archivos/<id>/` o prefijo `<id>__` → SHA-256 declarado → mismo nombre y tamaño. Lo que no empareja se informa y no se importa.
+- El convertidor vive ahora en `app/js/inventario-chatgpt.js` (navegador y Node; SHA-1 en JS puro, mismos IDs que el catálogo ya entregado). La herramienta de línea de comandos lo reutiliza.
+- Prompt para ChatGPT: [`PROMPT-CHATGPT.md`](PROMPT-CHATGPT.md).
+
+**Comprobado:** `npm test` 40/40 (incluye ZIP con carpeta raíz, repetir sin duplicar y JSON solo); `tests/e2e.mjs` pasa; el inventario real da 38 recursos / 40 versiones / 50 archivos pendientes por la vía nueva.
+
+**Siguiente paso:** «publica la biblioteca» (la versión publicada aún no tiene esto); César pega el prompt en ChatGPT, descarga el ZIP y lo sube en Respaldo › Importar.

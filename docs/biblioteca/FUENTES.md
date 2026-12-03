@@ -31,6 +31,7 @@ Un prompt no amplía permisos ni recupera historiales completos. Mover una fuent
 - `Inventario_Biblioteca_Pedagogica_1.zip`: 50 archivos de dos bloques («Diversidad cultural y feria de culturas», «Diversidad lingüística y diccionario»), 26 miembros de ZIP y 9 relaciones. **Sin binarios**: enlaces privados a la biblioteca de archivos de ChatGPT de César.
 - Convertido con `biblioteca/herramientas/inventario-chatgpt.mjs` a 38 recursos / 40 versiones / 50 archivos pendientes (todo «pendiente de revisión»). El JSON resultante NO se guarda en el repo (es privado); se entregó a César para importarlo en Respaldo › Importar.
 - Tres vistas previas quedaron sin asignar por ambigüedad (ver la simulación).
+- Para traer los archivos reales: prompt en `PROMPT-CHATGPT.md` (ZIP con `inventario.json` + `archivos/`, se sube en Respaldo › Importar).
 
 ### Dónde están los archivos (dicho por César, 2026-11-30)
 

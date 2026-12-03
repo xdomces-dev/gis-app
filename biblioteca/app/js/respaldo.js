@@ -3,6 +3,8 @@
 
 import { escribirZip, leerZip } from './zip.js';
 import { TIPOS_RECURSO, ESTADOS_VERSION, ROLES_ARCHIVO } from './modelo.js';
+import { convertirInventario, esInventarioChatGPT } from './inventario-chatgpt.js';
+import { sha256 } from './util.js';
 
 const seguro = (s) => String(s || '').replace(/[\\/:*?"<>|\u0000-\u001f]/g, '_').replace(/\s+/g, ' ').trim().slice(0, 80) || 'sin_nombre';
 
@@ -81,9 +83,24 @@ export async function importarArchivo(cat, archivo) {
     const json = JSON.parse(await archivo.text());
     if (json.formato === 'biblioteca-catalogo/1') return { tipo: 'catalogo', reporte: await cat.importarCatalogo(json) };
     if (json.formato === 'biblioteca-paquete/1') return { tipo: 'paquete', reporte: await cat.importarPaquete(json, new Map()) };
-    throw new Error('JSON sin formato reconocido (se esperaba biblioteca-catalogo/1 o biblioteca-paquete/1)');
+    if (esInventarioChatGPT(json)) return importarInventario(cat, json, new Map());
+    throw new Error('JSON sin formato reconocido (se esperaba biblioteca-catalogo/1, biblioteca-paquete/1 o un inventario de ChatGPT)');
   }
   const contenido = await leerZip(archivo);
+  const nombreInv = [...contenido.keys()].filter(k => /(^|\/)inventario\.json$/i.test(k)).sort((a, b) => a.length - b.length)[0];
+  if (nombreInv && !contenido.has('catalogo.json')) {
+    const inv = JSON.parse(await contenido.get(nombreInv).text());
+    if (esInventarioChatGPT(inv)) {
+      const pref = nombreInv.slice(0, nombreInv.length - 'inventario.json'.length); // ZIP con carpeta raíz
+      const contenidoRel = new Map([...contenido].filter(([k]) => k.startsWith(pref)).map(([k, v]) => [k.slice(pref.length), v]));
+      const basura = (k) => /\/$/.test(k) || /(^|\/)(__MACOSX\/|\.DS_Store$|Thumbs\.db$|desktop\.ini$)/i.test(k);
+      const conCarpeta = [...contenidoRel.keys()].some(k => /^archivos\//i.test(k) && !basura(k));
+      // Con carpeta «archivos/» solo cuenta lo que está dentro; sin ella, todo menos los metadatos de la raíz.
+      const resto = new Map([...contenidoRel].filter(([k]) => k !== 'inventario.json' && !basura(k) &&
+        (conCarpeta ? /^archivos\//i.test(k) : !(!k.includes('/') && /\.(csv|md|txt)$/i.test(k)))));
+      return importarInventario(cat, inv, resto);
+    }
+  }
   if (contenido.has('catalogo.json')) {
     const json = JSON.parse(await contenido.get('catalogo.json').text());
     const blobs = new Map();
@@ -102,4 +119,54 @@ export async function importarArchivo(cat, archivo) {
     return { tipo: 'paquete', reporte: await cat.importarPaquete(manifest, porNombre) };
   }
   throw new Error('El ZIP no contiene catalogo.json ni manifest.json');
+}
+
+const base = (k) => k.split('/').pop();
+const normNombre = (n) => String(n || '').normalize('NFC').trim().toLowerCase();
+
+/**
+ * Inventario de ChatGPT (JSON solo, o ZIP con inventario.json + archivos): crea las fichas
+ * (todo «pendiente de revisión», sin duplicar) y, si vienen los archivos, los pone en su ficha.
+ * Emparejamiento, del más seguro al menos: carpeta o prefijo con el ID del inventario
+ * (archivos/GEO01-01/…, GEO01-01__nombre.png) → SHA-256 declarado → mismo nombre y mismo tamaño.
+ * Un archivo del ZIP que no empareja con ninguna ficha se informa; no se crea nada a ciegas.
+ */
+async function importarInventario(cat, inv, entradas) {
+  const { catalogo, reporte: conv } = convertirInventario(inv);
+  const rep = await cat.importarCatalogo(catalogo);
+  const r = { ...rep, recursos: conv.recursos, dudas: conv.dudas || [], completados: [], yaTenian: 0, sinFicha: [], fallos: [], pendientes: 0 };
+  const shaInv = new Map((inv.archivos || []).filter(a => a.sha256).map(a => [a.id, String(a.sha256).toLowerCase()]));
+  const deCatalogo = new Set(catalogo.archivos.map(a => a.id));
+  const fichas = cat.datos.archivos.filter(a => deCatalogo.has(a.id));
+  const usadas = new Set();
+  const porId = new Map(fichas.filter(a => a.inventarioId).map(a => [a.inventarioId, a]));
+
+  for (const [k, blob] of entradas) {
+    let a = null;
+    const partes = k.split('/');
+    for (const p of partes.slice(0, -1)) if (porId.has(p)) a = porId.get(p);
+    if (!a) {
+      const m = /^([A-Za-z0-9][A-Za-z0-9_.-]*?)(?:__| - )/.exec(base(k));
+      if (m && porId.has(m[1])) a = porId.get(m[1]);
+    }
+    if (!a && shaInv.size) {
+      const h = await sha256(blob);
+      for (const f of fichas) if (shaInv.get(f.inventarioId) === h) { a = f; break; }
+    }
+    if (!a) {
+      const n = normNombre(base(k));
+      const candidatos = fichas.filter(f => !usadas.has(f.id) && normNombre(f.nombre) === n && (f.tamano == null || f.tamano === blob.size));
+      if (candidatos.length === 1) a = candidatos[0];
+    }
+    if (!a || usadas.has(a.id)) { r.sinFicha.push(k); continue; }
+    usadas.add(a.id);
+    const actual = cat.datos.archivos.find(x => x.id === a.id);
+    if (!actual?.pendienteBinario) { r.yaTenian++; continue; }
+    try {
+      await cat.completarArchivo(a.id, { blob, nombre: a.nombre });
+      r.completados.push(a.nombre);
+    } catch (e) { r.fallos.push(`${a.nombre}: ${e.message}`); }
+  }
+  r.pendientes = cat.datos.archivos.filter(x => deCatalogo.has(x.id) && x.pendienteBinario).length;
+  return { tipo: 'inventario', reporte: r };
 }

@@ -27,7 +27,7 @@ Abrir <http://localhost:5180>. Los datos se guardan **solo en ese navegador** (I
 | Temas | Árbol campo › asignatura › bloque › tema › subtema; botón para traer los 140 temas de Gestión Pedagógica (GIS) con vínculo |
 | Colecciones | Colecciones, proyectos y propuestas metodológicas |
 | Criterios | Criterios de diseño versionados (editar crea versión nueva) |
-| Respaldo | Estado de la recuperación; ZIP completo que se abre sin la app; importar respaldos o paquetes de publicación sin duplicar |
+| Respaldo | Estado de la recuperación; ZIP completo que se abre sin la app; importar respaldos, paquetes de publicación o el inventario de ChatGPT (JSON, o ZIP con `inventario.json` + `archivos/`; prompt en `docs/biblioteca/PROMPT-CHATGPT.md`) sin duplicar |
 
 ## Seguridad de los HTML importados
 

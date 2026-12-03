@@ -76,3 +76,40 @@ test('importar dos veces no duplica; el archivo real completa su ficha sin crear
   assert.equal(cat.archivosPendientes().length, 6);
   await assert.rejects(cat.completarArchivo(completado.id, { blob: new Blob(['y']) }), /ya tiene/);
 });
+
+test('Respaldo › Importar: ZIP de ChatGPT con inventario.json + archivos crea fichas y les pone su archivo', async () => {
+  const { escribirZip } = await import('../app/js/zip.js');
+  const { importarArchivo } = await import('../app/js/respaldo.js');
+  const cat = crearCatalogo(crearAlmacenMemoria()); await cat.cargar();
+  const enc = (t) => new TextEncoder().encode(t);
+  const zipBlob = await escribirZip([
+    { nombre: 'Lote 1/inventario.json', datos: enc(JSON.stringify(inv())) },
+    { nombre: 'Lote 1/LEEME.md', datos: enc('notas') },
+    { nombre: 'Lote 1/archivos/G1/Diversidad_cultural_15_culturas.pptx', datos: enc('x'.repeat(600)) }, // por carpeta con ID
+    { nombre: 'Lote 1/archivos/L1__Diccionario_Lexico.pptx', datos: enc('y'.repeat(700)) },              // por prefijo con ID
+    { nombre: 'Lote 1/archivos/Portada.png', datos: enc('z'.repeat(100)) },                              // por nombre y tamaño
+    { nombre: 'Lote 1/archivos/Pagina 1.png', datos: enc('w'.repeat(5)) },                               // tamaño distinto: no se adivina
+    { nombre: 'Lote 1/archivos/Otro.pdf', datos: enc('q') },
+  ]);
+  const f = new File([zipBlob], 'Biblioteca_ChatGPT_lote1.zip');
+  const { tipo, reporte: r } = await importarArchivo(cat, f);
+  assert.equal(tipo, 'inventario');
+  assert.equal(r.completados.length, 3);
+  assert.deepEqual(r.sinFicha.sort(), ['archivos/Otro.pdf', 'archivos/Pagina 1.png']);
+  assert.equal(r.pendientes, 4);
+  assert.ok(cat.datos.versiones.every(v => v.estado === 'pendiente_revision'));
+  const g1 = cat.datos.archivos.find(x => x.inventarioId === 'G1');
+  assert.equal((await (await cat.blobArchivo(g1)).text()).length, 600);
+  // Repetir el mismo ZIP no duplica ni vuelve a subir.
+  const n = { rec: cat.datos.recursos.length, arc: cat.datos.archivos.length };
+  const { reporte: r2 } = await importarArchivo(cat, new File([zipBlob], 'Biblioteca_ChatGPT_lote1.zip'));
+  assert.equal(r2.nuevos, 0);
+  assert.equal(r2.completados.length, 0);
+  assert.equal(r2.yaTenian, 3);
+  assert.deepEqual({ rec: cat.datos.recursos.length, arc: cat.datos.archivos.length }, n);
+  // También acepta el inventario.json solo (sin archivos).
+  const cat2 = crearCatalogo(crearAlmacenMemoria()); await cat2.cargar();
+  const solo = await importarArchivo(cat2, new File([JSON.stringify(inv())], 'inventario.json'));
+  assert.equal(solo.tipo, 'inventario');
+  assert.equal(cat2.archivosPendientes().length, 7);
+});

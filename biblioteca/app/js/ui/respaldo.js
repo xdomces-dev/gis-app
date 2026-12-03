@@ -81,6 +81,16 @@ function li(n, texto, href) {
 }
 
 function describir({ tipo, reporte: r }) {
+  if (tipo === 'inventario') {
+    const lista = (t, xs) => xs.length ? h('p', {}, `${t} (${xs.length}): ${xs.slice(0, 15).join(', ')}${xs.length > 15 ? '…' : ''}`) : null;
+    return [
+      h('p', {}, h('strong', {}, 'Inventario de ChatGPT importado. '), `${r.nuevos} registro(s) nuevos, ${r.existentes} ya existían (no se duplicaron). Todo queda «pendiente de revisión».`),
+      h('p', {}, `Archivos puestos en su ficha: ${r.completados.length}` + (r.yaTenian ? ` · ya tenían archivo: ${r.yaTenian}` : '') + ` · siguen sin archivo: ${r.pendientes}.`),
+      lista('No se reconocieron (no se importaron)', r.sinFicha),
+      lista('Fallaron', r.fallos),
+      r.pendientes ? h('p', {}, 'Para ver los que faltan: Catálogo › filtro «Archivo pendiente».') : null,
+    ];
+  }
   if (tipo === 'catalogo') {
     return [h('p', {}, h('strong', {}, 'Catálogo importado. '), `${r.nuevos} registro(s) nuevos, ${r.existentes} ya existían (no se tocaron), ${r.archivosRestaurados} archivo(s) restaurados.`),
       r.archivosFaltantes.length ? h('p', {}, `Sin archivo (${r.archivosFaltantes.length}): ${r.archivosFaltantes.slice(0, 20).join(', ')}${r.archivosFaltantes.length > 20 ? '…' : ''}`) : null];
