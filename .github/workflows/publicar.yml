@@ -1,0 +1,29 @@
+# Publica GIS en Firebase Hosting (https://docenteappd.web.app)
+# - Automático: cada vez que se hace merge a main con cambios en public/ o firebase.json
+# - Manual: GitHub > Actions > "Publicar GIS" > Run workflow (funciona desde el celular)
+# Requiere el secreto FIREBASE_SERVICE_ACCOUNT (JSON de una cuenta de servicio de Firebase).
+name: Publicar GIS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'firebase.json'
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-gis
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: docenteappd
+          channelId: live

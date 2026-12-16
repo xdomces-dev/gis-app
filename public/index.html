@@ -9,7 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="GIS">
-<link rel="apple-touch-icon" href="/gis-icon-512.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/gis-icon-192.png">
 <meta name="theme-color" content="#2a4728">
 <script>
 if('serviceWorker' in navigator){
@@ -986,6 +988,68 @@ button,.gp-card,.af-item,.qa-btn{-webkit-tap-highlight-color:transparent}
 @media (prefers-reduced-motion:reduce){
   .stagger>*,.hero-bar>i,.gp-resumen-bar>i,.sec.active,#menu-overlay{animation:none!important}
   #sidebar-menu{transition:none!important}
+}
+
+/* ===== ESTILO VIDRIO 2026-12 (tipo iOS / CarPlay) ===== */
+:root{
+  --glass-bg:rgba(255,255,255,0.50);
+  --glass-bg-strong:rgba(255,255,255,0.72);
+  --glass-brd:rgba(255,255,255,0.65);
+  --glass-blur:saturate(180%) blur(22px);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 8px 28px rgba(20,40,32,0.12);
+}
+/* Fondo con color para que el vidrio se note */
+body{
+  background-color:#dde8e2!important;
+  background-image:
+    radial-gradient(60vmax 50vmax at 0% 0%,rgba(42,71,40,0.75),transparent 62%),
+    radial-gradient(50vmax 45vmax at 100% 15%,rgba(8,145,178,0.45),transparent 60%),
+    radial-gradient(55vmax 45vmax at 85% 100%,rgba(240,196,53,0.55),transparent 60%),
+    radial-gradient(45vmax 40vmax at 0% 95%,rgba(124,58,237,0.24),transparent 60%)!important;
+  background-size:auto!important;background-attachment:fixed!important;
+}
+/* Tarjetas y paneles = vidrio */
+.qa-btn,.gp-card,.gp-resumen,.activity-feed,.stat-card,.info-card,.config-section,.lista-card,.herr-card,.rank-card,
+.main [style*="background:#fff"],.main [style*="background: #fff"],.main [style*="background:white"]{
+  background:var(--glass-bg)!important;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-brd)!important;
+  box-shadow:var(--glass-shadow)!important;
+}
+.qa-btn:hover,.gp-card:hover{background:var(--glass-bg-strong)!important}
+.af-item:not(:last-child){border-bottom-color:rgba(255,255,255,0.55)!important}
+.main table th{background:rgba(255,255,255,0.45)!important}
+.main input,.main select,.main textarea{background:rgba(255,255,255,0.70)!important}
+/* Hero = vidrio oscuro verde */
+.stats-hero{
+  background:linear-gradient(135deg,rgba(25,45,27,0.92),rgba(42,71,40,0.84))!important;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid rgba(255,255,255,0.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.18),0 12px 32px rgba(20,40,32,0.25)!important;
+}
+/* Barras = vidrio */
+.nav,#grupo-bar,.gis-bottom-nav{
+  background:rgba(255,255,255,0.42)!important;
+}
+.gis-bottom-nav{background:rgba(250,252,251,0.66)!important;
+}
+.nav,#grupo-bar,.gis-bottom-nav{
+  -webkit-backdrop-filter:var(--glass-blur)!important;backdrop-filter:var(--glass-blur)!important;
+  border-color:rgba(255,255,255,0.55)!important;
+}
+.grupo-pill:not(.active){background:rgba(255,255,255,0.55)}
+/* Ventanas emergentes */
+.modal-sheet{background:rgba(250,252,251,0.80)!important;-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+/* Menú lateral = vidrio oscuro */
+#sidebar-menu{background:rgba(31,53,32,0.78)!important;-webkit-backdrop-filter:saturate(160%) blur(26px);backdrop-filter:saturate(160%) blur(26px);border-right:1px solid rgba(255,255,255,0.12)}
+#sidebar-menu>div:first-child{background:rgba(0,0,0,0.18)!important}
+#menu-overlay{background:rgba(10,25,15,0.25)!important;backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important}
+/* Sin soporte de blur: tarjetas más opacas para que se lea bien */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .qa-btn,.gp-card,.gp-resumen,.activity-feed,.main [style*="background:#fff"]{background:rgba(255,255,255,0.90)!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .qa-btn,.gp-card,.gp-resumen,.activity-feed,.main [style*="background:#fff"],.nav,#grupo-bar,.gis-bottom-nav{background:rgba(250,252,251,0.95)!important}
 }
 </style>
 </head>
