@@ -897,6 +897,96 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #btn-ojo{width:36px;height:36px;border:1.5px solid var(--border);border-radius:10px;background:none;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
 #btn-ojo:hover{border-color:var(--accent)}
 #btn-ojo.on{background:var(--accent);border-color:var(--accent)}
+/* ===== PULIDO VISUAL 2026-12 (inicio, menú, gestión, movimiento) ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);--t-fast:160ms;--t-med:220ms}
+/* iPhone: evita que Safari "aleje" la página cuando una tabla es más ancha que la pantalla */
+html{overflow-x:hidden}
+body{overflow-x:clip}
+@media (max-width:760px){
+  .main table:not(.no-scroll){display:block;max-width:min(100%,calc(100vw - 32px));min-width:0!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
+}
+/* Feedback al tocar, consistente en toda la app */
+button,.gp-card,.af-item,.qa-btn{-webkit-tap-highlight-color:transparent}
+.qa-btn,.gp-card,.af-item,.menu-item,.grupo-pill,.btn{transition-timing-function:var(--ease-out)}
+.af-item:active{background:rgba(32,75,58,0.07)}
+.grupo-pill:active,.menu-item:active{transform:scale(0.97)}
+
+/* --- Inicio: hero --- */
+.stats-hero{position:relative;overflow:hidden}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.hero-fecha{font-size:11.5px;color:rgba(232,228,212,.78);margin-top:3px}
+@media (max-width:520px){.hero-name{font-size:17px!important}}
+.hero-name{margin-bottom:0!important;font-size:19px!important}
+.hero-hoy{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;border:none;cursor:pointer;font-family:var(--font);font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;transition:transform var(--t-fast) var(--ease-out),background var(--t-fast) var(--ease-out);white-space:nowrap}
+.hero-hoy.pend{background:var(--chalk);color:#1f3520;box-shadow:0 4px 14px rgba(240,196,53,.30)}
+.hero-hoy.ok{background:rgba(255,255,255,.14);color:#e8e4d4}
+.hero-hoy:active{transform:scale(0.96)}
+.hero-metric-val{font-size:26px!important}
+.hero-bar{height:4px;border-radius:2px;background:rgba(255,255,255,.16);margin:8px auto 0;max-width:72px;overflow:hidden}
+.hero-bar>i{display:block;height:100%;background:var(--chalk);border-radius:2px;transform-origin:left;animation:barGrow 600ms var(--ease-out) both 120ms}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* --- Inicio: acciones rápidas con color por módulo --- */
+.quick-grid .qa-btn{flex-direction:row;justify-content:flex-start;gap:10px;padding:12px;text-align:left;font-size:13px;min-height:60px}
+.qa-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;background:var(--qa-bg,rgba(32,75,58,.08))}
+.qa-txt{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.qa-sub{font-size:10.5px;font-weight:500;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qa-btn:active{transform:scale(0.96)!important}
+@media (max-width:520px){.quick-grid{grid-template-columns:repeat(2,1fr)!important}}
+
+/* --- Inicio: lista de alumnos con avatar de grado --- */
+.af-av{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;font-family:var(--font)}
+.af-pct{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;min-width:44px}
+.af-pct b{font-size:12px;font-family:var(--font-mono);font-weight:500}
+.af-pct span{display:block;width:44px;height:3px;border-radius:2px;background:rgba(32,75,58,.10);overflow:hidden}
+.af-pct span>i{display:block;height:100%;border-radius:2px}
+
+/* --- Entrada escalonada (150–300 ms, ease-out) --- */
+.stagger>*{animation:staggerIn var(--t-med) var(--ease-out) both}
+.stagger>*:nth-child(2){animation-delay:30ms}.stagger>*:nth-child(3){animation-delay:60ms}
+.stagger>*:nth-child(4){animation-delay:90ms}.stagger>*:nth-child(5){animation-delay:120ms}
+.stagger>*:nth-child(6){animation-delay:150ms}.stagger>*:nth-child(7){animation-delay:180ms}
+.stagger>*:nth-child(n+8){animation-delay:200ms}
+@keyframes staggerIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sec.active{animation:secFadeIn 200ms var(--ease-out) both!important}
+
+@media (max-width:600px){#stats-metricas{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){#grupo-bar>span:first-child{display:none}}
+/* --- Gestión pedagógica --- */
+.gp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+@media (max-width:520px){.gp-grid{grid-template-columns:1fr 1fr;gap:10px}}
+.gp-card{position:relative;overflow:hidden;padding:14px!important;background:#fff!important;border:1px solid var(--border)!important}
+.gp-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gp-c)}
+.gp-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.gp-ico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--gp-bg)}
+.gp-ring{width:42px;height:42px;flex-shrink:0}
+.gp-ring circle{fill:none;stroke-width:4}
+.gp-ring .bg{stroke:rgba(32,75,58,.10)}
+.gp-ring .fg{stroke:var(--gp-c);stroke-linecap:round;transform:rotate(-90deg);transform-origin:center;transition:stroke-dashoffset 600ms var(--ease-out)}
+.gp-ring text{font-family:var(--font-mono);font-size:10px;fill:var(--text);text-anchor:middle;dominant-baseline:central}
+.gp-resumen{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:14px}
+.gp-resumen-bar{flex:1;height:8px;border-radius:4px;background:rgba(32,75,58,.08);overflow:hidden}
+.gp-resumen-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#3f7a5a);border-radius:4px;transform-origin:left;animation:barGrow 600ms var(--ease-out) both}
+
+/* --- Menú lateral = pizarrón --- */
+#sidebar-menu{background:var(--gis-bg)!important;color:#e8e4d4;transition:left 260ms var(--ease-out)!important;box-shadow:8px 0 32px rgba(0,0,0,.25)!important}
+#sidebar-menu>div:first-child{background:var(--gis-bg-dark)!important;border-bottom:1px solid #3a5738}
+#sidebar-menu>div:first-child>div:first-child>span{color:var(--chalk)!important}
+#sidebar-menu .menu-item{color:#e8e4d4;font-size:15px;padding:11px 16px;margin:1px 8px;width:calc(100% - 16px);border-radius:10px;gap:4px}
+#sidebar-menu .menu-item:hover{background:rgba(255,255,255,.07);color:#fff}
+#sidebar-menu .menu-item.active{background:rgba(240,196,53,.14);color:var(--chalk);box-shadow:inset 3px 0 0 var(--chalk);font-weight:700}
+#sidebar-menu .menu-sec{color:#b8b4a4;padding:14px 20px 5px}
+#sidebar-menu .menu-sec::after{background:#3a5738}
+#sidebar-menu>div:last-child{border-top-color:#3a5738!important}
+#sidebar-menu>div:last-child button:first-of-type{background:var(--chalk)!important;color:#1f3520!important}
+#sidebar-menu>div:last-child button:last-of-type{color:#e8e4d4!important;border-color:#3a5738!important}
+#menu-overlay{animation:ovIn 200ms var(--ease-out)}
+@keyframes ovIn{from{opacity:0}to{opacity:1}}
+
+@media (prefers-reduced-motion:reduce){
+  .stagger>*,.hero-bar>i,.gp-resumen-bar>i,.sec.active,#menu-overlay{animation:none!important}
+  #sidebar-menu{transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -7726,20 +7816,39 @@ function renderInicio(){
   if(_de.length){const _bs={};_de.forEach(r=>{const k=r.subtipo||'otro';if(!_bs[k])_bs[k]={};if(!_bs[k][r.alumno]||(r.fecha||'')>(_bs[k][r.alumno].fecha||''))_bs[k][r.alumno]=r;});diagSummary=Object.keys(_bs).sort().map(k=>{const es=Object.values(_bs[k]);return{label:_DL[k]||k,avg:Math.round(es.reduce((s,r)=>s+r.cal,0)/es.length*10)/10,color:_DC[k]||'#9ca3af',cnt:es.length};});}
 
   const nombre=d.docente||'Maestro(a)';
-  document.getElementById('inicio-content').innerHTML = `
+  const _h=new Date().getHours();
+  const saludo=_h<12?'Buenos días':_h<19?'Buenas tardes':'Buenas noches';
+  const _fl=new Date().toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});const fechaLarga=_fl.charAt(0).toUpperCase()+_fl.slice(1);
+  const _hoy=today();
+  const listaHoy=asistencias.some(r=>r.fecha===_hoy);
+  const tareasHoy=tareasData.filter(r=>r.fecha===_hoy).length;
+  const evalsPer=evaluaciones.length;
+  const proxMat=(()=>{if(typeof GP_MATERIAS==='undefined')return null;const imp=contenidosData.filter(c=>c.impartido).length;return contenidosData.length?imp+' / '+contenidosData.length+' temas':null;})();
+  const qa=(t,ico,lbl,sub,bg)=>`<button class="qa-btn" onclick="menuNav('${t}')"><span class="qa-ico" style="--qa-bg:${bg}">${ico}</span><span class="qa-txt">${lbl}<span class="qa-sub">${sub}</span></span></button>`;
+  const elInicio=document.getElementById('inicio-content');
+  elInicio.classList.add('stagger');
+  elInicio.innerHTML = `
     <!-- Stats Hero Card (mobile feed style) -->
     <div class="stats-hero">
-      <div class="hero-greeting">Bienvenido(a),</div>
-      <div class="hero-name">${esc(nombre)} 👋</div>
+      <div class="hero-top">
+        <div style="min-width:0">
+          <div class="hero-greeting">${saludo},</div>
+          <div class="hero-name">${esc(nombre)}</div>
+          <div class="hero-fecha">${fechaLarga}</div>
+        </div>
+        ${listaHoy?`<button class="hero-hoy ok" onclick="menuNav('asistencia')">✓ Lista de hoy</button>`:`<button class="hero-hoy pend" onclick="menuNav('asistencia')">📋 Pasar lista</button>`}
+      </div>
       <div class="hero-metrics">
         <div class="hero-metric">
           <div class="hero-metric-val">${pctA!==null?pctA+'%':'—'}</div>
           <div class="hero-metric-lbl">Asistencia</div>
+          ${pctA!==null?`<div class="hero-bar"><i style="width:${pctA}%"></i></div>`:''}
         </div>
         <div class="hero-divider"></div>
         <div class="hero-metric">
           <div class="hero-metric-val">${avgE??'—'}</div>
           <div class="hero-metric-lbl">Promedio</div>
+          ${avgE!=null?`<div class="hero-bar"><i style="width:${Math.min(100,avgE*10)}%"></i></div>`:''}
         </div>
         <div class="hero-divider"></div>
         <div class="hero-metric">
@@ -7776,12 +7885,12 @@ function renderInicio(){
     <div class="feed-section">
       <div class="feed-hdr"><span class="feed-title">Acciones rápidas</span></div>
       <div class="quick-grid" style="grid-template-columns:repeat(3,1fr)">
-        <button class="qa-btn" onclick="menuNav('asistencia')"><span class="qa-icon">📋</span>Lista</button>
-        <button class="qa-btn" onclick="menuNav('evaluacion')"><span class="qa-icon">📊</span>Notas</button>
-        <button class="qa-btn" onclick="menuNav('puntos')"><span class="qa-icon">⭐</span>Conducta</button>
-        <button class="qa-btn" onclick="menuNav('reportes')"><span class="qa-icon">📄</span>Reportes</button>
-        <button class="qa-btn" onclick="menuNav('gestion')"><span class="qa-icon">📚</span>Gestión</button>
-        <button class="qa-btn" onclick="menuNav('semana')"><span class="qa-icon">📅</span>Semana</button>
+        ${qa('asistencia','📋','Lista',listaHoy?'Hoy ✓':'Pendiente hoy','rgba(26,138,92,.12)')}
+        ${qa('tareas','📝','Tareas',tareasHoy?tareasHoy+' hoy':'Registrar','rgba(37,99,235,.10)')}
+        ${qa('evaluacion','📊','Notas',evalsPer?evalsPer+' registros':'Sin notas','rgba(124,58,237,.10)')}
+        ${qa('puntos','⭐','Conducta','Puntos y bitácora','rgba(201,130,10,.13)')}
+        ${qa('gestion','📚','Gestión',proxMat||'Contenidos','rgba(32,75,58,.10)')}
+        ${qa('semana','📅','Semana','Resumen semanal','rgba(8,145,178,.10)')}
       </div>
     </div>
 
@@ -7795,14 +7904,14 @@ function renderInicio(){
         ${ALUMNOS.slice(0,6).map(a=>{
           const rA=asistencias.filter(r=>r.alumno===a.id);
           const pct=rA.length?Math.round(rA.filter(r=>r.estado==='A').length/rA.length*100):null;
-          const dotCls=pct===null?'azul':pct>=80?'verde':pct>=60?'amber':'rojo';
+          const pc=pct===null?'var(--muted)':pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)';
           return `<div onclick="verPerfil('${a.id}')" class="af-item">
-            <div class="af-dot ${dotCls}"></div>
+            <div class="af-av" style="background:${gradeColorOf(a.grado)}">${esc(initials(a.n))}</div>
             <div class="af-body">
               <div class="af-ttl">${esc(fmtNombre(a.n))}</div>
               <div class="af-sub">${gradoChip(a.grado)}${a.tutor?esc(a.tutor):''}</div>
             </div>
-            ${pct!==null?`<span style="font-size:12px;font-weight:700;color:${pct>=80?'var(--green)':pct>=60?'var(--amber)':'var(--red)'}">${pct}%</span>`:''}
+            ${pct!==null?`<div class="af-pct"><b style="color:${pc}">${pct}%</b><span><i style="width:${pct}%;background:${pc}"></i></span></div>`:''}
             <span class="af-time">›</span>
           </div>`;
         }).join('')}
@@ -10215,27 +10324,31 @@ function renderGestionOverview(){
   ov.style.display='';
   const totalGlobal=contenidosData.length;
   const impGlobal=contenidosData.filter(c=>c.impartido).length;
+  const pctG=totalGlobal?Math.round(impGlobal/totalGlobal*100):0;
+  const GP_COL=['#2563eb','#c9820a','#1a8a5c','#7c3aed','#a16207','#0891b2','#d64545','#4f46e5'];
+  const ring=(pct)=>{const r=17,c=2*Math.PI*r;return '<svg class="gp-ring" viewBox="0 0 42 42"><circle class="bg" cx="21" cy="21" r="'+r+'"/><circle class="fg" cx="21" cy="21" r="'+r+'" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+(c*(1-pct/100)).toFixed(1)+'"/><text x="21" y="21">'+pct+'%</text></svg>';};
   ov.innerHTML=`
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1.25rem">
-      <div>
-        <p class="sec-title" style="margin:0">📚 Gestión Pedagógica</p>
-        <div style="font-size:13px;color:var(--muted);margin-top:3px;font-family:var(--font-mono)">${impGlobal} / ${totalGlobal} contenidos impartidos</div>
-      </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:.9rem">
+      <p class="sec-title" style="margin:0">📚 Gestión Pedagógica</p>
       <button class="btn btn-sm" onclick="gpAbrirTemporal()" style="white-space:nowrap">🗓️ Vista Temporal</button>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(162px,1fr));gap:12px">
-      ${GP_MATERIAS.map(m=>{
+    <div class="gp-resumen">
+      <div style="font-family:var(--font-mono);font-size:20px;color:var(--accent);line-height:1">${pctG}%</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:6px">${impGlobal} de ${totalGlobal} contenidos impartidos</div>
+        <div class="gp-resumen-bar"><i style="width:${pctG}%"></i></div>
+      </div>
+    </div>
+    <div class="gp-grid stagger">
+      ${GP_MATERIAS.map((m,i)=>{
         const tot=(MAPA_MAESTRO[m]||[]).length;
         const imp=contenidosData.filter(c=>c.materia===m&&c.impartido).length;
         const pct=tot?Math.round(imp/tot*100):0;
-        const color=pct>=70?'var(--green)':pct>=30?'var(--amber)':'var(--red)';
-        return '<div class="gp-card" onclick="gpAbrirDetalle(\''+esc(m)+'\')">'
-          +'<div style="font-size:28px;margin-bottom:8px;line-height:1">'+(GP_EMOJI[m]||'📖')+'</div>'
+        const col=GP_COL[i%GP_COL.length];
+        return '<div class="gp-card" style="--gp-c:'+col+';--gp-bg:'+col+'1a" onclick="gpAbrirDetalle(\''+esc(m)+'\')">'
+          +'<div class="gp-card-top"><div class="gp-ico">'+(GP_EMOJI[m]||'📖')+'</div>'+ring(pct)+'</div>'
           +'<div class="gp-card-nombre">'+esc(m)+'</div>'
           +'<div class="gp-card-meta">'+imp+' / '+tot+' impartidos</div>'
-          +'<div style="height:5px;background:var(--surface2);border-radius:3px;margin-top:10px;overflow:hidden">'
-          +'<div style="width:'+pct+'%;height:100%;background:'+color+';border-radius:3px;transition:width .4s"></div></div>'
-          +'<div style="font-size:10.5px;color:var(--muted);margin-top:5px;font-family:var(--font-mono)">'+pct+'%</div>'
           +'</div>';
       }).join('')}
     </div>`;
