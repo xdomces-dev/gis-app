@@ -240,8 +240,9 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em}
 /* HERRAMIENTAS overlays */
 .herr-tool-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;padding:14px 10px;border:1px solid rgba(255,255,255,0.10);border-radius:var(--rs);background:rgba(255,255,255,0.07);cursor:pointer;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .2s var(--ease-out),opacity .2s var(--ease-out);font-family:var(--font);color:rgba(255,255,255,0.84)}
 .herr-tool-btn:hover{border-color:rgba(240,196,53,0.50);background:rgba(240,196,53,0.12);transform:translateY(-2px);color:var(--chalk)}
-.herr-icon{font-size:24px;line-height:1}.herr-label{font-size:11.5px;font-weight:600;text-align:center}
-.herr-overlay{display:none;position:fixed;inset:0;z-index:450;background:rgba(15,30,24,.42);backdrop-filter:blur(10px);align-items:center;justify-content:center}
+.herr-icon{font-size:24px;line-height:1;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(240,196,53,.16);color:var(--chalk)}
+.herr-icon svg{width:22px;height:22px}.herr-logo svg{width:14px;height:14px}.herr-label{font-size:11.5px;font-weight:600;text-align:center}
+.herr-overlay{display:none;position:fixed;inset:0;z-index:9700;background:rgba(15,30,24,.42);backdrop-filter:blur(10px);align-items:center;justify-content:center}
 .herr-overlay.active{display:flex}
 .herr-card{background:rgba(255,255,255,0.86);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,0.88);border-radius:20px;padding:1.5rem;width:min(420px,95vw);max-height:90vh;overflow-y:auto;box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 20px 60px rgba(15,30,24,0.22);animation:herr-in .25s cubic-bezier(.34,1.56,.64,1)}
 @keyframes herr-in{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
@@ -287,6 +288,10 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em}
 .evento-festivo{background:#fef3c7;border-color:#d97706;color:var(--text)}
 .evento-fin{background:#fee2e2;border-color:#dc2626;color:var(--text)}
 .evento-escuela{background:#ecfdf5;border-color:#059669;color:var(--text)}
+/* Eventos con estilo vidrio e icono de línea (2026-12-17) */
+.evento-item{background:rgba(255,255,255,.72)!important;border:1px solid rgba(0,0,0,.06)!important;border-radius:14px!important;padding:10px 12px!important;margin-bottom:8px!important;box-shadow:0 1px 2px rgba(15,30,24,.04)}
+.ev-ico{width:34px;height:34px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ev);background:color-mix(in srgb,var(--ev) 13%,transparent)}
+.ev-ico svg{width:19px;height:19px}
 .cal-seccion{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px}
 @media print{#print-org{display:block!important}body>*:not(#print-org){display:none!important}.no-print{display:none}}
 /* ===== GESTIÓN PEDAGÓGICA ===== */
@@ -854,8 +859,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .herr-sidebar.open,.cal-sidebar.open{display:block;animation:sideIn 220ms cubic-bezier(.23,1,.32,1) both}
   .herr-sidebar-inner,.cal-sidebar-inner{width:100%!important;height:100%!important;position:static!important;border:none!important;
     padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .herr-sidebar{background:#1f3520}.cal-sidebar{background:#fff}
-  .herr-sidebar-inner{background:#1f3520!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .herr-sidebar,.cal-sidebar{background:rgba(238,243,240,.82);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
+  .herr-sidebar-inner,.cal-sidebar-inner{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .herr-sidebar-inner{--text:#1d2b22;--muted:#5d6b62;--border:rgba(0,0,0,.08);color:#1d2b22}
+  .herr-sidebar .side-cerrar{background:rgba(0,0,0,.06);color:var(--text)}
+  .herr-tool-btn{background:rgba(255,255,255,.75)!important;border:1px solid rgba(0,0,0,.06)!important;color:var(--text)!important;padding:18px 10px!important;border-radius:16px!important}
+  .herr-icon{background:var(--accent-light,#e3efe9)!important;color:var(--accent)!important}
+  .herr-label{font-size:13px!important}
+  .cal-mes-titulo{font-size:18px}.cal-dia{font-size:14px;padding:8px 2px}.cal-dia-label{font-size:11px}.cal-nav-btn{width:34px;height:34px;border-radius:10px}
   .side-cerrar{display:flex!important}
 
   /* Main padding horizontal reducido */
@@ -1380,6 +1391,46 @@ body{
 #gis-update button:active{transform:scale(.96)}
 #gis-update .u-ok{background:var(--chalk);color:#1f3520;font-size:13.5px;padding:10px 14px;min-height:40px}
 #gis-update .u-x{background:none;color:rgba(232,228,212,.75);font-size:18px;width:32px;height:32px;padding:0}
+
+/* ===== UNA SOLA SUPERFICIE (2026-12-17): mismo vidrio, borde, sombra y esquinas en toda la app ===== */
+:root{
+  --surf-bg:rgba(255,255,255,0.60);
+  --surf-brd:rgba(255,255,255,0.74);
+  --surf-blur:saturate(180%) blur(22px);
+  --surf-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 6px 20px rgba(20,40,32,0.10);
+  --surf-r:16px;
+  --panel-bg:rgba(248,251,249,0.90);
+  --panel-shadow:inset 0 1px 0 rgba(255,255,255,0.9),0 24px 60px rgba(15,30,24,0.22);
+}
+.card,.metric,.table-wrap,.stat-card,.info-card,.config-section,.lista-card,.gp-card,.gp-resumen,.gp-propósito,.activity-feed,.qa-btn,
+.att-card,.alumno-card,.tarjeta-alumno,.ac,.pc,.act-group,.cel-card,.meta-card,.w-card,.pmi,.pts-rank-panel,.hist-grupo,.reg-tabla,
+.rank-card,.rk-row,.evento-item,.aviso-card,.mas-item,.main [style*="background:#fff"],.main [style*="background: #fff"],.main [style*="background:white"]{
+  background:var(--surf-bg)!important;
+  -webkit-backdrop-filter:var(--surf-blur);backdrop-filter:var(--surf-blur);
+  border-right:1px solid var(--surf-brd)!important;border-bottom:1px solid var(--surf-brd)!important;border-left:1px solid var(--surf-brd)!important;
+  box-shadow:var(--surf-shadow)!important;
+}
+.card,.metric,.table-wrap,.stat-card,.info-card,.config-section,.lista-card,.gp-card,.gp-resumen,.activity-feed,.qa-btn,
+.att-card,.alumno-card,.ac,.pc,.cel-card,.meta-card,.w-card,.pts-rank-panel,.reg-tabla,.rank-card,.rk-row,.evento-item,.aviso-card,.mas-item{border-radius:var(--surf-r)!important}
+/* Tarjetas dentro de tarjetas: sin doble desenfoque */
+.card .card,.config-section .card,.gp-card .gp-card,.card [style*="background:#fff"]{-webkit-backdrop-filter:none;backdrop-filter:none}
+/* Ventanas y paneles: el mismo vidrio, más opaco para leer */
+.modal-sheet,.gis-panel,.avisos-panel,.herr-card,.edit-card,#confirm-box,.upgrade-card{
+  background:var(--panel-bg)!important;
+  -webkit-backdrop-filter:saturate(180%) blur(30px)!important;backdrop-filter:saturate(180%) blur(30px)!important;
+  border:1px solid rgba(255,255,255,0.80)!important;box-shadow:var(--panel-shadow)!important;
+}
+.gis-panel,.avisos-panel,.herr-card,.edit-card,#confirm-box{border-radius:22px!important}
+.modal-sheet{border-radius:22px 22px 0 0!important}
+.cal-dia.hoy{color:#fff!important}
+/* Títulos de sección iguales en todas las pantallas */
+.section-title,.cal-seccion,.avisos-grupo{font-size:11px!important;font-weight:700!important;letter-spacing:.8px!important;text-transform:uppercase;color:var(--muted)!important}
+@media (prefers-reduced-transparency:reduce){
+  :root{--surf-bg:rgba(255,255,255,0.94);--panel-bg:rgba(250,252,251,0.98)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--surf-bg:rgba(255,255,255,0.92);--panel-bg:rgba(250,252,251,0.98)}
+}
 </style>
 </head>
 <body>
@@ -2527,14 +2578,14 @@ body{
     <div class="herr-sidebar-inner">
       <button type="button" class="side-cerrar" onclick="toggleHerrSidebar()">✕ Cerrar</button>
       <div style="font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--text);letter-spacing:.5px;margin-bottom:.9rem;display:flex;align-items:center;gap:6px">
-        <span style="background:var(--green);color:#fff;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px">🛠</span>
+        <span style="background:var(--green);color:#fff;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px" class="herr-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4.5 4.5 0 0 0 4 6.2L11 19.2a2.1 2.1 0 0 1-3-3l7.5-7.5a4.5 4.5 0 0 0-1-3.2z"/><path d="M14.5 5.5 17 3l4 4-2.5 2.5"/></svg></span>
         Herramientas
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        <button class="herr-tool-btn" onclick="herrAbrir('timer')"><span class="herr-icon">⏱️</span><span class="herr-label">Temporizador</span></button>
-        <button class="herr-tool-btn" onclick="herrAbrir('aleatorio')"><span class="herr-icon">🎲</span><span class="herr-label">Aleatorio</span></button>
-        <button class="herr-tool-btn" onclick="herrAbrir('equipos')"><span class="herr-icon">👥</span><span class="herr-label">Equipos</span></button>
-        <button class="herr-tool-btn" onclick="herrAbrir('instrucciones')"><span class="herr-icon">📋</span><span class="herr-label">Instrucciones</span></button>
+        <button class="herr-tool-btn" onclick="herrAbrir('timer')"><span class="herr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6M12 2v3"/></svg></span><span class="herr-label">Temporizador</span></button>
+        <button class="herr-tool-btn" onclick="herrAbrir('aleatorio')"><span class="herr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="herr-label">Aleatorio</span></button>
+        <button class="herr-tool-btn" onclick="herrAbrir('equipos')"><span class="herr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/></svg></span><span class="herr-label">Equipos</span></button>
+        <button class="herr-tool-btn" onclick="herrAbrir('instrucciones')"><span class="herr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg></span><span class="herr-label">Instrucciones</span></button>
       </div>
       <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)">
         <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:.5rem">Actividad rápida</div>
@@ -5483,7 +5534,7 @@ function iniciarDirectivo(){
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
         <button class="herr-tool-btn" onclick="cargarDashboardDirectivo();toggleHerrSidebar()"><span class="herr-icon">🔄</span><span class="herr-label">Actualizar</span></button>
-        <button class="herr-tool-btn" onclick="copiarCodigoDir();toggleHerrSidebar()"><span class="herr-icon">📋</span><span class="herr-label">Copiar código</span></button>
+        <button class="herr-tool-btn" onclick="copiarCodigoDir();toggleHerrSidebar()"><span class="herr-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/></svg></span><span class="herr-label">Copiar código</span></button>
         <button class="herr-tool-btn" onclick="abrirEditarEscuelaDir();toggleHerrSidebar()"><span class="herr-icon">✏️</span><span class="herr-label">Mi escuela</span></button>
         <button class="herr-tool-btn" onclick="exportarOrganizacionPDF();toggleHerrSidebar()"><span class="herr-icon">📄</span><span class="herr-label">Exportar PDF</span></button>
         <button class="herr-tool-btn" onclick="doLogout()"><span class="herr-icon">🚪</span><span class="herr-label">Cerrar sesión</span></button>
@@ -9476,6 +9527,8 @@ window.calNavMes = function(dir){
   renderCalSidebar();
 };
 
+const CAL_ICO={consejo:['#7c3aed','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/>'],vacac:['#2563eb','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],festivo:['#d97706','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],inicio:['#16a34a','<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5M10 20v-5h4v5"/>'],fin:['#dc2626','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],cumple:['#16a34a','<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8"/>'],escuela:['#059669','<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/>'],personal:['#64748b','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],sep:['#204b3a','<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>']};
+function calIcoHTML(e){const k=e.esEscuela?'escuela':e.esPersonal?'personal':(CAL_ICO[e.tipo]?e.tipo:'sep');const [c,d]=CAL_ICO[k];return `<span class="ev-ico" style="--ev:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;}
 function renderCalSidebar(){
   const hoy = new Date(); hoy.setHours(0,0,0,0);
   const primerDia = new Date(calYear, calMes, 1);
@@ -9535,18 +9588,18 @@ function renderCalSidebar(){
         const icono=e.icono||(e.esPersonal?'📌':e.esEscuela?'🏫':e.tipo==='cumple'?'🎂':'📅');
         const ti=SEP_TIPO[e.esEscuela?'consejo':e.esPersonal?(e.tipo==='exam'?'consejo':e.tipo==='salida'?'vacac':e.tipo==='reunion'?'consejo':'otro'):e.tipo]||SEP_TIPO.otro;
         const clsTipo=e.tipo==='vacac'?'evento-vacac':e.tipo==='cumple'?'evento-cumple':e.tipo==='inicio'?'evento-inicio':e.tipo==='consejo'?'evento-consejo':e.tipo==='festivo'?'evento-festivo':e.tipo==='fin'?'evento-fin':e.esEscuela?'evento-escuela':e.esPersonal?'evento-otro':'evento-sep';
-        const chip=`<span style="font-size:9px;background:${ti.bg};color:${ti.color};border-radius:3px;padding:1px 5px;font-weight:700;flex-shrink:0">${e.esEscuela?'🏫 Escuela':ti.label}</span>`;
+        const chip=`<span style="font-size:9px;background:${ti.bg};color:${ti.color};border-radius:3px;padding:1px 5px;font-weight:700;flex-shrink:0">${e.esEscuela?'Escuela':ti.label}</span>`;
         const canDel=e.esPersonal||(e.esEscuela&&escuelaData?.cct?.trim());
         const delBtn=canDel?`<button onclick="eliminarEventoCal('${e.id}',${!!e.esEscuela})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;padding:0;flex-shrink:0" title="Eliminar">✕</button>`:'';
         return `<div class="evento-item ${clsTipo}">
           <div style="display:flex;align-items:flex-start;gap:7px">
-            <span style="font-size:20px;line-height:1;flex-shrink:0;margin-top:1px">${icono}</span>
+            ${calIcoHTML(e)}
             <div style="flex:1;min-width:0">
               <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px">
                 <strong style="font-size:11px">${e.dia} ${MESES_CORTO[calMes]}</strong>
                 ${chip}${delBtn}
               </div>
-              <div style="font-size:11px;line-height:1.3">${esc(e.titulo)}</div>
+              <div style="font-size:13px;line-height:1.3;font-weight:600">${esc(e.titulo)}</div>
             </div>
           </div>
         </div>`;
@@ -9565,10 +9618,10 @@ function renderCalSidebar(){
         const icono=e.icono||'📅';
         const cuandoLabel=dias===0?'Hoy':dias===1?'Mañana':'En '+dias+' días';
         return `<div class="evento-item evento-${e.tipo||'sep'}" style="display:flex;align-items:center;gap:8px">
-          <span style="font-size:22px;flex-shrink:0">${icono}</span>
+          ${calIcoHTML(e)}
           <div style="flex:1;min-width:0">
-            <div style="font-size:11px;font-weight:700;line-height:1.3">${esc(e.titulo)}</div>
-            <div style="font-size:10px;color:var(--muted);margin-top:2px">${cuandoLabel} · ${d}/${m}</div>
+            <div style="font-size:13px;font-weight:600;line-height:1.3">${esc(e.titulo)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${cuandoLabel} · ${d}/${m}</div>
           </div>
         </div>`;
       }).join('')
