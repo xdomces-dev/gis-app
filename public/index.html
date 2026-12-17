@@ -1161,6 +1161,32 @@ body{
   background:rgba(31,53,32,.82);color:#f3efe0;-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);
   box-shadow:0 16px 40px rgba(0,0,0,.30);font-size:28px;line-height:1.4;animation:ldIn 260ms var(--ease-out) both}
 #gis-desk-tip b{color:var(--chalk)}
+/* ===== UN SOLO DISEÑO, MENOS RUIDO (2026-12-17) ===== */
+/* Encabezado igual en todas las páginas */
+.pg-head{margin:2px 0 16px}
+.pg-head h1{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:-.01em;color:var(--text);margin:0;line-height:1.15}
+.pg-head p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+#sec-estadisticas>.sec-title:first-of-type,#sec-concentrado>div:first-of-type>.sec-title,#sec-semana>div:nth-child(2) .sec-title:first-child{display:none}
+/* Controles de arriba (fecha, filtros) en una sola tarjeta de vidrio */
+.sec>.row,.sec>.filtros,#listas-vista-cards>.row{background:var(--glass-bg);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-brd);box-shadow:var(--glass-shadow);border-radius:18px;padding:12px 14px;margin-bottom:16px;gap:10px}
+/* Títulos de sección: todos iguales y discretos */
+.sec .sec-title{font-family:var(--font);font-size:12px!important;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)!important;margin:18px 0 8px!important}
+/* Menos ruido */
+#trial-badge{display:none!important}
+#leyenda-asist{display:none!important}
+.grid-grado-head{margin:18px 0 8px}
+@media (max-width:760px){
+  .pg-head h1{font-size:26px}
+  /* Asistencia y tareas: una fila por alumno con botones grandes */
+  .alumno-grid{grid-template-columns:1fr!important;gap:8px!important}
+  .alumno-grid .ac{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:10px;text-align:left;padding:10px 10px 10px 12px;border-radius:16px}
+  .alumno-grid .ac>.av{width:38px!important;height:38px!important;margin:0!important;font-size:13px!important}
+  .alumno-grid .ac .an{margin:0;font-size:15px;line-height:1.25}
+  .alumno-grid .ac .ag{display:none}
+  .alumno-grid .ac .asist-row{gap:6px}
+  .alumno-grid .ac .ab{min-width:44px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:15px;border-radius:12px}
+}
 /* Aviso de nueva versión */
 #gis-update{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:10002;width:min(440px,calc(100vw - 24px));
   display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:20px;
@@ -10892,6 +10918,24 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
     if(!el||!ls||ls.classList.contains('hidden')){clearInterval(t);return}
     el.style.opacity=0;setTimeout(function(){i=(i+1)%msgs.length;el.textContent=msgs[i];el.style.opacity=1},200);
   },1600);
+})();
+/* Encabezado uniforme en cada página */
+(function(){
+  var P={asistencia:['Asistencia','Pasa lista del día'],tareas:['Tareas','Registra quién entregó'],listas:['Listas','Listas de cotejo y entregas'],
+    evaluacion:['Evaluación','Calificaciones del periodo'],puntos:['Conducta','Puntos y bitácora del grupo'],reportes:['Reportes','Resúmenes, constancias y WhatsApp'],
+    estadisticas:['Estadísticas','Cómo va el grupo'],concentrado:['Concentrado','Calificaciones de todo el grupo'],semana:['Semana','Lo que pasó cada día'],
+    cumpleanos:['Cumpleaños','Próximos festejos'],config:['Configuración','Escuela, alumnos y ciclo']};
+  function poner(){
+    Object.keys(P).forEach(function(k){
+      var sec=document.getElementById('sec-'+k);
+      if(!sec||sec.querySelector(':scope>.pg-head'))return;
+      var h=document.createElement('header');h.className='pg-head';
+      var t=document.createElement('h1');t.textContent=P[k][0];
+      var d=document.createElement('p');d.textContent=P[k][1];
+      h.appendChild(t);h.appendChild(d);sec.insertBefore(h,sec.firstChild);
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',poner);else poner();
 })();
 /* Aviso de nueva versión: compara el número de esta página con /version.json */
 (function(){
