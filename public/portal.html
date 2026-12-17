@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi avance · GIS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a4728">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500&family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#204b3a;--accent2:#2a4728;--chalk:#f0c435;--bg:#f0f4f2;--card:#fff;--text:#1d302a;--muted:rgba(29,48,42,.72);--border:rgba(32,75,58,.16);--err:#b42318;--ok:#1f7a4d;--warn:#b26b00;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.top{background:var(--accent2);color:#f3f1e6;padding:18px 20px 34px}
+.top-in{max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.top img{width:40px;height:40px;border-radius:10px}
+.top h1{font-family:'Syne',sans-serif;font-size:21px;margin:0;line-height:1.2}
+.top p{margin:2px 0 0;font-size:14px;color:rgba(243,241,230,.82)}
+.top .salir{margin-left:auto;background:rgba(255,255,255,.12);color:#f3f1e6;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+main{max-width:760px;margin:-22px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid .full{grid-column:1/-1}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+h2{font-family:'Syne',sans-serif;font-size:18px;margin:0 0 6px}
+.k{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin:0 0 8px}
+.big{font-family:'DM Mono',monospace;font-size:34px;font-weight:500;line-height:1}
+.big small{font-size:15px;color:var(--muted)}
+.muted{color:var(--muted);font-size:14px}
+.bar{height:10px;border-radius:6px;background:rgba(32,75,58,.1);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--accent);transform-origin:left;animation:crece .5s var(--ease) both}
+@keyframes crece{from{transform:scaleX(0)}}
+.meses{display:flex;gap:8px;align-items:flex-end;height:110px;margin-top:14px}
+.meses .mp{font-family:'DM Mono',monospace;font-size:11px;color:var(--text)}
+.meses div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:12px;color:var(--muted)}
+.meses b{display:block;width:100%;max-width:34px;border-radius:6px 6px 3px 3px;background:var(--accent);animation:sube .5s var(--ease) both;transform-origin:bottom}
+@keyframes sube{from{transform:scaleY(0)}}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--border);font-size:15px}
+.lista li:first-child{border-top:0}
+.cal{font-family:'DM Mono',monospace;font-weight:500;min-width:40px;text-align:right}
+.c-ok{color:var(--ok)}.c-med{color:var(--warn)}.c-baja{color:var(--err)}
+.campo{margin-top:12px}.campo:first-child{margin-top:0}
+.campo-h{display:flex;justify-content:space-between;font-size:15px}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fbfcfb;color:var(--text);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+input.codigo{font-family:'DM Mono',monospace;font-size:24px;letter-spacing:.18em;text-transform:uppercase;text-align:center}
+input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(32,75,58,.14)}
+.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:15px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;font:inherit;font-weight:600;font-size:16px;border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:#fff;cursor:pointer;min-height:48px;margin-top:18px;transition:transform .16s var(--ease),opacity .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5}
+.err{color:var(--err);font-size:14px;margin-top:8px}
+.aviso{font-size:14px;background:rgba(32,75,58,.06);border-radius:12px;padding:12px 14px;margin-top:12px}
+.aviso p{margin:0 0 8px}.aviso p:last-child{margin:0}
+.pie{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+.paso{animation:entra .22s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.solo{max-width:440px;margin:0 auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><img src="/apple-touch-icon.png" alt=""><div><h1 id="t1">Mi avance</h1><p id="t2">Portal del alumno y la familia</p></div><button class="salir" id="salir" hidden>Salir</button></div></header>
+<main id="app"><div class="card solo muted">Cargando…</div></main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: "AIzaSyA8FQoPPFVFqvFvStjSLGHAMVCPeo3w68s",
+  authDomain: "docenteappd.firebaseapp.com",
+  projectId: "docenteappd",
+  storageBucket: "docenteappd.firebasestorage.app",
+  messagingSenderId: "437212448028",
+  appId: "1:437212448028:web:fe928cedd62e3ed822a6d9"
+});
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS = 'gis-portal-codigo';
+const limpiar = c => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+const MESES = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+let codigo = limpiar(new URLSearchParams(location.search).get('c')) || limpiar(localStorage.getItem(LS));
+let P = null;
+
+$('#salir').onclick = () => { localStorage.removeItem(LS); codigo = ''; P = null; history.replaceState(null, '', location.pathname); $('#salir').hidden = true; $('#t1').textContent = 'Mi avance'; $('#t2').textContent = 'Portal del alumno y la familia'; pedirCodigo(); };
+
+function pedirCodigo(msg){
+  $('#app').innerHTML = `<div class="card solo paso"><h2>Escribe tu código</h2>
+    <p class="muted">Tu maestro o maestra te dio un código de 8 letras y números.</p>
+    <input type="text" class="codigo" id="cod" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código" value="${esc(codigo)}">
+    <div class="err" id="err">${esc(msg || '')}</div>
+    <button class="btn" id="ir">Entrar</button></div>`;
+  const go = () => { codigo = limpiar($('#cod').value); if (codigo.length !== 8) { $('#err').textContent = 'El código tiene 8 caracteres.'; return; } abrir(); };
+  $('#ir').onclick = go; $('#cod').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+async function abrir(){
+  $('#app').innerHTML = '<div class="card solo muted">Cargando…</div>';
+  try {
+    const s = await getDoc(doc(db, 'portal/' + codigo));
+    if (!s.exists()) { localStorage.removeItem(LS); return pedirCodigo('Ese código no existe o ya no está activo. Pídelo de nuevo a tu docente.'); }
+    P = s.data();
+  } catch (e) {
+    localStorage.removeItem(LS);
+    return pedirCodigo(navigator.onLine === false ? 'Sin conexión. Intenta de nuevo cuando tengas internet.' : 'Ese código no existe o ya no está activo. Pídelo de nuevo a tu docente.');
+  }
+  localStorage.setItem(LS, codigo);
+  $('#salir').hidden = false;
+  $('#t1').textContent = P.nombre || 'Mi avance';
+  $('#t2').textContent = [P.grado ? P.grado + '° grado' : '', P.escuela, P.ciclo].filter(Boolean).join(' · ');
+  if (!P.consentimiento || !P.consentimiento.ok) consentir(); else resumen();
+}
+
+function consentir(){
+  $('#app').innerHTML = `<div class="card solo paso"><h2>Primer acceso</h2>
+    <p class="muted">Antes de ver el avance de <strong>${esc(P.nombre || '')}</strong>, su madre, padre o tutor debe autorizar este portal. Solo se pide una vez.</p>
+    <div class="aviso">
+      <p>Aquí se muestra un resumen que publica el docente: asistencia, tareas, exámenes y promedio por campo formativo. No se muestran datos de otros alumnos, datos médicos ni notas de conducta.</p>
+      <p>El código es personal: quien lo tenga puede ver este resumen. No lo compartan. Si se pierde, el docente puede cambiarlo.</p>
+    </div>
+    <label class="f" for="tutor">Nombre de la madre, padre o tutor</label><input type="text" id="tutor" autocomplete="name">
+    <label class="check"><input type="checkbox" id="acepto"> <span>Soy su madre, padre o tutor y autorizo que use este portal.</span></label>
+    <div class="err" id="err"></div>
+    <button class="btn" id="ok">Autorizar y entrar</button></div>`;
+  $('#ok').onclick = async () => {
+    const n = $('#tutor').value.trim();
+    if (n.length < 3) return $('#err').textContent = 'Escriba el nombre completo.';
+    if (!$('#acepto').checked) return $('#err').textContent = 'Marque la casilla para autorizar.';
+    const b = $('#ok'); b.disabled = true;
+    const c = { ok: true, nombreTutor: n.slice(0, 119), fecha: Date.now() };
+    try { await updateDoc(doc(db, 'portal/' + codigo), { consentimiento: c }); P.consentimiento = c; resumen(); }
+    catch (e) { console.error(e); b.disabled = false; $('#err').textContent = 'No se pudo guardar. Revise su conexión e intente de nuevo.'; }
+  };
+}
+
+const claseCal = v => v >= 8 ? 'c-ok' : v >= 6 ? 'c-med' : 'c-baja';
+const fFecha = f => { if (!f) return ''; const [y,m,d] = String(f).split('-'); return d ? `${+d} ${MESES[+m-1]}` : f; };
+
+function resumen(){
+  const r = P.resumen || {}, a = r.asistencia || {}, t = r.tareas || {}, ex = r.examenes || [], cp = r.campos || [];
+  const pctT = t.total ? Math.round(t.entregadas / t.total * 100) : null;
+  const act = P.actualizado ? new Date(P.actualizado).toLocaleDateString('es-MX', { day:'numeric', month:'long', year:'numeric' }) : '';
+  $('#app').innerHTML = `<div class="grid paso">
+    <div class="card"><p class="k">Asistencia</p>
+      <div class="big">${a.pct == null ? '—' : a.pct + '<small>%</small>'}</div>
+      <p class="muted">${a.total ? `${a.presentes} de ${a.total} días · ${a.faltas} falta${a.faltas === 1 ? '' : 's'}` : 'Aún sin registros'}</p>
+      ${(a.porMes || []).length ? `<div class="meses">${a.porMes.map(m => `<div><span class="mp">${m.pct}%</span><b style="height:${Math.max(6, (m.pct - 50) * 2)}%"></b>${MESES[+m.m.slice(5,7)-1] || ''}</div>`).join('')}</div>` : ''}
+    </div>
+    <div class="card"><p class="k">Tareas</p>
+      <div class="big">${t.total ? t.entregadas + `<small> de ${t.total}</small>` : '—'}</div>
+      <p class="muted">${t.total ? `${t.incompletas} incompleta${t.incompletas === 1 ? '' : 's'} · ${t.noEntregadas} sin entregar` : 'Aún sin tareas'}</p>
+      ${pctT != null ? `<div class="bar"><i style="width:${pctT}%"></i></div>` : ''}
+      <p class="k" style="margin-top:18px">Puntos positivos</p><div class="big">${r.puntos || 0}</div>
+    </div>
+    <div class="card full"><p class="k">Promedio por campo formativo</p>
+      ${cp.length ? cp.map(c => `<div class="campo"><div class="campo-h"><span>${esc(c.campo)}</span><span class="cal ${claseCal(c.prom)}">${c.prom}</span></div><div class="bar"><i style="width:${Math.min(100, c.prom * 10)}%"></i></div></div>`).join('') : '<p class="muted">Aún sin calificaciones.</p>'}
+    </div>
+    <div class="card full"><p class="k">Exámenes y proyectos recientes</p>
+      ${ex.length ? `<ul class="lista">${ex.map(e => `<li><span>${esc(e.nombre)} <span class="muted">· ${esc(fFecha(e.fecha))}</span></span><span class="cal ${claseCal(e.cal)}">${e.cal}</span></li>`).join('')}</ul>` : '<p class="muted">Aún sin exámenes.</p>'}
+    </div>
+  </div>
+  <p class="pie">${act ? 'Actualizado el ' + esc(act) + '. ' : ''}Tu docente actualiza este resumen; si ves un error, coméntalo en clase.</p>`;
+}
+
+if (codigo.length === 8) abrir(); else pedirCodigo();
+</script>
+</body>
+</html>

@@ -118,5 +118,47 @@ service cloud.firestore {
       allow write: if request.auth != null &&
         get(/databases/$(database)/documents/users/$(request.auth.uid)/perfil/datos).data.get('cct', '') == cct;
     }
+
+    // Fichas familiares por enlace (ficha.html) — el docente crea un documento con un token
+    // de 24 caracteres; la familia, sin cuenta, solo puede leerlo y responderlo una vez antes de que venza.
+    match /fichas/{token} {
+      allow get: if (request.auth != null && resource.data.owner == request.auth.uid)
+        || (resource.data.estado == 'pendiente' && resource.data.expira > request.time.toMillis());
+      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null
+        && request.resource.data.owner == request.auth.uid
+        && token.size() >= 20;
+      allow update: if
+        (request.auth != null && resource.data.owner == request.auth.uid
+          && request.resource.data.owner == resource.data.owner)
+        || (resource.data.estado == 'pendiente'
+          && resource.data.expira > request.time.toMillis()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['respuesta', 'estado', 'consentimiento', 'respondidoEn'])
+          && request.resource.data.estado == 'respondida'
+          && request.resource.data.consentimiento == true
+          && request.resource.data.respuesta is map
+          && request.resource.data.respuesta.keys().hasOnly(['quien', 'parentesco', 'datos', 'entrevista']));
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
+
+    // Portal del alumno (portal.html) — resumen que publica el docente; se abre con un código de 8 caracteres.
+    // Sin cuenta solo se puede leer un código activo y registrar una vez la autorización del tutor.
+    match /portal/{code} {
+      allow get: if resource.data.activo == true
+        || (request.auth != null && resource.data.owner == request.auth.uid);
+      allow list: if request.auth != null && resource.data.owner == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid;
+      allow update: if
+        (request.auth != null && resource.data.owner == request.auth.uid
+          && request.resource.data.owner == resource.data.owner)
+        || (resource.data.activo == true
+          && resource.data.get('consentimiento', null) == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['consentimiento'])
+          && request.resource.data.consentimiento.ok == true
+          && request.resource.data.consentimiento.nombreTutor is string
+          && request.resource.data.consentimiento.nombreTutor.size() > 2
+          && request.resource.data.consentimiento.nombreTutor.size() < 120);
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+    }
   }
 }
