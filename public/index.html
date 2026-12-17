@@ -13,6 +13,8 @@
   var iosDesk=/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0&&chico;
   window.__gisIosDesk=iosDesk;
   if(!iosDesk||!m)return;
+  // Si Safari no respeta el ancho del teléfono, GIS se abre dentro de /m.html (marco a tamaño real)
+  if(window.top===window.self&&!/[?&]nf=1/.test(location.search)){location.replace('/m.html'+location.hash);return;}
   function ajustar(){
     var horiz=Math.abs(window.orientation||0)===90;
     var w=horiz?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);

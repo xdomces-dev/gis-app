@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a4728">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>GIS — Gestión Integral Escolar</title>
+<style>
+/* GIS para iPhone en "versión de escritorio": Safari dibuja a ~980 px.
+   Aquí GIS corre dentro de un marco del ancho real del teléfono y se amplía
+   para llenar la pantalla, así se ve y se toca a tamaño normal. */
+html,body{margin:0;height:100%;overflow:hidden;background:#1f3520}
+#f{position:fixed;left:0;top:0;border:0;transform-origin:0 0;background:#1f3520}
+</style>
+</head>
+<body>
+<iframe id="f" title="GIS" allow="clipboard-write; clipboard-read; fullscreen"></iframe>
+<script>
+(function(){
+  var f=document.getElementById('f');
+  function anchoReal(){
+    var horiz=Math.abs(window.orientation||0)===90||innerWidth>innerHeight;
+    return horiz?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+  }
+  var w=anchoReal(),s=innerWidth/w;
+  // Si Safari ya respeta el ancho del teléfono, no hace falta el marco
+  if(s<1.15){location.replace('/?nf=1'+location.hash);return;}
+  function ajustar(){
+    var w=anchoReal(),s=innerWidth/w;
+    f.style.width=w+'px';
+    f.style.height=Math.ceil(innerHeight/s)+'px';
+    f.style.transform='scale('+s+')';
+  }
+  ajustar();
+  addEventListener('resize',ajustar);
+  addEventListener('orientationchange',function(){setTimeout(ajustar,80)});
+  f.src='/?nf=1'+location.hash;
+})();
+</script>
+</body>
+</html>
