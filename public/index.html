@@ -10922,7 +10922,10 @@ window.addEventListener('load',function(){
     if(sessionStorage.getItem('gis-desk-tip'))return;
     sessionStorage.setItem('gis-desk-tip','1');
     var d=document.createElement('div');d.id='gis-desk-tip';
-    d.innerHTML='Tu iPhone está abriendo GIS en <b>versión de computadora</b>, por eso todo se ve chiquito.<br>En Safari toca el botón de la página (<b>aA</b> o <b>···</b>) y elige <b>«Solicitar sitio web para móviles»</b>. Si usas el ícono de inicio: Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b> en apagado.<br><button type="button">Entendido</button>';
+    var app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+    d.innerHTML='Tu iPhone está abriendo GIS en <b>versión de computadora</b>, por eso todo se ve chiquito.<br>'+(app
+      ?'Para arreglarlo: 1) Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b>: apágalo. 2) Abre docenteappd.web.app en Safari, toca <b>aA</b> y elige <b>«Solicitar sitio web para móviles»</b>. 3) Borra este ícono de GIS y vuelve a agregarlo desde Safari (Compartir › Agregar a inicio).'
+      :'En Safari toca el botón de la página (<b>aA</b> o <b>···</b>) y elige <b>«Solicitar sitio web para móviles»</b>. Revisa también Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b> (apagado).')+'<br><button type="button">Entendido</button>';
     d.querySelector('button').onclick=function(){d.remove()};
     document.body.appendChild(d);
   },2500);
