@@ -222,6 +222,9 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em}
 .herr-toggle:hover{background:var(--gis-bg-dark);padding-left:10px}
 
 /* SIDEBAR HERRAMIENTAS (izquierdo) */
+.side-cerrar{display:none;margin:0 0 12px auto;align-items:center;gap:6px;border:none;border-radius:999px;padding:9px 16px;font:600 14px var(--font);cursor:pointer;background:rgba(0,0,0,.06);color:var(--text)}
+.herr-sidebar .side-cerrar{background:rgba(255,255,255,.12);color:#f0ecdc}
+@keyframes sideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .herr-sidebar{width:0;overflow:hidden;transition:width .3s cubic-bezier(.4,0,.2,1);flex-shrink:0;order:-1}
 .herr-sidebar.open{width:278px}
 .herr-sidebar-inner{width:278px;height:calc(100vh - 48px);position:sticky;top:48px;overflow-y:auto;background:rgba(31,53,32,0.82);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-right:1px solid rgba(255,255,255,0.10);padding:1rem;
@@ -450,6 +453,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .ov-view-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:3px;background:rgba(32,75,58,0.07);border-radius:10px;width:fit-content}
 .ovtab{padding:5px 14px;border-radius:8px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:12px;font-family:var(--font);font-weight:600;transition:background-color .18s var(--ease-out),border-color .18s var(--ease-out),color .18s var(--ease-out),box-shadow .18s var(--ease-out),transform .18s var(--ease-out),opacity .18s var(--ease-out)}
 .ovtab.active{background:#fff;color:var(--accent);box-shadow:0 2px 6px rgba(32,75,58,0.12)}
+.rk-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px}
+.rk-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.80);border:1px solid rgba(0,0,0,.06);animation:slideUp .3s cubic-bezier(.23,1,.32,1) both}
+.rk-pos{width:26px;height:26px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font:700 13px var(--font-mono,monospace);background:var(--surface2);color:var(--muted)}
+.rk-row.gold .rk-pos{background:#f0c435;color:#3b2f00}.rk-row.silver .rk-pos{background:#d4d4d8;color:#333}.rk-row.bronze .rk-pos{background:#e3a36b;color:#3b1d00}
+.rk-info{flex:1;min-width:0}
+.rk-nom{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-sub{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin:2px 0 5px}
+.rk-row .rank-bar{margin:0;height:4px}
+.rk-bal{font:800 20px var(--font-mono,monospace);min-width:44px;text-align:right}
 .ranking-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
 .rank-card{background:rgba(255,255,255,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.78);border-radius:var(--r);padding:1.1rem;position:relative;overflow:hidden;animation:slideUp .35s ease both;box-shadow:inset 0 1px 0 rgba(255,255,255,0.86),0 4px 16px rgba(20,40,32,0.09)}
 .rank-card.gold{border-color:rgba(201,130,10,0.40);box-shadow:0 0 20px rgba(201,130,10,0.12)}
@@ -838,8 +850,13 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 
   /* Ocultar toggles laterales — accesibles desde "Más" sheet */
   .herr-toggle,.cal-toggle{display:none}
-  .herr-sidebar.open{width:0}
-  .cal-sidebar.open{width:0}
+  .herr-sidebar,.cal-sidebar{position:fixed!important;inset:0;z-index:9500;width:auto!important;display:none;overflow:hidden}
+  .herr-sidebar.open,.cal-sidebar.open{display:block;animation:sideIn 220ms cubic-bezier(.23,1,.32,1) both}
+  .herr-sidebar-inner,.cal-sidebar-inner{width:100%!important;height:100%!important;position:static!important;border:none!important;
+    padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .herr-sidebar{background:#1f3520}.cal-sidebar{background:#fff}
+  .herr-sidebar-inner{background:#1f3520!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+  .side-cerrar{display:flex!important}
 
   /* Main padding horizontal reducido */
   .main{padding:1rem 1rem 88px}
@@ -926,7 +943,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 /* ===== PULIDO VISUAL 2026-12 (inicio, menú, gestión, movimiento) ===== */
 :root{--ease-out:cubic-bezier(.23,1,.32,1);--t-fast:160ms;--t-med:220ms}
 /* iPhone: evita que Safari "aleje" la página cuando una tabla es más ancha que la pantalla */
-html{overflow-x:hidden}
+html{touch-action:manipulation;overflow-x:hidden}
 body{overflow-x:clip}
 @media (max-width:760px){
   .main table:not(.no-scroll){display:block;max-width:min(100%,calc(100vw - 32px));min-width:0!important;overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -1057,6 +1074,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 /* ===== Centro de avisos ===== */
 #btn-avisos{position:relative;width:36px;height:36px;border:1.5px solid var(--border);border-radius:10px;background:none;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .15s var(--ease-out),transform .15s var(--ease-out)}
 #btn-avisos:active{transform:scale(.94)}
+#avisos-badge[hidden]{display:none!important}
 #avisos-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d64545;color:#fff;font-size:11px;font-weight:700;font-family:var(--font-mono,monospace);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
 .avisos-ov{position:fixed;inset:0;z-index:8550;background:rgba(15,30,24,.30);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
 .avisos-ov.show{opacity:1;pointer-events:auto}
@@ -2461,6 +2479,7 @@ body{
   <!-- SIDEBAR CALENDARIO -->
   <div class="cal-sidebar" id="cal-sidebar">
     <div class="cal-sidebar-inner">
+      <button type="button" class="side-cerrar" onclick="toggleCalSidebar()">✕ Cerrar</button>
       <div class="cal-mes-nav">
         <button class="cal-nav-btn" onclick="calNavMes(-1)">‹</button>
         <span class="cal-mes-titulo" id="cal-mes-titulo"></span>
@@ -2506,6 +2525,7 @@ body{
   <!-- SIDEBAR HERRAMIENTAS (izquierdo) -->
   <div class="herr-sidebar" id="herr-sidebar">
     <div class="herr-sidebar-inner">
+      <button type="button" class="side-cerrar" onclick="toggleHerrSidebar()">✕ Cerrar</button>
       <div style="font-family:var(--font-display);font-size:13px;font-weight:800;color:var(--text);letter-spacing:.5px;margin-bottom:.9rem;display:flex;align-items:center;gap:6px">
         <span style="background:var(--green);color:#fff;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px">🛠</span>
         Herramientas
@@ -4067,7 +4087,7 @@ async function actualizarResumen(){
 }
 
 // Al tocar un campo de fecha se abre el calendario (en algunos iPhone solo abría tocando el borde)
-document.addEventListener('click',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=date]')&&!t.disabled&&!t.readOnly&&typeof t.showPicker==='function'){try{t.showPicker();}catch(_){}}});
+document.addEventListener('click',e=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const t=e.target;if(t&&t.matches&&t.matches('input[type=date]')&&!t.disabled&&!t.readOnly&&typeof t.showPicker==='function'){try{t.showPicker();}catch(_){}}});
 
 // ===== PESTAÑAS DENTRO DE CADA PÁGINA =====
 // Cada página muestra una sola cosa a la vez. Los bloques llevan data-pane; aquí se crea la barra.
@@ -4523,8 +4543,8 @@ function renderAvisos(){
 }
 function activarDeslizar(card){
   let x0=null,dx=0;
-  card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;card.style.transition='none';card.setPointerCapture?.(e.pointerId);});
-  card.addEventListener('pointermove',e=>{if(x0===null)return;dx=Math.max(0,e.clientX-x0);card.style.transform=`translateX(${dx}px)`;card.style.opacity=String(Math.max(.3,1-dx/300));});
+  let pid=null;card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;pid=e.pointerId;card.style.transition='none';});
+  card.addEventListener('pointermove',e=>{if(x0===null)return;dx=Math.max(0,e.clientX-x0);if(dx>8&&pid!==null){try{card.setPointerCapture(pid)}catch(_){}pid=null;}card.style.transform=`translateX(${dx}px)`;card.style.opacity=String(Math.max(.3,1-dx/300));});
   const fin=()=>{if(x0===null)return;card.style.transition='';x0=null;if(dx>90)ocultarAviso(card.dataset.id);else{card.style.transform='';card.style.opacity='';}};
   card.addEventListener('pointerup',fin);card.addEventListener('pointercancel',fin);
 }
@@ -7592,15 +7612,13 @@ function renderOvRanking(body){
   const sorted=[...ALUMNOS].map(a=>{const pp=puntosData.filter(r=>r.alumno===a.id&&r.tipo==='pos').reduce((s,r)=>s+r.valor,0),pn=puntosData.filter(r=>r.alumno===a.id&&r.tipo==='neg').reduce((s,r)=>s+r.valor,0);return{...a,pp,pn,bal:pp-pn};}).sort((a,b)=>b.bal-a.bal);
   const max=Math.max(1,...sorted.map(a=>Math.abs(a.bal)));
   const medals=['🥇','🥈','🥉'],cc=['gold','silver','bronze'];
-  body.innerHTML=`<h2 style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:1rem">Ranking del grupo</h2><div class="ranking-grid">`+
-    sorted.map((a,i)=>`<div class="rank-card ${i<3?cc[i]:''}" style="animation-delay:${i*.07}s">
-      <div class="rank-num">${i+1}</div>${i<3?`<div class="crown">${medals[i]}</div>`:''}
-      <div class="av ${a.av}" style="margin:0 auto 8px;width:44px;height:44px;font-size:15px;flex-shrink:0">${initials(a.n)}</div>
-      <div class="rank-name">${esc(fmtNombre(a.n))}</div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${gradoChip(a.grado)}</div>
-      <div class="rank-bal" style="color:${a.bal>=0?'var(--green)':'var(--red)'}">${a.bal>=0?'+':''}${a.bal}</div>
-      <div style="font-size:11px;color:var(--muted)">+${a.pp} / −${a.pn}</div>
-      <div class="rank-bar"><div class="rank-fill" style="width:${Math.max(0,Math.round(a.bal/max*100))}%"></div></div>
+  body.innerHTML=`<h2 style="font-family:var(--font-display);font-size:20px;font-weight:800;margin-bottom:.8rem">Ranking del grupo</h2><div class="rk-list">`+
+    sorted.map((a,i)=>`<div class="rk-row ${i<3?cc[i]:''}" style="animation-delay:${Math.min(i,12)*.03}s">
+      <span class="rk-pos">${i+1}</span>
+      <div class="av ${a.av}" style="margin:0;width:30px;height:30px;font-size:11px;flex-shrink:0">${initials(a.n)}</div>
+      <div class="rk-info"><div class="rk-nom">${esc(fmtNombre(a.n))}</div><div class="rk-sub">${gradoChip(a.grado)}<span>+${a.pp} / −${a.pn}</span></div>
+        <div class="rank-bar"><div class="rank-fill" style="width:${Math.max(0,Math.round(a.bal/max*100))}%"></div></div></div>
+      <span class="rk-bal" style="color:${a.bal>=0?'var(--green)':'var(--red)'}">${a.bal>=0?'+':''}${a.bal}</span>
     </div>`).join('')+'</div>';
 }
 function renderOvAsistencia(body){
@@ -9114,7 +9132,7 @@ window.eliminarEventoCal = async function(id, esEscuela){
 window.toggleCalSidebar = function(){
   calAbierto = !calAbierto;
   document.getElementById('cal-sidebar').classList.toggle('open', calAbierto);
-  document.getElementById('cal-toggle-btn').textContent = calAbierto ? '✕ Cerrar' : '📅 Calendario';
+  document.getElementById('cal-toggle-btn').textContent = calAbierto ? '✕ Cerrar' : 'Calendario';
   if(calAbierto) renderCalSidebar();
 };
 
@@ -9123,7 +9141,7 @@ let herrAbierto=false;
 window.toggleHerrSidebar=function(){
   herrAbierto=!herrAbierto;
   document.getElementById('herr-sidebar').classList.toggle('open',herrAbierto);
-  document.getElementById('herr-toggle-btn').textContent=herrAbierto?'✕ Cerrar':'🛠 Herramientas';
+  document.getElementById('herr-toggle-btn').textContent=herrAbierto?'✕ Cerrar':'Herramientas';
 };
 window.herrAbrir=function(tool){
   ['timer','aleatorio','equipos','instrucciones','pes'].forEach(t=>document.getElementById('ov-'+t).classList.remove('active'));
@@ -11709,7 +11727,17 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
 })();
 /* Altura real de la barra superior para pegar la barra de grupo sin hueco */
 (function(){function m(){var n=document.querySelector('.nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px')}
-window.addEventListener('load',m);window.addEventListener('resize',m);setTimeout(m,1500)})();
+window.addEventListener('load',m);window.addEventListener('resize',m);setTimeout(m,1500);var n=document.querySelector('.nav');if(n&&window.ResizeObserver)new ResizeObserver(m).observe(n)})();
+/* En pantallas táctiles quitar los efectos :hover: Safari de iPhone gasta el primer toque en "pasar el mouse" */
+(function(){if(!matchMedia('(hover:none)').matches)return;
+function limpiar(rules){for(var i=rules.length-1;i>=0;i--){var r=rules[i];
+  if(r.cssRules&&!r.selectorText){try{limpiar(r.cssRules)}catch(_){}}
+  else if(r.selectorText&&r.selectorText.indexOf(':hover')>-1){var keep=r.selectorText.split(',').filter(function(x){return x.indexOf(':hover')<0});
+    try{if(keep.length)r.selectorText=keep.join(',');else (r.parentRule||r.parentStyleSheet).deleteRule(i)}catch(_){}}}}
+for(var k=0;k<document.styleSheets.length;k++){try{limpiar(document.styleSheets[k].cssRules)}catch(_){}}
+function sinMouse(root){(root.querySelectorAll?root.querySelectorAll('[onmouseover],[onmouseenter]'):[]).forEach(function(e){e.removeAttribute('onmouseover');e.removeAttribute('onmouseout');e.removeAttribute('onmouseenter');e.removeAttribute('onmouseleave')})}
+sinMouse(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.hasAttribute&&n.hasAttribute('onmouseover'))n.removeAttribute('onmouseover');sinMouse(n)}})})}).observe(document.body,{childList:true,subtree:true});
+})();
 </script>
 </body>
 </html>
