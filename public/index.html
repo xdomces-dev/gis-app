@@ -972,6 +972,16 @@ button,.gp-card,.af-item,.qa-btn{-webkit-tap-highlight-color:transparent}
 .sec.active{animation:secFadeIn 200ms var(--ease-out) both!important}
 
 @media (max-width:600px){#stats-metricas{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Campos de fecha en iPhone: Safari les da un ancho propio que ignora width:100% y se enciman
+   con el campo de al lado. Con appearance:none respetan su recuadro y siguen abriendo el calendario. */
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;cursor:pointer}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.row>div{min-width:0}
+@media (max-width:600px){
+  .row>div{flex:1 1 140px}
+  .row>div[style*="flex:1"]{flex:1 1 100%!important}
+  .puntos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 @media (max-width:520px){#grupo-bar>span:first-child{display:none}}
 /* --- Gestión pedagógica --- */
 .gp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
@@ -4023,6 +4033,9 @@ async function actualizarResumen(){
     console.warn('actualizarResumen:',e);
   }
 }
+
+// Al tocar un campo de fecha se abre el calendario (en algunos iPhone solo abría tocando el borde)
+document.addEventListener('click',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=date]')&&!t.disabled&&!t.readOnly&&typeof t.showPicker==='function'){try{t.showPicker();}catch(_){}}});
 
 // ===== SYNC DOT =====
 function setSyncing(){const d=document.getElementById('sync-dot');if(d){d.className='sync-dot syncing';d.title='Guardando...';}}
