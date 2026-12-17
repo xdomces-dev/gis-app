@@ -506,8 +506,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 ::-webkit-scrollbar-thumb{background:#d6c9b8;border-radius:3px}
 @media(max-width:600px){.metric-grid{grid-template-columns:repeat(2,1fr)}.config-grid{grid-template-columns:1fr}.ob-row{grid-template-columns:1fr}}
 
-#trial-badge{cursor:pointer;background:var(--accent);color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap;display:none;transition:background .2s;border:none}
-#trial-badge.expirado{background:var(--red)}
 .upgrade-overlay{display:none;position:fixed;inset:0;z-index:2000;align-items:center;justify-content:center;background:rgba(15,30,24,.42);backdrop-filter:blur(10px)}
 .upgrade-overlay.visible{display:flex}
 .upgrade-card{background:rgba(255,255,255,0.86);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border:1px solid rgba(255,255,255,0.88);border-radius:24px;padding:28px 24px 24px;max-width:360px;width:90%;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.95),0 24px 60px rgba(15,30,24,0.22)}
@@ -1038,6 +1036,95 @@ button,.gp-card,.af-item,.qa-btn{-webkit-tap-highlight-color:transparent}
 .cuenta-fila strong{font-size:15px;color:var(--text)}
 .cuenta-fila span{font-size:13px;color:var(--muted)}
 .cuenta-fila .btn{flex-shrink:0}
+/* ===== Centro de avisos ===== */
+#btn-avisos{position:relative;width:36px;height:36px;border:1.5px solid var(--border);border-radius:10px;background:none;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .15s var(--ease-out),transform .15s var(--ease-out)}
+#btn-avisos:active{transform:scale(.94)}
+#avisos-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d64545;color:#fff;font-size:11px;font-weight:700;font-family:var(--font-mono,monospace);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+.avisos-ov{position:fixed;inset:0;z-index:8550;background:rgba(15,30,24,.30);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity 200ms var(--ease-out)}
+.avisos-ov.show{opacity:1;pointer-events:auto}
+.avisos-panel{position:absolute;top:max(8px,env(safe-area-inset-top));right:8px;left:8px;margin-left:auto;max-width:420px;max-height:calc(100dvh - 24px);display:flex;flex-direction:column;background:rgba(250,250,247,.97);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);transform:translateY(-14px) scale(.98);transform-origin:top right;transition:transform 240ms var(--ease-out)}
+.avisos-ov.show .avisos-panel{transform:none}
+.avisos-head{display:flex;align-items:center;justify-content:space-between;padding:12px 10px 8px 18px}
+.avisos-head h3{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0;color:var(--text)}
+.avisos-head-btns{display:flex;align-items:center;gap:4px}
+.avisos-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px 6px}
+.avisos-grupo{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:12px 6px 6px}
+.aviso-card{position:relative;display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:12px;margin-bottom:8px;touch-action:pan-y;transition:transform 200ms var(--ease-out),opacity 200ms var(--ease-out)}
+.aviso-card.saliendo{transform:translateX(110%);opacity:0}
+.aviso-ico{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff}
+.aviso-ico svg{width:18px;height:18px}
+.aviso-txt{flex:1;min-width:0}
+.aviso-tit{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.35}
+.aviso-sub{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.35}
+.aviso-acc{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.aviso-acc button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:#fff;color:var(--accent);cursor:pointer}
+.aviso-acc button.prim{background:var(--accent);border-color:var(--accent);color:#fff}
+.aviso-x{background:none;border:none;color:var(--muted);font-size:15px;width:32px;height:32px;border-radius:8px;cursor:pointer;flex-shrink:0}
+.avisos-vacio{text-align:center;padding:32px 12px;color:var(--muted);font-size:14px}
+.avisos-foot{padding:8px 18px 14px;text-align:center;font-size:13px}
+.rec-fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+/* ===== Registros y familias ===== */
+.reg-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
+.reg-tab{flex-shrink:0;border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
+.reg-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.reg-intro{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 12px}
+.reg-intro a{color:var(--accent)}
+.reg-aviso{background:rgba(201,130,10,.1);border:1px solid rgba(201,130,10,.3);color:#7a4f06;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.reg-aviso.ok{background:rgba(32,75,58,.08);border-color:rgba(32,75,58,.25);color:var(--accent)}
+.reg-h{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--accent);margin:16px 0 8px}
+.reg-tabla{width:100%;border-collapse:collapse;font-size:14px;background:rgba(255,255,255,.85)}
+.reg-tabla th,.reg-tabla td{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left}
+.reg-tabla th{font-size:12px;color:var(--muted);font-weight:600}
+.reg-tabla .num{text-align:right;font-family:var(--font-mono,monospace)}
+.reg-tot td{font-weight:700}
+.reg-btns{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.reg-lista{display:flex;flex-direction:column;gap:8px}
+.reg-fila{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(255,255,255,.85);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:10px 12px}
+.reg-fila-n{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;min-width:0}
+.reg-fila-b{display:flex;gap:6px;flex-wrap:wrap}
+.chip-est{font-size:12px;font-weight:600;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.06);color:var(--muted)}
+.chip-est.pend{background:rgba(37,99,235,.1);color:#1d4ed8}
+.chip-est.rev{background:rgba(201,130,10,.15);color:#7a4f06}
+.chip-est.ok{background:rgba(32,75,58,.1);color:var(--accent)}
+.portal-cod{font-family:var(--font-mono,monospace);font-size:13px;background:rgba(0,0,0,.05);padding:2px 6px;border-radius:6px;letter-spacing:1px}
+.gis-panel-body textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;resize:vertical}
+/* ===== Widgets del inicio ===== */
+.widgets-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.widget{min-width:0}
+.widget.w-g{grid-column:1/-1}
+.widget>.feed-section,.widget>div{margin-bottom:0!important}
+.w-card{background:rgba(255,255,255,.86);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:12px 14px;height:100%}
+.w-hdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.w-tit{font-family:var(--font-display);font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.w-vacio{font-size:14px;color:var(--muted);padding:4px 0}
+.w-aviso{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;padding:7px 0;text-align:left;cursor:pointer;font:inherit;color:var(--text);border-top:1px solid rgba(0,0,0,.05)}
+.w-aviso:first-of-type{border-top:none}
+.w-aviso .aviso-ico{width:28px;height:28px;border-radius:8px}
+.w-aviso .aviso-ico svg{width:15px;height:15px}
+.w-aviso-t{font-size:14px;font-weight:600;line-height:1.3;display:flex;flex-direction:column}
+.w-aviso-t small{font-size:12.5px;font-weight:400;color:var(--muted)}
+.w-bars{display:flex;justify-content:space-between;gap:6px;align-items:flex-end}
+.w-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.w-bar-col{width:100%;max-width:26px;height:58px;background:rgba(32,75,58,.08);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.w-bar-col i{display:block;width:100%;background:var(--accent);border-radius:6px}
+.w-bar b{font-family:var(--font-mono,monospace);font-size:11px;font-weight:500;color:var(--text)}
+.w-bar span{font-size:11px;color:var(--muted)}
+.w-lista{list-style:none;margin:0;padding:0}
+.w-lista li{display:flex;align-items:baseline;gap:8px;font-size:14px;padding:5px 0;border-top:1px solid rgba(0,0,0,.05);line-height:1.3}
+.w-lista li:first-child{border-top:none}
+.w-fecha{font-family:var(--font-mono,monospace);font-size:11.5px;color:var(--muted);flex-shrink:0;min-width:62px}
+.w-del{margin-left:auto;background:none;border:none;color:var(--muted);cursor:pointer;font-size:12px;padding:2px 4px}
+.w-personalizar{text-align:center;margin:4px 0 18px}
+.pw-fila{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--border)}
+.pw-on{display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-width:0}
+.pw-on input{width:20px;height:20px;accent-color:var(--accent)}
+.pw-ctrl{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.pw-size{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.pw-size button{border:none;background:#fff;font:inherit;font-size:12px;padding:6px 8px;cursor:pointer;color:var(--muted)}
+.pw-size button.sel{background:var(--accent);color:#fff}
+.pw-mv{width:32px;height:32px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;font-size:14px}
+.pw-mv:disabled{opacity:.35}
+@media (max-width:380px){.pw-size button{padding:6px 5px}}
 /* ===== Logo y sello ===== */
 .marca-ayuda{font-size:13px;color:var(--muted);margin:0 0 12px}
 .marca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
@@ -1216,7 +1303,6 @@ body{
 /* Títulos de sección: todos iguales y discretos */
 .sec .sec-title{font-family:var(--font);font-size:12px!important;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)!important;margin:18px 0 8px!important}
 /* Menos ruido */
-#trial-badge{display:none!important}
 #leyenda-asist{display:none!important}
 .grid-grado-head{margin:18px 0 8px}
 @media (max-width:760px){
@@ -1494,23 +1580,24 @@ body{
       <button class="menu-item" id="mi-tareas"      onclick="menuNav('tareas')">📝 Tareas</button>
 
       <div class="menu-sec">Evaluación</div>
-      <button class="menu-item" id="mi-evaluacion"  onclick="menuNav('evaluacion')" style="display:flex;align-items:center">📊 Evaluación<span class="lock-icon" id="lock-evaluacion" style="display:none">🔒</span></button>
-      <button class="menu-item" id="mi-concentrado" onclick="menuNav('concentrado')" style="display:flex;align-items:center">🗂️ Concentrado<span class="lock-icon" id="lock-concentrado" style="display:none">🔒</span></button>
+      <button class="menu-item" id="mi-evaluacion"  onclick="menuNav('evaluacion')" style="display:flex;align-items:center">📊 Evaluación</button>
+      <button class="menu-item" id="mi-concentrado" onclick="menuNav('concentrado')" style="display:flex;align-items:center">🗂️ Concentrado</button>
       <button class="menu-item" id="mi-estadisticas" onclick="menuNav('estadisticas')">📈 Estadísticas</button>
 
       <div class="menu-sec">Conducta y motivación</div>
-      <button class="menu-item" id="mi-puntos"      onclick="menuNav('puntos')" style="display:flex;align-items:center">⭐ Puntos<span class="lock-icon" id="lock-puntos" style="display:none">🔒</span></button>
+      <button class="menu-item" id="mi-puntos"      onclick="menuNav('puntos')" style="display:flex;align-items:center">⭐ Puntos</button>
 
       <div class="menu-sec">Pedagógico</div>
       <button class="menu-item" id="mi-gestion" onclick="menuNav('gestion')">📚 Gestión Pedagógica</button>
 
       <div class="menu-sec">Comunicación</div>
       <button class="menu-item" id="mi-listas"      onclick="menuNav('listas')">☑️ Listas</button>
-      <button class="menu-item" id="mi-reportes"    onclick="menuNav('reportes')" style="display:flex;align-items:center">📄 Reportes<span class="lock-icon" id="lock-reportes" style="display:none">🔒</span></button>
+      <button class="menu-item" id="mi-reportes"    onclick="menuNav('reportes')" style="display:flex;align-items:center">📄 Reportes</button>
+      <button class="menu-item" id="mi-registros" onclick="menuNav('registros')">🗂️ Registros y familias</button>
       <button class="menu-item" id="mi-cumpleanos"  onclick="menuNav('cumpleanos')">🎂 Cumpleaños <span id="cumple-badge" style="display:none;background:var(--red);color:#fff;border-radius:999px;padding:0 6px;font-size:10px;font-weight:700;margin-left:4px"></span></button>
 
       <div class="menu-sec">Resumen</div>
-      <button class="menu-item" id="mi-semana"      onclick="menuNav('semana')" style="display:flex;align-items:center">📅 Vista semanal<span class="lock-icon" id="lock-semana" style="display:none">🔒</span></button>
+      <button class="menu-item" id="mi-semana"      onclick="menuNav('semana')" style="display:flex;align-items:center">📅 Vista semanal</button>
 
       <div class="menu-sec">Sistema</div>
       <button class="menu-item" id="mi-config"      onclick="menuNav('config')">⚙️ Configuración</button>
@@ -1533,8 +1620,9 @@ body{
       <span id="nav-seccion-label" style="font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Inicio</span>
     </div>
     <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+      <button id="btn-avisos" onclick="abrirAvisos()" title="Avisos y recordatorios" aria-label="Avisos y recordatorios"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span id="avisos-badge" hidden></span></button>
       <button id="btn-ojo" onclick="toggleModoAnon()" title="Ocultar nombres y datos personales">👁️</button>
-      <button id="trial-badge" onclick="mostrarUpgrade()"></button>
+      
       <button class="btn-pantalla" onclick="abrirPantalla()" style="font-size:12px;padding:6px 10px">▶</button>
     </div>
   </nav>
@@ -2129,6 +2217,20 @@ body{
     </div>
 
     <!-- CUMPLEAÑOS -->
+    <!-- REGISTROS Y FAMILIAS -->
+    <div id="sec-registros" class="sec">
+      <div class="reg-tabs" role="tablist">
+        <button class="reg-tab active" data-t="911" onclick="regTab('911')">Estadística 911</button>
+        <button class="reg-tab" data-t="fichas" onclick="regTab('fichas')">Fichas y entrevistas</button>
+        <button class="reg-tab" data-t="portal" onclick="regTab('portal')">Portal del alumno</button>
+        <button class="reg-tab" data-t="cpe" onclick="regTab('cpe')">Consejo (REPASE)</button>
+      </div>
+      <div id="reg-911" class="reg-pane"></div>
+      <div id="reg-fichas" class="reg-pane" hidden></div>
+      <div id="reg-portal" class="reg-pane" hidden></div>
+      <div id="reg-cpe" class="reg-pane" hidden></div>
+    </div>
+
     <div id="sec-cumpleanos" class="sec">
       <div id="cumple-alerta" style="display:none;background:#fff4ed;border:1.5px solid var(--accent);border-radius:var(--r);padding:1rem 1.25rem;margin-bottom:1.25rem">
         <p class="sec-title" style="color:var(--accent);margin-bottom:.5rem">Próximos cumpleaños</p>
@@ -2308,96 +2410,13 @@ body{
         </div>
       </div>
 
-      <!-- PANEL ANÁLISIS DIRECTIVO (premium teasers) -->
+      <!-- PANEL ANÁLISIS DIRECTIVO -->
       <div id="dir-analisis-panel" style="display:none;padding-bottom:90px">
         <div class="feed-hdr" style="margin-bottom:1rem"><span class="feed-title">Análisis de zona</span></div>
 
         <!-- Resumen básico (free) -->
         <div id="dir-analisis-resumen"></div>
 
-        <!-- Teaser: Ranking de grupos -->
-        <div class="premium-teaser">
-          <div class="premium-preview">
-            <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:1rem">
-              <div style="font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted)">🏆 Ranking de grupos</div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted);font-weight:700;min-width:18px">1</span><span style="flex:1;font-size:12px;font-weight:600">1° A — 96%</span><div style="width:60px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--green);width:90%"></div></div></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted);font-weight:700;min-width:18px">2</span><span style="flex:1;font-size:12px;font-weight:600">2° B — 88%</span><div style="width:60px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--green);width:76%"></div></div></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted);font-weight:700;min-width:18px">3</span><span style="flex:1;font-size:12px;font-weight:600">3° A — 79%</span><div style="width:60px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--green);width:62%"></div></div></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:13px;color:var(--muted);font-weight:700;min-width:18px">4</span><span style="flex:1;font-size:12px;font-weight:600">1° B — 71%</span><div style="width:60px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--amber);width:48%"></div></div></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0"><span style="font-size:13px;color:var(--muted);font-weight:700;min-width:18px">5</span><span style="flex:1;font-size:12px;font-weight:600">2° A — 64%</span><div style="width:60px;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden"><div style="height:100%;background:var(--amber);width:34%"></div></div></div>
-            </div>
-          </div>
-          <div class="premium-overlay">
-            <span class="pt-lock-icon">🔒</span>
-            <div class="pt-name">Ranking de grupos</div>
-            <div class="pt-desc">Compara el desempeño de cada grupo en asistencia, evaluaciones y conducta</div>
-            <button class="pt-unlock-btn" onclick="mostrarUpgrade()">Desbloquear Premium</button>
-            <div class="pt-price">Director Premium · $999/año</div>
-          </div>
-        </div>
-
-        <!-- Teaser: Análisis comparativo -->
-        <div class="premium-teaser">
-          <div class="premium-preview">
-            <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:1rem">
-              <div style="font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted)">📈 Tendencia semanal</div>
-              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:flex-end;height:60px">
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:43px"></div><span style="font-size:8px;color:var(--muted)">72%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:47px"></div><span style="font-size:8px;color:var(--muted)">78%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:49px"></div><span style="font-size:8px;color:var(--muted)">81%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:45px"></div><span style="font-size:8px;color:var(--muted)">75%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:53px"></div><span style="font-size:8px;color:var(--muted)">88%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--green);border-radius:3px 3px 0 0;width:100%;height:54px"></div><span style="font-size:8px;color:var(--muted)">90%</span></div>
-                <div style="display:flex;flex-direction:column;align-items:center;gap:2px"><div style="background:var(--accent);border-radius:3px 3px 0 0;width:100%;height:51px"></div><span style="font-size:8px;color:var(--muted)">85%</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="premium-overlay">
-            <span class="pt-lock-icon">🔒</span>
-            <div class="pt-name">Tendencia semanal</div>
-            <div class="pt-desc">Monitorea la asistencia de todos los grupos semana a semana con alertas automáticas</div>
-            <button class="pt-unlock-btn" onclick="mostrarUpgrade()">Desbloquear Premium</button>
-            <div class="pt-price">Director Premium · $999/año</div>
-          </div>
-        </div>
-
-        <!-- Teaser: Reportes PDF -->
-        <div class="premium-teaser">
-          <div class="premium-preview">
-            <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:1rem">
-              <div style="font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted)">Reportes para SEP</div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📑</span><span style="flex:1;font-size:12px;font-weight:600">Informe mensual de asistencia</span><span style="font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;border-radius:6px;padding:2px 7px">PDF</span></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📑</span><span style="flex:1;font-size:12px;font-weight:600">Concentrado de calificaciones</span><span style="font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;border-radius:6px;padding:2px 7px">PDF</span></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"><span style="font-size:16px">📑</span><span style="flex:1;font-size:12px;font-weight:600">Reporte de conducta escolar</span><span style="font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;border-radius:6px;padding:2px 7px">PDF</span></div>
-              <div style="display:flex;align-items:center;gap:8px;padding:7px 0"><span style="font-size:16px">📑</span><span style="flex:1;font-size:12px;font-weight:600">Constancias de estudio</span><span style="font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;border-radius:6px;padding:2px 7px">PDF</span></div>
-            </div>
-          </div>
-          <div class="premium-overlay">
-            <span class="pt-lock-icon">🔒</span>
-            <div class="pt-name">Reportes para SEP</div>
-            <div class="pt-desc">Genera reportes oficiales con firma y sello digital. Comparte directo al supervisor</div>
-            <button class="pt-unlock-btn" onclick="mostrarUpgrade()">Desbloquear Premium</button>
-            <div class="pt-price">Director Premium · $999/año</div>
-          </div>
-        </div>
-
-        <!-- Teaser: WhatsApp masivo -->
-        <div class="premium-teaser">
-          <div class="premium-preview">
-            <div style="background:rgba(255,255,255,0.78);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:1rem">
-              <div style="font-family:var(--font-display);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--muted)">💬 WhatsApp masivo</div>
-              <div style="background:#dcfce7;border:1px solid #86efac;border-radius:10px;padding:10px;font-size:12px;color:#166534">Estimados maestros: Mañana viernes habrá Consejo Técnico Escolar a las 8am. Confirmar asistencia.</div>
-              <div style="margin-top:8px;font-size:11px;color:var(--muted)">Destinatarios: 8 maestros · Entregado: ✓✓</div>
-            </div>
-          </div>
-          <div class="premium-overlay">
-            <span class="pt-lock-icon">🔒</span>
-            <div class="pt-name">WhatsApp masivo</div>
-            <div class="pt-desc">Envía avisos a todos tus maestros con un solo clic. Notificaciones automáticas de eventos SEP</div>
-            <button class="pt-unlock-btn" onclick="mostrarUpgrade()">Desbloquear Premium</button>
-            <div class="pt-price">Director Premium · $999/año</div>
-          </div>
-        </div>
       </div>
 
       <!-- PANEL PERFIL DIRECTIVO -->
@@ -2638,37 +2657,7 @@ body{
   </div>
 </div>
 
-<!-- MODAL UPGRADE -->
-<div class="upgrade-overlay" id="upgrade-overlay" onclick="if(event.target===this)cerrarUpgrade()">
-  <div class="upgrade-card">
-    <div style="font-size:40px;margin-bottom:8px">🚀</div>
-    <div style="font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--text);margin-bottom:6px">GIS Premium</div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:12px" id="upgrade-subtitle">Accede a todas las herramientas para tu aula multigrado.</div>
-    <ul class="upgrade-features">
-      <li>✅ Vista semanal de actividades</li>
-      <li>✅ Evaluación y concentrado de calificaciones</li>
-      <li>✅ Sistema de puntos y conducta</li>
-      <li>✅ Meta grupal con celebración</li>
-      <li>✅ Constancias y reportes SEP</li>
-      <li>✅ Exportar datos a Excel / PDF</li>
-    </ul>
-    <div style="display:flex;gap:10px;margin:14px 0 10px">
-      <div style="flex:1;border:2px solid var(--accent);border-radius:12px;padding:12px;text-align:center">
-        <div style="font-size:10px;font-weight:700;color:var(--accent);margin-bottom:4px;letter-spacing:.5px">INDIVIDUAL</div>
-        <div style="font-size:22px;font-weight:800;color:var(--text);line-height:1.1">$129<span style="font-size:11px;font-weight:400;color:var(--muted)"> MXN/mes</span></div>
-        <div style="font-size:10px;color:var(--muted);margin-top:3px">1 maestro</div>
-      </div>
-      <div style="flex:1;border:2px solid #16a34a;border-radius:12px;padding:12px;text-align:center">
-        <div style="font-size:10px;font-weight:700;color:#16a34a;margin-bottom:4px;letter-spacing:.5px">PLAN ESCUELA</div>
-        <div style="font-size:22px;font-weight:800;color:var(--text);line-height:1.1">$399<span style="font-size:11px;font-weight:400;color:var(--muted)"> MXN/mes</span></div>
-        <div style="font-size:10px;color:var(--muted);margin-top:3px">hasta 5 maestros por CCT</div>
-      </div>
-    </div>
-    <div style="font-size:11px;color:var(--muted);margin-bottom:16px">Sin contrato — cancela cuando quieras</div>
-    <button onclick="cerrarUpgrade()" style="width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:14px;font-family:var(--font-display);font-weight:700;cursor:pointer;opacity:.7">Próximamente — ¡suscripción en camino!</button>
-    <button onclick="cerrarUpgrade()" style="width:100%;padding:10px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;margin-top:6px">Cerrar</button>
-  </div>
-</div>
+
 
 <div class="cel-modal" id="cel-modal">
   <div class="confetti-container" id="confetti"></div>
@@ -2745,16 +2734,17 @@ body{
       <div class="modal-handle"></div>
       <div class="modal-title" style="margin-bottom:16px">Más secciones</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-bottom:20px">
-        <button class="mas-item" onclick="docNavToMas('semana')"><span>📅</span>Semanal<span class="lock-icon" id="lock2-semana" style="display:none;font-size:10px">🔒</span></button>
+        <button class="mas-item" onclick="docNavToMas('semana')"><span>📅</span>Semanal</button>
         <button class="mas-item" onclick="docNavToMas('tareas')"><span>📝</span>Tareas</button>
         <button class="mas-item" onclick="docNavToMas('listas')"><span>☑️</span>Listas</button>
         <button class="mas-item" onclick="docNavToMas('evaluacion')"><span>📊</span>Evaluación</button>
-        <button class="mas-item" onclick="docNavToMas('concentrado')"><span>📋</span>Concentrado<span class="lock-icon" id="lock2-concentrado" style="display:none;font-size:10px">🔒</span></button>
+        <button class="mas-item" onclick="docNavToMas('concentrado')"><span>📋</span>Concentrado</button>
         <button class="mas-item" onclick="docNavToMas('estadisticas')"><span>📈</span>Estadísticas</button>
         <button class="mas-item" onclick="docNavToMas('puntos')"><span>⭐</span>Puntos</button>
         <button class="mas-item" onclick="docNavToMas('gestion')"><span>📚</span>Pedagógica</button>
-        <button class="mas-item" onclick="docNavToMas('reportes')"><span>📄</span>Reportes<span class="lock-icon" id="lock2-reportes" style="display:none;font-size:10px">🔒</span></button>
+        <button class="mas-item" onclick="docNavToMas('reportes')"><span>📄</span>Reportes</button>
         <button class="mas-item" onclick="docNavToMas('cumpleanos')"><span>🎂</span>Cumpleaños</button>
+        <button class="mas-item" onclick="docNavToMas('registros')"><span>🗂️</span>Registros</button>
         <button class="mas-item" onclick="cerrarMasSheet();toggleHerrSidebar()"><span>🛠️</span>Herramientas</button>
         <button class="mas-item" onclick="cerrarMasSheet();toggleCalSidebar()"><span>📆</span>Calendario</button>
         <button class="mas-item" onclick="docNavToMas('config')"><span>⚙️</span>Config</button>
@@ -3304,22 +3294,6 @@ body{
   </div>
 </div>
 
-<!-- MODAL TRIAL EXPIRADO (SUPERVISOR) -->
-<div class="modal-overlay hidden" id="sup-modal-trial" style="align-items:center">
-  <div class="modal-sheet" onclick="event.stopPropagation()" style="border-radius:20px;max-width:400px;text-align:center">
-    <div style="font-size:48px;margin-bottom:1rem">⏰</div>
-    <div class="modal-title">Tu período de prueba terminó</div>
-    <p style="font-size:13px;color:var(--muted);margin:.5rem 0 1rem">Para seguir usando ZonaApp necesitas activar tu plan.</p>
-    <div style="background:var(--surface2);border-radius:12px;padding:16px;margin-bottom:1rem;text-align:left">
-      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px">Plan Supervisor</div>
-      <div style="font-size:26px;font-weight:800;color:var(--accent);font-family:var(--font-display)">$1,499 <span style="font-size:14px;font-weight:400;color:var(--muted)">/año</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:6px">Todas las escuelas · Reportes PDF · Sin límites</div>
-    </div>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:1rem">Contacta a tu coordinador o escríbenos para activar tu cuenta.</p>
-    <button onclick="doLogout()" style="width:100%;padding:11px;background:none;border:1.5px solid var(--border);color:var(--muted);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">Cerrar sesión</button>
-  </div>
-</div>
-
 <!-- MODAL NUEVO CICLO ESCOLAR -->
 <div id="modal-nuevo-ciclo" style="display:none;position:fixed;inset:0;z-index:1700;align-items:center;justify-content:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)">
   <div style="background:#fff;border-radius:22px;padding:1.75rem;width:92%;max-width:460px;box-shadow:0 16px 48px rgba(0,0,0,.18);max-height:90vh;overflow-y:auto">
@@ -3344,7 +3318,7 @@ body{
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged, deleteUser, EmailAuthProvider, reauthenticateWithCredential } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
-import { initializeFirestore, persistentLocalCache, terminate, clearIndexedDbPersistence, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, query, orderBy, writeBatch, serverTimestamp, Timestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+import { initializeFirestore, persistentLocalCache, terminate, clearIndexedDbPersistence, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, query, where, orderBy, writeBatch, serverTimestamp, Timestamp, arrayUnion, arrayRemove } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 
 // ===== FIREBASE CONFIG =====
 const firebaseConfig = {
@@ -3940,20 +3914,7 @@ const uid=()=>currentUser.uid;
 // Sanitización XSS — escapa HTML en datos del usuario
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
-// ===== PLAN / TRIAL =====
-function diasRestantesTrial(){
-  if(!planData?.trialEndsAt) return 0;
-  const end=planData.trialEndsAt.toDate?planData.trialEndsAt.toDate():new Date(planData.trialEndsAt);
-  return Math.max(0,Math.ceil((end-new Date())/86400000));
-}
-function isTrial(){ return !!planData?.trialStartedAt&&diasRestantesTrial()>0; }
-function diasRestantesEscuela(){
-  if(!schoolData?.trialEndsAt) return 0;
-  const end=schoolData.trialEndsAt.toDate?schoolData.trialEndsAt.toDate():new Date(schoolData.trialEndsAt);
-  return Math.max(0,Math.ceil((end-new Date())/86400000));
-}
-function isEscuelaTrial(){ return !!schoolData?.trialStartedAt&&diasRestantesEscuela()>0; }
-function isEscuelaPremium(){ return schoolData?.plan==='escuela'||isEscuelaTrial(); }
+// GIS no tiene planes ni candados: todas las funciones están disponibles.
 function isPremium(){ return true; }
 
 // ===== PRIVACIDAD / CURP =====
@@ -4004,55 +3965,28 @@ const SEP_TIPO={
   otro:{label:'Personal',bg:'var(--surface2)',color:'var(--muted)'},
 };
 
-const ADMIN_EMAILS=['xdomces@gmail.com'];
+// Panel directivo: crea o carga el documento de la escuela por CCT (ya sin periodos de prueba)
 async function inicializarPlan(){
   try{
-    if(ADMIN_EMAILS.includes(currentUser?.email)){
-      planData={plan:'premium',trialStartedAt:null,trialEndsAt:null};
-      return;
-    }
-    const plan=escuelaData?.plan||'free';
-    const trialStart=escuelaData?.trialStartedAt||null;
-    const trialEnd=escuelaData?.trialEndsAt||null;
-    planData={plan,trialStartedAt:trialStart,trialEndsAt:trialEnd};
-    if(!trialStart){
-      const endDate=new Date(Date.now()+30*24*60*60*1000);
-      const ts=Timestamp.fromDate(endDate);
-      await fsUpdate('perfil/datos',{trialStartedAt:serverTimestamp(),trialEndsAt:ts});
-      planData.trialStartedAt=new Date();
-      planData.trialEndsAt=ts;
-    }
-    // Plan Escuela: crear o cargar doc de escuela por CCT
-    const cct=escuelaData?.cct?.trim();
-    const escuelaCct=escuelaData?.escuelaCct?.trim();
-    const targetCct=cct||escuelaCct;
-    if(targetCct){
-      const schoolRef=doc(db,`escuelas/${targetCct}/datos/info`);
-      const schoolSnap=await getDoc(schoolRef);
-      if(!schoolSnap.exists()&&escuelaData?.rol==='directivo'){
-        const trialEnd30=Timestamp.fromDate(new Date(Date.now()+30*24*60*60*1000));
-        const schoolDoc={
-          cct:targetCct,nombre:escuelaData.escuela||'',
-          plan:'escuela_trial',
-          trialStartedAt:serverTimestamp(),trialEndsAt:trialEnd30,
-          directivoUid:uid(),creadoEn:serverTimestamp(),
-        };
-        await setDoc(schoolRef,schoolDoc);
-        schoolData={...schoolDoc,trialStartedAt:new Date(),trialEndsAt:trialEnd30};
-        // Register director in school directory
-        try{
-          await setDoc(doc(db,`escuelas/${targetCct}/directorio/${uid()}`),{
-            nombre:escuelaData.docente||escuelaData.nombre||'',
-            grado:'',rol:'directivo',actualizadoEn:serverTimestamp()
-          });
-        }catch(_){}
-      } else if(schoolSnap.exists()){
-        schoolData=schoolSnap.data();
-      }
+    const targetCct=(escuelaData?.cct||escuelaData?.escuelaCct||'').trim();
+    if(!targetCct) return;
+    const schoolRef=doc(db,`escuelas/${targetCct}/datos/info`);
+    const schoolSnap=await getDoc(schoolRef);
+    if(!schoolSnap.exists()&&escuelaData?.rol==='directivo'){
+      const schoolDoc={cct:targetCct,nombre:escuelaData.escuela||'',directivoUid:uid(),creadoEn:serverTimestamp()};
+      await setDoc(schoolRef,schoolDoc);
+      schoolData={...schoolDoc};
+      try{
+        await setDoc(doc(db,`escuelas/${targetCct}/directorio/${uid()}`),{
+          nombre:escuelaData.docente||escuelaData.nombre||'',
+          grado:'',rol:'directivo',actualizadoEn:serverTimestamp()
+        });
+      }catch(_){}
+    } else if(schoolSnap.exists()){
+      schoolData=schoolSnap.data();
     }
   }catch(e){
     console.error('inicializarPlan:',e);
-    if(!planData) planData={plan:'free',trialStartedAt:null,trialEndsAt:null};
   }
 }
 
@@ -4089,58 +4023,6 @@ async function actualizarResumen(){
     console.warn('actualizarResumen:',e);
   }
 }
-
-function actualizarBadgeTrial(){
-  const badge=document.getElementById('trial-badge');
-  if(!badge) return;
-  const PREMIUM_TABS=['semana','evaluacion','concentrado','puntos','reportes'];
-  if(isEscuelaTrial()){
-    const dias=diasRestantesEscuela();
-    badge.textContent='Escuela: '+dias+' día'+(dias!==1?'s':'');
-    badge.className='';
-    badge.style.display='inline-block';
-  } else if(schoolData?.trialStartedAt && !isEscuelaPremium()){
-    badge.textContent='Plan Escuela expirado';
-    badge.className='expirado';
-    badge.style.display='inline-block';
-  } else if(isTrial()){
-    const dias=diasRestantesTrial();
-    badge.textContent=dias+' día'+(dias!==1?'s':'')+' de prueba';
-    badge.className='';
-    badge.style.display='inline-block';
-  } else if(!isPremium()){
-    badge.textContent='Actualizar ✨';
-    badge.className='expirado';
-    badge.style.display='inline-block';
-  } else {
-    badge.style.display='none';
-  }
-  PREMIUM_TABS.forEach(tab=>{
-    const lock=document.getElementById('lock-'+tab);
-    if(lock) lock.style.display=isPremium()?'none':'inline';
-    const lock2=document.getElementById('lock2-'+tab);
-    if(lock2) lock2.style.display=isPremium()?'none':'inline';
-  });
-}
-
-window.mostrarUpgrade=function(){
-  const sub=document.getElementById('upgrade-subtitle');
-  if(sub){
-    if(isEscuelaTrial()){
-      const d=diasRestantesEscuela();
-      sub.textContent='Plan Escuela activo — '+d+' día'+(d!==1?'s':'')+' de prueba restantes.';
-    } else if(isTrial()){
-      const d=diasRestantesTrial();
-      sub.textContent='Te quedan '+d+' día'+(d!==1?'s':'')+' de prueba gratuita.';
-    } else {
-      sub.textContent='Tu prueba gratuita terminó. Suscríbete para seguir usando GIS.';
-    }
-  }
-  document.getElementById('upgrade-overlay').classList.add('visible');
-};
-window.cerrarUpgrade=function(){
-  document.getElementById('upgrade-overlay').classList.remove('visible');
-};
 
 // ===== SYNC DOT =====
 function setSyncing(){const d=document.getElementById('sync-dot');if(d){d.className='sync-dot syncing';d.title='Guardando...';}}
@@ -4204,6 +4086,7 @@ async function cargarTodosLosDatos(){
   ]);
   escuelaData=perfil;
   cargarMarca();
+  cargarRecordatorios();
   _todosAlumnos=als||[];
   _todasAsistencias=(asis||[]).map(r=>({...r,campo:r.campo||'DIA'}));
   _todasTareas=tar||[];
@@ -4457,6 +4340,508 @@ function aplicarMarca(win){
 }
 window.aplicarMarca=aplicarMarca;
 
+// ===== CENTRO DE AVISOS Y RECORDATORIOS =====
+// Los avisos se calculan con los datos del grupo cada vez que se abre el panel o el Inicio.
+// Ocultar/posponer se guarda en este dispositivo (localStorage); los recordatorios propios en Firestore.
+let recordatorios=[];
+const ICO={
+  lista:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>',
+  alerta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>',
+  pastel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M12 7v4"/><path d="M12 4h.01"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+  campana:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>',
+  tarea:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg>',
+};
+const fechaLocal=(d=new Date())=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
+const sumarDias=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);return fechaLocal(d);};
+function esDiaDeClase(iso){
+  const d=new Date(iso+'T12:00:00').getDay();
+  if(d===0||d===6)return false;
+  if((_todosDiasSinClase||[]).some(x=>x.fecha===iso))return false;
+  if((EVENTOS_SEP||[]).some(e=>e.fecha===iso&&(e.tipo==='vacac'||e.tipo==='festivo'||e.tipo==='consejo')))return false;
+  return true;
+}
+async function cargarRecordatorios(){
+  recordatorios=await fsGetCol('recordatorios');
+  actualizarBadgeAvisos();
+}
+function siguienteFechaRec(r,desde){
+  // Para recordatorios que se repiten: la próxima fecha >= desde
+  let f=r.fecha;if(!r.repetir)return f;
+  let guard=0;
+  while(f<desde&&guard++<800){
+    f=r.repetir==='diario'?sumarDias(f,1):r.repetir==='semanal'?sumarDias(f,7):(()=>{const d=new Date(f+'T12:00:00');d.setMonth(d.getMonth()+1);return fechaLocal(d);})();
+  }
+  if(r.repetir==='diario'){let g=0;while(!esDiaDeClase(f)&&g++<10)f=sumarDias(f,1);}
+  return f;
+}
+function avisosOcultos(){try{return JSON.parse(localStorage.getItem('gis-avisos-ocultos')||'{}');}catch(e){return {};}}
+function calcularAvisos(){
+  const hoy=today(), hoyL=fechaLocal(), ahora=new Date(), lista=[];
+  const ocultos=avisosOcultos();
+  const add=a=>{const o=ocultos[a.id];if(o&&(o===true||o>Date.now()))return;lista.push(a);};
+  // 1. Pasar lista
+  if(ALUMNOS.length&&esDiaDeClase(hoyL)&&ahora.getHours()>=7&&!asistencias.some(r=>r.fecha===hoy)){
+    add({id:'lista-'+hoyL,grupo:'Hoy',color:'#204b3a',ico:'lista',tit:'Aún no pasas lista hoy',sub:ALUMNOS.length+' alumnos en el grupo',acc:[{t:'Pasar lista',prim:1,fn:"menuNav('asistencia')"}]});
+  }
+  // 2. Faltas seguidas (3 o más, las más recientes)
+  ALUMNOS.forEach(a=>{
+    const r=asistencias.filter(x=>x.alumno===a.id&&(x.campo||'DIA')==='DIA').sort((x,y)=>x.fecha<y.fecha?1:-1);
+    let n=0;for(const x of r){if(x.estado==='F')n++;else break;}
+    if(n>=3)add({id:'faltas-'+a.id+'-'+(r[0]?.fecha||''),grupo:'Alumnos',color:'#d64545',ico:'alerta',tit:primerNombre(a.n)+' lleva '+n+' faltas seguidas',sub:'Última: '+fmtFechaCorta(r[0].fecha),acc:[{t:'Ver bitácora',prim:1,fn:`verPerfil('${a.id}')`}]});
+  });
+  // 3. Cumpleaños hoy y mañana
+  ALUMNOS.filter(a=>a.fnac).forEach(a=>{
+    const d=diasParaCumple(a.fnac);
+    if(d===0)add({id:'cumple-'+a.id+'-'+hoyL,grupo:'Hoy',color:'#c9820a',ico:'pastel',tit:'Hoy cumple años '+primerNombre(a.n),sub:'Felicítale en clase',acc:[{t:'Ver cumpleaños',fn:"menuNav('cumpleanos')"}]});
+    else if(d===1)add({id:'cumple-'+a.id+'-'+hoyL,grupo:'Próximos días',color:'#c9820a',ico:'pastel',tit:'Mañana cumple años '+primerNombre(a.n),sub:'',acc:[]});
+  });
+  // 4. Calendario (SEP, escuela y personales) en los próximos 3 días
+  const lim=sumarDias(hoyL,3);
+  const evs=[...(EVENTOS_SEP||[]).map(e=>({...e,origen:'SEP'})),...(eventosEscuela||[]),...(eventosPersonales||[])];
+  evs.filter(e=>e.fecha&&e.fecha>=hoyL&&e.fecha<=lim).sort((a,b)=>a.fecha<b.fecha?-1:1).slice(0,5).forEach(e=>{
+    const cuando=e.fecha===hoyL?'Hoy':e.fecha===sumarDias(hoyL,1)?'Mañana':fmtFechaCorta(e.fecha);
+    add({id:'ev-'+e.fecha+'-'+(e.titulo||'').slice(0,30),grupo:e.fecha===hoyL?'Hoy':'Próximos días',color:'#7c3aed',ico:'cal',tit:e.titulo||'Evento',sub:cuando,acc:[{t:'Ver calendario',fn:"menuNav('semana')"}]});
+  });
+  // 5. Recordatorios propios
+  recordatorios.forEach(r=>{
+    const f=siguienteFechaRec(r,hoyL);
+    if(!f||f>sumarDias(hoyL,1))return;
+    if(f<hoyL&&!r.repetir&&r.hecho)return;
+    const venc=f<hoyL;
+    add({id:'rec-'+r.id+'-'+f,grupo:venc||f===hoyL?'Hoy':'Próximos días',color:'#0f766e',ico:'campana',tit:r.texto,sub:[venc?'Vencido':f===hoyL?'Hoy':f===sumarDias(hoyL,1)?'Mañana':fmtFechaCorta(f),r.hora,r.repetir?'se repite':''].filter(Boolean).join(' · '),
+      acc:[{t:'Hecho',prim:1,fn:`hechoRecordatorio('${r.id}','${f}')`},{t:'En 1 hora',fn:`posponerAviso('rec-${r.id}-${f}',60)`},{t:'Mañana',fn:`posponerAviso('rec-${r.id}-${f}',${minutosHastaManana()})`}]});
+  });
+  const orden={'Hoy':0,'Alumnos':1,'Pendientes':2,'Próximos días':3};
+  return lista.sort((a,b)=>(orden[a.grupo]??9)-(orden[b.grupo]??9));
+}
+function minutosHastaManana(){const m=new Date();m.setDate(m.getDate()+1);m.setHours(7,30,0,0);return Math.max(30,Math.round((m-new Date())/60000));}
+function fmtFechaCorta(iso){if(!iso)return'';const d=new Date(iso+'T12:00:00');return d.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});}
+function actualizarBadgeAvisos(){
+  const b=document.getElementById('avisos-badge');if(!b)return;
+  let n=0;try{n=calcularAvisos().length;}catch(e){}
+  b.hidden=!n;b.textContent=n>9?'9+':String(n);
+}
+window.actualizarBadgeAvisos=actualizarBadgeAvisos;
+function renderAvisos(){
+  const body=document.getElementById('avisos-body');if(!body)return;
+  const av=calcularAvisos();
+  const pie=document.querySelector('#avisos-ov .avisos-foot');if(pie)pie.hidden=!Object.keys(avisosOcultos()).length;
+  if(!av.length){body.innerHTML=`<div class="avisos-vacio">Todo al día. No hay avisos pendientes.</div>`;actualizarBadgeAvisos();return;}
+  let html='',g='';
+  av.forEach(a=>{
+    if(a.grupo!==g){g=a.grupo;html+=`<div class="avisos-grupo">${esc(g)}</div>`;}
+    html+=`<div class="aviso-card" data-id="${esc(a.id)}">
+      <div class="aviso-ico" style="background:${a.color}">${ICO[a.ico]||''}</div>
+      <div class="aviso-txt"><div class="aviso-tit">${esc(a.tit)}</div>${a.sub?`<div class="aviso-sub">${esc(a.sub)}</div>`:''}
+      ${a.acc&&a.acc.length?`<div class="aviso-acc">${a.acc.map(x=>`<button class="${x.prim?'prim':''}" onclick="${x.fn.replace(/"/g,'&quot;')};${/^(posponer|hecho)/.test(x.fn)?'':'cerrarAvisos()'}">${esc(x.t)}</button>`).join('')}</div>`:''}</div>
+      <button class="aviso-x" onclick="ocultarAviso('${esc(a.id)}')" aria-label="Ocultar">✕</button>
+    </div>`;
+  });
+  body.innerHTML=html;
+  body.querySelectorAll('.aviso-card').forEach(activarDeslizar);
+  actualizarBadgeAvisos();
+}
+function activarDeslizar(card){
+  let x0=null,dx=0;
+  card.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;card.style.transition='none';card.setPointerCapture?.(e.pointerId);});
+  card.addEventListener('pointermove',e=>{if(x0===null)return;dx=Math.max(0,e.clientX-x0);card.style.transform=`translateX(${dx}px)`;card.style.opacity=String(Math.max(.3,1-dx/300));});
+  const fin=()=>{if(x0===null)return;card.style.transition='';x0=null;if(dx>90)ocultarAviso(card.dataset.id);else{card.style.transform='';card.style.opacity='';}};
+  card.addEventListener('pointerup',fin);card.addEventListener('pointercancel',fin);
+}
+window.ocultarAviso=function(id,hasta){
+  const o=avisosOcultos();o[id]=hasta||true;
+  // limpiar entradas viejas
+  Object.keys(o).forEach(k=>{if(typeof o[k]==='number'&&o[k]<Date.now()-864e5)delete o[k];});
+  localStorage.setItem('gis-avisos-ocultos',JSON.stringify(o));
+  const card=document.querySelector(`.aviso-card[data-id="${CSS.escape(id)}"]`);
+  if(card){card.classList.add('saliendo');setTimeout(renderAvisos,200);}else renderAvisos();
+  if(document.getElementById('sec-inicio')?.classList.contains('active'))renderInicio();
+};
+window.posponerAviso=function(id,min){ocultarAviso(id,Date.now()+min*60000);toast('Te lo recuerdo más tarde');};
+window.limpiarAvisosVistos=function(){localStorage.removeItem('gis-avisos-ocultos');renderAvisos();};
+window.abrirAvisos=function(){renderAvisos();document.getElementById('avisos-ov').classList.add('show');};
+window.cerrarAvisos=function(){document.getElementById('avisos-ov').classList.remove('show');};
+window.abrirNuevoRecordatorio=function(){
+  document.getElementById('rec-texto').value='';
+  document.getElementById('rec-fecha').value=fechaLocal();
+  document.getElementById('rec-hora').value='08:00';
+  document.getElementById('rec-rep').value='';
+  abrirPanel('recordatorio-ov');
+  setTimeout(()=>document.getElementById('rec-texto').focus(),220);
+};
+window.guardarRecordatorio=async function(){
+  const texto=document.getElementById('rec-texto').value.trim();
+  const fecha=document.getElementById('rec-fecha').value;
+  if(!texto){toast('Escribe qué te recuerdo');return;}
+  if(!fecha){toast('Elige una fecha');return;}
+  const r={texto,fecha,hora:document.getElementById('rec-hora').value||'',repetir:document.getElementById('rec-rep').value||'',hecho:false};
+  try{const id=await fsAdd('recordatorios',r);recordatorios.push({id,...r});cerrarPanel('recordatorio-ov');renderAvisos();toast('Recordatorio guardado');if(document.getElementById('sec-inicio')?.classList.contains('active'))renderInicio();}
+  catch(e){toast('No se pudo guardar');}
+};
+window.hechoRecordatorio=async function(id,f){
+  const r=recordatorios.find(x=>x.id===id);if(!r)return;
+  if(r.repetir){ocultarAviso('rec-'+id+'-'+f);return;}
+  try{await fsDel('recordatorios/'+id);recordatorios=recordatorios.filter(x=>x.id!==id);ocultarAviso('rec-'+id+'-'+f);toast('Listo');}
+  catch(e){toast('No se pudo actualizar');}
+};
+window.borrarRecordatorio=async function(id){
+  if(!await showConfirm('¿Borrar este recordatorio?','Borrar'))return;
+  try{await fsDel('recordatorios/'+id);recordatorios=recordatorios.filter(x=>x.id!==id);renderInicio();renderAvisos();}catch(e){toast('No se pudo borrar');}
+};
+
+// ===== WIDGETS DEL INICIO =====
+// El maestro elige qué tarjetas ve, en qué orden y de qué tamaño. Se guarda en este dispositivo.
+const WIDGETS_DEF=[
+  {id:'avisos',nombre:'Avisos de hoy',size:'g'},
+  {id:'alertas',nombre:'Alertas de alumnos',size:'g'},
+  {id:'semana',nombre:'Asistencia de la semana',size:'c'},
+  {id:'cumple',nombre:'Cumpleaños',size:'c'},
+  {id:'calendario',nombre:'Próximos eventos',size:'c'},
+  {id:'recordatorios',nombre:'Mis recordatorios',size:'c'},
+  {id:'acciones',nombre:'Accesos rápidos',size:'g'},
+  {id:'diagnostico',nombre:'Diagnóstico del grupo',size:'g'},
+  {id:'alumnos',nombre:'Mis alumnos',size:'g'},
+];
+function widgetsConfig(){
+  let cfg=[];try{cfg=JSON.parse(localStorage.getItem('gis-inicio-widgets')||'[]');}catch(e){}
+  const ids=cfg.map(c=>c.id);
+  WIDGETS_DEF.forEach(d=>{if(!ids.includes(d.id))cfg.push({id:d.id,on:true,size:d.size});});
+  return cfg.filter(c=>WIDGETS_DEF.some(d=>d.id===c.id));
+}
+function guardarWidgetsConfig(cfg){localStorage.setItem('gis-inicio-widgets',JSON.stringify(cfg));}
+function wCard(titulo,cuerpo,link){
+  return `<div class="w-card"><div class="w-hdr"><span class="w-tit">${titulo}</span>${link||''}</div>${cuerpo}</div>`;
+}
+function widgetExtra(id){
+  const hoyL=fechaLocal();
+  if(id==='avisos'){
+    const av=calcularAvisos();
+    if(!av.length)return wCard('Avisos de hoy',`<div class="w-vacio">Todo al día.</div>`);
+    return wCard('Avisos de hoy',av.slice(0,3).map(a=>`<button class="w-aviso" onclick="abrirAvisos()"><span class="aviso-ico" style="background:${a.color}">${ICO[a.ico]||''}</span><span class="w-aviso-t">${esc(a.tit)}${a.sub?`<small>${esc(a.sub)}</small>`:''}</span></button>`).join(''),av.length>3?`<button class="feed-link" onclick="abrirAvisos()">Ver ${av.length} →</button>`:'');
+  }
+  if(id==='semana'){
+    const dias=[];let f=hoyL,g=0;
+    while(dias.length<5&&g++<20){if(esDiaDeClase(f))dias.unshift(f);f=sumarDias(f,-1);}
+    const bars=dias.map(d=>{
+      const r=asistencias.filter(x=>x.fecha===d&&(x.campo||'DIA')==='DIA');
+      const pct=r.length?Math.round(r.filter(x=>x.estado==='A'||x.estado==='R').length/r.length*100):null;
+      const lbl=new Date(d+'T12:00:00').toLocaleDateString('es-MX',{weekday:'narrow'}).toUpperCase();
+      return `<div class="w-bar"><div class="w-bar-col"><i style="height:${pct??0}%;${pct===null?'':pct<80?'background:#c9820a':''}"></i></div><b>${pct===null?'—':pct+'%'}</b><span>${lbl}</span></div>`;
+    }).join('');
+    return wCard('Asistencia de la semana',`<div class="w-bars">${bars}</div>`,`<button class="feed-link" onclick="menuNav('asistencia')">Lista →</button>`);
+  }
+  if(id==='calendario'){
+    const evs=[...(EVENTOS_SEP||[]),...(eventosEscuela||[]),...(eventosPersonales||[])].filter(e=>e.fecha&&e.fecha>=hoyL).sort((a,b)=>a.fecha<b.fecha?-1:1).slice(0,4);
+    return wCard('Próximos eventos',evs.length?`<ul class="w-lista">${evs.map(e=>`<li><span class="w-fecha">${esc(fmtFechaCorta(e.fecha))}</span>${esc(e.titulo||'Evento')}</li>`).join('')}</ul>`:`<div class="w-vacio">Sin eventos próximos.</div>`,`<button class="feed-link" onclick="menuNav('semana')">Ver →</button>`);
+  }
+  if(id==='recordatorios'){
+    const prox=recordatorios.map(r=>({...r,prox:siguienteFechaRec(r,hoyL)})).filter(r=>r.prox&&r.prox<=sumarDias(hoyL,14)).sort((a,b)=>a.prox<b.prox?-1:1).slice(0,4);
+    return wCard('Mis recordatorios',prox.length?`<ul class="w-lista">${prox.map(r=>`<li><span class="w-fecha">${r.prox===hoyL?'Hoy':esc(fmtFechaCorta(r.prox))}</span>${esc(r.texto)}<button class="w-del" onclick="borrarRecordatorio('${r.id}')" aria-label="Borrar">✕</button></li>`).join('')}</ul>`:`<div class="w-vacio">Sin recordatorios.</div>`,`<button class="feed-link" onclick="abrirNuevoRecordatorio()">+ Nuevo</button>`);
+  }
+  return '';
+}
+function widgetsInicioHTML(W){
+  const cfg=widgetsConfig();
+  return `<div class="widgets-grid">${cfg.filter(c=>c.on).map(c=>{
+    const html=(W[c.id]!==undefined?W[c.id]:widgetExtra(c.id)).trim();
+    if(!html)return '';
+    return `<section class="widget ${c.size==='c'?'w-c':'w-g'}" data-w="${c.id}">${html}</section>`;
+  }).join('')}</div>`;
+}
+window.abrirPersonalizarInicio=function(){
+  const cfg=widgetsConfig();
+  const box=document.getElementById('personalizar-lista');
+  box.innerHTML=cfg.map((c,i)=>{
+    const d=WIDGETS_DEF.find(x=>x.id===c.id);
+    return `<div class="pw-fila">
+      <label class="pw-on"><input type="checkbox" ${c.on?'checked':''} onchange="cambiarWidget(${i},'on',this.checked)"><span>${esc(d.nombre)}</span></label>
+      <div class="pw-ctrl">
+        <div class="pw-size" role="group" aria-label="Tamaño"><button class="${c.size==='c'?'sel':''}" onclick="cambiarWidget(${i},'size','c')">Chica</button><button class="${c.size!=='c'?'sel':''}" onclick="cambiarWidget(${i},'size','g')">Grande</button></div>
+        <button class="pw-mv" onclick="moverWidget(${i},-1)" ${i===0?'disabled':''} aria-label="Subir">↑</button>
+        <button class="pw-mv" onclick="moverWidget(${i},1)" ${i===cfg.length-1?'disabled':''} aria-label="Bajar">↓</button>
+      </div></div>`;
+  }).join('');
+  abrirPanel('personalizar-ov');
+};
+window.cambiarWidget=function(i,k,v){const cfg=widgetsConfig();cfg[i][k]=v;guardarWidgetsConfig(cfg);renderInicio();if(k==='size')abrirPersonalizarInicio();};
+window.moverWidget=function(i,dir){const cfg=widgetsConfig();const j=i+dir;if(j<0||j>=cfg.length)return;[cfg[i],cfg[j]]=[cfg[j],cfg[i]];guardarWidgetsConfig(cfg);renderInicio();abrirPersonalizarInicio();};
+window.restablecerInicio=function(){localStorage.removeItem('gis-inicio-widgets');renderInicio();abrirPersonalizarInicio();};
+
+// ===== REGISTROS Y FAMILIAS =====
+// 911 (cálculo), fichas familiares por enlace, entrevista de inicio de ciclo, portal del alumno y Consejo (REPASE).
+const PREGUNTAS_ENTREVISTA=[
+  {id:'vive',b:'Familia y hogar',q:'¿Con quién vive el alumno?'},
+  {id:'hermanos',b:'Familia y hogar',q:'¿Cuántos hermanos tiene y en qué grados estudian?'},
+  {id:'ocupacion',b:'Familia y hogar',q:'¿A qué se dedican los padres o tutores?'},
+  {id:'traslado',b:'Escuela',q:'¿Cómo llega a la escuela y cuánto tiempo hace?'},
+  {id:'internet',b:'Escuela',q:'¿Tiene internet y algún dispositivo en casa? ¿Cuál?'},
+  {id:'apoyo',b:'Escuela',q:'¿Quién le ayuda con las tareas en casa?'},
+  {id:'salud',b:'Salud',q:'¿Tiene alguna condición de salud, alergia o medicamento que debamos conocer?'},
+  {id:'aprende',b:'Aprendizaje',q:'¿Qué materias o actividades le gustan más y cuáles se le dificultan?'},
+  {id:'intereses',b:'Aprendizaje',q:'¿Qué le gusta hacer en su tiempo libre?'},
+  {id:'expectativa',b:'Aprendizaje',q:'¿Qué esperan de este ciclo escolar?'},
+];
+const cicloInicioAnio=()=>{const t=(escuelaData?.ciclo||(escuelaData?.ciclos||[]).find(c=>c.id===escuelaData?.cicloActivo)?.nombre||'');const m=t.match(/(20\d\d)/);if(m)return +m[1];const d=new Date();return d.getMonth()>=7?d.getFullYear():d.getFullYear()-1;};
+const cicloKey=()=>escuelaData?.cicloActivo||String(cicloInicioAnio());
+function edadAl(fnac,iso){if(!fnac)return null;const n=new Date(fnac+'T12:00:00'),f=new Date(iso+'T12:00:00');let e=f.getFullYear()-n.getFullYear();if(f.getMonth()<n.getMonth()||(f.getMonth()===n.getMonth()&&f.getDate()<n.getDate()))e--;return e;}
+function tokenAleatorio(n,alf){const a=alf||'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';const r=crypto.getRandomValues(new Uint32Array(n));return [...r].map(x=>a[x%a.length]).join('');}
+const nombreCorto=n=>{const p=String(n||'').trim().split(/\s+/);return p[0]+(p[1]?' '+p[1][0]+'.':'');};
+let _regTab='911', _fichas=[], _portal=[], _cpe=[], _entrevistas={};
+window.regTab=function(t){
+  _regTab=t;
+  document.querySelectorAll('.reg-tab').forEach(b=>b.classList.toggle('active',b.dataset.t===t));
+  document.querySelectorAll('.reg-pane').forEach(p=>p.hidden=p.id!=='reg-'+t);
+  renderRegistros();
+};
+window.renderRegistros=async function(){
+  if(_regTab==='911')render911();
+  if(_regTab==='fichas')await renderFichas();
+  if(_regTab==='portal')await renderPortalCfg();
+  if(_regTab==='cpe')await renderCPE();
+};
+
+// ---- 911 ----
+function datos911(){
+  const anio=cicloInicioAnio(), corte=anio+'-09-01';
+  const grados=[...new Set(ALUMNOS.map(a=>String(a.grado)))].sort();
+  const filas=grados.map(g=>{
+    const al=ALUMNOS.filter(a=>String(a.grado)===g);
+    const c=f=>({H:al.filter(a=>a.sexo==='H'&&f(a)).length,M:al.filter(a=>a.sexo==='M'&&f(a)).length,X:al.filter(a=>!a.sexo&&f(a)).length});
+    const edades={};al.forEach(a=>{const e=edadAl(a.fnac,corte);const k=e===null?'s/d':String(e);edades[k]=edades[k]||{H:0,M:0,X:0};edades[k][a.sexo==='H'?'H':a.sexo==='M'?'M':'X']++;});
+    const prom=a=>{const ev=evaluaciones.filter(r=>r.alumno===a.id&&typeof r.cal==='number'&&r.tipo!=='diagnostico');return ev.length?ev.reduce((s,r)=>s+r.cal,0)/ev.length:null;};
+    return {g,total:c(()=>true),repet:c(a=>a.repetidor),nee:c(a=>a.nee&&a.nee.trim()),lengua:c(a=>a.lengua&&a.lengua.trim()),aprob:c(a=>{const p=prom(a);return p!==null&&p>=6;}),sinCal:al.filter(a=>prom(a)===null).length,edades};
+  });
+  const faltan={sexo:ALUMNOS.filter(a=>!a.sexo).length,fnac:ALUMNOS.filter(a=>!a.fnac).length};
+  return {anio,corte,filas,faltan};
+}
+function render911(){
+  const el=document.getElementById('reg-911');if(!el)return;
+  const d=datos911();
+  const n=o=>`<td class="num">${o.H}</td><td class="num">${o.M}</td><td class="num"><b>${o.H+o.M+o.X}</b></td>`;
+  const tot=k=>d.filas.reduce((s,f)=>({H:s.H+f[k].H,M:s.M+f[k].M,X:s.X+f[k].X}),{H:0,M:0,X:0});
+  const edadesTodas=[...new Set(d.filas.flatMap(f=>Object.keys(f.edades)))].sort((a,b)=>(a==='s/d')-(b==='s/d')||+a-+b);
+  el.innerHTML=`
+    <p class="reg-intro">Números listos para copiar al <a href="https://www.f911.sep.gob.mx/" target="_blank" rel="noopener">sistema de la Estadística 911</a>. Edad calculada al ${new Date(d.corte+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}. Revisa siempre contra el formato oficial de tu nivel.</p>
+    ${d.faltan.sexo||d.faltan.fnac?`<div class="reg-aviso">Faltan datos: ${d.faltan.sexo?d.faltan.sexo+' alumnos sin sexo':''}${d.faltan.sexo&&d.faltan.fnac?' y ':''}${d.faltan.fnac?d.faltan.fnac+' sin fecha de nacimiento':''}. Complétalos en Configuración &gt; Alumnos o con las fichas familiares.</div>`:''}
+    <h4 class="reg-h">Inicio de ciclo: alumnos inscritos</h4>
+    <div class="table-wrap"><table class="reg-tabla"><thead><tr><th>Grado</th><th class="num">H</th><th class="num">M</th><th class="num">Total</th><th class="num">Repiten H</th><th class="num">M</th><th class="num">Tot</th></tr></thead>
+    <tbody>${d.filas.map(f=>`<tr><td>${esc(f.g)}°</td>${n(f.total)}${n(f.repet)}</tr>`).join('')}<tr class="reg-tot"><td>Total</td>${n(tot('total'))}${n(tot('repet'))}</tr></tbody></table></div>
+    <h4 class="reg-h">Alumnos por edad</h4>
+    <div class="table-wrap"><table class="reg-tabla"><thead><tr><th>Edad</th>${d.filas.map(f=>`<th class="num" colspan="2">${esc(f.g)}° H / M</th>`).join('')}</tr></thead>
+    <tbody>${edadesTodas.map(e=>`<tr><td>${e==='s/d'?'Sin fecha':e+' años'}</td>${d.filas.map(f=>{const x=f.edades[e]||{H:0,M:0};return `<td class="num">${x.H}</td><td class="num">${x.M}</td>`;}).join('')}</tr>`).join('')}</tbody></table></div>
+    <h4 class="reg-h">Atención y lengua</h4>
+    <div class="table-wrap"><table class="reg-tabla"><thead><tr><th>Grado</th><th class="num">NEE H</th><th class="num">M</th><th class="num">Tot</th><th class="num">Lengua ind. H</th><th class="num">M</th><th class="num">Tot</th></tr></thead>
+    <tbody>${d.filas.map(f=>`<tr><td>${esc(f.g)}°</td>${n(f.nee)}${n(f.lengua)}</tr>`).join('')}</tbody></table></div>
+    <h4 class="reg-h">Fin de ciclo: aprobados (promedio de 6 o más)</h4>
+    <div class="table-wrap"><table class="reg-tabla"><thead><tr><th>Grado</th><th class="num">H</th><th class="num">M</th><th class="num">Total</th><th class="num">Sin calificaciones</th></tr></thead>
+    <tbody>${d.filas.map(f=>`<tr><td>${esc(f.g)}°</td>${n(f.aprob)}<td class="num">${f.sinCal}</td></tr>`).join('')}</tbody></table></div>
+    <div class="reg-btns"><button class="btn" onclick="imprimir911()">Imprimir hoja de apoyo</button></div>`;
+}
+window.imprimir911=function(){
+  const el=document.getElementById('reg-911');
+  const w=window.open('','_blank','width=900,height=900');
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Estadística 911 — hoja de apoyo</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111;font-size:12px}h4{margin:16px 0 6px;font-size:13px}table{border-collapse:collapse;width:100%;margin-bottom:8px}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left}.num{text-align:right}.reg-tot td{font-weight:bold}.reg-btns,.reg-aviso{display:none}a{color:#111}.no-print{margin-bottom:12px}@media print{.no-print{display:none}}</style></head><body><div class="no-print"><button onclick="window.print()">Imprimir</button></div><div class="header"><div><strong>${esc(escuelaData?.escuela||'')}</strong><br>C.C.T. ${esc(escuelaData?.cct||'')} · Ciclo ${esc(escuelaData?.ciclo||'')}</div></div>${el.innerHTML}</body></html>`);
+  w.document.close();aplicarMarca(w);
+};
+
+// ---- Fichas familiares y entrevistas ----
+async function cargarFichas(){
+  try{const q=query(collection(db,'fichas'),where('owner','==',uid()));const sn=await getDocs(q);_fichas=sn.docs.map(d=>({id:d.id,...d.data()}));}
+  catch(e){console.warn('fichas',e);_fichas=null;}
+  const ent=await fsGetCol('entrevistas');_entrevistas={};ent.forEach(x=>{if(x.ciclo===cicloKey()||!x.ciclo)_entrevistas[x.alumno]=x;});
+}
+async function renderFichas(){
+  const el=document.getElementById('reg-fichas');if(!el)return;
+  el.innerHTML='<div class="w-vacio">Cargando…</div>';
+  await cargarFichas();
+  const porAl={};(_fichas||[]).forEach(f=>{if(!porAl[f.alumnoId]||f.creada>porAl[f.alumnoId].creada)porAl[f.alumnoId]=f;});
+  const respondidas=(_fichas||[]).filter(f=>f.estado==='respondida');
+  el.innerHTML=`
+    <p class="reg-intro">Manda a cada familia un enlace por WhatsApp. Papá, mamá o tutor llenan los datos de inscripción y la entrevista de inicio de ciclo; tú revisas y apruebas antes de que entre al expediente. El enlace es de un solo uso, vence en 7 días y no muestra datos de nadie más.</p>
+    ${_fichas===null?`<div class="reg-aviso">Las fichas familiares necesitan las reglas nuevas de la base de datos. Pide que se publiquen las reglas (firestore.rules) y vuelve a intentar.</div>`:''}
+    ${respondidas.length?`<div class="reg-aviso ok">${respondidas.length} ficha${respondidas.length>1?'s':''} por revisar.</div>`:''}
+    <div class="reg-lista">${ALUMNOS.map(a=>{
+      const f=porAl[a.id], e=_entrevistas[a.id];
+      const est=!f?'':f.estado==='respondida'?'<span class="chip-est rev">Por revisar</span>':f.expira<Date.now()?'<span class="chip-est">Vencida</span>':'<span class="chip-est pend">Enviada</span>';
+      return `<div class="reg-fila"><div class="reg-fila-n">${gradoChip(a.grado)}<span>${esc(fmtNombre(a.n))}</span>${est}${e?'<span class="chip-est ok">Entrevista ✓</span>':''}</div>
+      <div class="reg-fila-b">
+        ${f&&f.estado==='respondida'?`<button class="btn btn-sm btn-save" onclick="revisarFicha('${f.id}')">Revisar</button>`:''}
+        <button class="btn btn-sm" onclick="enviarFicha('${a.id}')" ${_fichas===null?'disabled':''}>${f&&f.estado==='pendiente'&&f.expira>Date.now()?'Reenviar':'Enviar ficha'}</button>
+        <button class="btn btn-sm" onclick="abrirEntrevista('${a.id}')">Entrevista</button>
+      </div></div>`;}).join('')||'<div class="w-vacio">Agrega alumnos en Configuración.</div>'}</div>`;
+}
+window.enviarFicha=async function(alumnoId){
+  const a=ALUMNOS.find(x=>x.id===alumnoId);if(!a)return;
+  let f=(_fichas||[]).find(x=>x.alumnoId===alumnoId&&x.estado==='pendiente'&&x.expira>Date.now());
+  try{
+    if(!f){
+      const id=tokenAleatorio(24);
+      f={id,owner:uid(),alumnoId,alumnoNombre:nombreCorto(a.n),grado:String(a.grado||''),escuela:escuelaData?.escuela||'',docente:escuelaData?.docente||'',preguntas:PREGUNTAS_ENTREVISTA,estado:'pendiente',creada:Date.now(),expira:Date.now()+7*864e5,respuesta:null};
+      await setDoc(doc(db,'fichas/'+id),f);(_fichas=_fichas||[]).push(f);
+    }
+    const url=location.origin+'/ficha.html#'+f.id;
+    const tel=(a.telMadre||a.telPadre||a.tel||'').replace(/\D/g,'');
+    const msg=`Hola, soy ${escuelaData?.docente||'el docente'} de ${escuelaData?.escuela||'la escuela'}. Le pido llenar la ficha de inscripción y una breve entrevista de ${nombreCorto(a.n)} en este enlace (vence en 7 días): ${url}`;
+    if(navigator.share){try{await navigator.share({title:'Ficha familiar',text:msg});renderFichas();return;}catch(e){if(e.name==='AbortError'){renderFichas();return;}}}
+    window.open(`https://wa.me/${tel?(tel.length===10?'52'+tel:tel):''}?text=${encodeURIComponent(msg)}`,'_blank');
+    renderFichas();
+  }catch(e){console.error(e);toast('No se pudo crear la ficha');}
+};
+const CAMPOS_FICHA=[['fnac','Fecha de nacimiento'],['curp','CURP'],['sexo','Sexo'],['dir','Domicilio'],['tutor','Tutor'],['tel','Teléfono del tutor'],['madre','Madre'],['telMadre','Tel. madre'],['padre','Padre'],['telPadre','Tel. padre'],['lengua','Lengua indígena'],['notas','Salud'],['nee','NEE']];
+window.revisarFicha=function(id){
+  const f=(_fichas||[]).find(x=>x.id===id);if(!f||!f.respuesta)return;
+  const a=ALUMNOS.find(x=>x.id===f.alumnoId)||{};
+  const r=f.respuesta.datos||{}, ent=f.respuesta.entrevista||{};
+  document.getElementById('ficha-rev-body').innerHTML=`
+    <p class="marca-ayuda">Respondió: <strong>${esc(f.respuesta.quien||'')}</strong> (${esc(f.respuesta.parentesco||'')}) el ${new Date(f.respondidoEn||Date.now()).toLocaleDateString('es-MX')}. Aceptó el aviso de privacidad.</p>
+    <table class="reg-tabla"><thead><tr><th>Dato</th><th>Actual</th><th>Familia</th></tr></thead><tbody>
+    ${CAMPOS_FICHA.filter(([k])=>r[k]).map(([k,l])=>`<tr><td>${l}</td><td>${esc(datoV(a[k]||''))||'—'}</td><td><b>${esc(k==='sexo'?(r[k]==='H'?'Hombre':'Mujer'):r[k])}</b></td></tr>`).join('')}</tbody></table>
+    ${Object.keys(ent).length?`<h4 class="reg-h">Entrevista</h4>${PREGUNTAS_ENTREVISTA.filter(p=>ent[p.id]).map(p=>`<p><strong>${esc(p.q)}</strong><br>${esc(ent[p.id])}</p>`).join('')}`:''}
+    <div class="confirm-btns"><button class="confirm-cancel" onclick="descartarFicha('${id}')">Descartar</button><button class="confirm-ok" onclick="aprobarFicha('${id}')">Aprobar y guardar</button></div>`;
+  abrirPanel('ficha-rev-ov');
+};
+window.aprobarFicha=async function(id){
+  const f=(_fichas||[]).find(x=>x.id===id);if(!f)return;
+  const r=f.respuesta.datos||{}, upd={};
+  CAMPOS_FICHA.forEach(([k])=>{if(r[k])upd[k]=k==='curp'?String(r[k]).toUpperCase():r[k];});
+  try{
+    if(Object.keys(upd).length)await fsUpdate('alumnos/'+f.alumnoId,upd);
+    const a=_todosAlumnos.find(x=>x.id===f.alumnoId);if(a)Object.assign(a,upd);
+    if(f.respuesta.entrevista&&Object.keys(f.respuesta.entrevista).length)await fsSet('entrevistas/'+f.alumnoId+'_'+cicloKey(),{alumno:f.alumnoId,ciclo:cicloKey(),respuestas:f.respuesta.entrevista,fuente:'familia',fecha:fechaLocal()});
+    await deleteDoc(doc(db,'fichas/'+id)); // no se guarda copia fuera del expediente
+    aplicarFiltrosCicloGrupo();cerrarPanel('ficha-rev-ov');toast('Datos guardados en el expediente');renderFichas();
+  }catch(e){console.error(e);toast('No se pudo guardar');}
+};
+window.descartarFicha=async function(id){
+  if(!await showConfirm('¿Descartar esta ficha? Se borra lo que llenó la familia.','Descartar'))return;
+  try{await deleteDoc(doc(db,'fichas/'+id));cerrarPanel('ficha-rev-ov');renderFichas();}catch(e){toast('No se pudo descartar');}
+};
+window.abrirEntrevista=async function(alumnoId){
+  const a=ALUMNOS.find(x=>x.id===alumnoId);if(!a)return;
+  if(!Object.keys(_entrevistas).length)await cargarFichas();
+  const e=_entrevistas[alumnoId]?.respuestas||{};
+  let b='';
+  document.getElementById('entrevista-titulo').textContent='Entrevista · '+fmtNombre(a.n);
+  document.getElementById('entrevista-body').innerHTML=PREGUNTAS_ENTREVISTA.map(p=>{const h=p.b!==b?(b=p.b,`<h4 class="reg-h">${esc(p.b)}</h4>`):'';return h+`<div class="auth-field"><label for="ent-${p.id}">${esc(p.q)}</label><textarea id="ent-${p.id}" rows="2">${esc(e[p.id]||'')}</textarea></div>`;}).join('')+
+    `<div class="confirm-btns"><button class="confirm-cancel" onclick="cerrarPanel('entrevista-ov')">Cancelar</button><button class="confirm-ok" onclick="guardarEntrevista('${alumnoId}')">Guardar</button></div>`;
+  abrirPanel('entrevista-ov');
+};
+window.guardarEntrevista=async function(alumnoId){
+  const resp={};PREGUNTAS_ENTREVISTA.forEach(p=>{const v=document.getElementById('ent-'+p.id).value.trim();if(v)resp[p.id]=v;});
+  try{const d={alumno:alumnoId,ciclo:cicloKey(),respuestas:resp,fuente:'docente',fecha:fechaLocal()};await fsSet('entrevistas/'+alumnoId+'_'+cicloKey(),d);_entrevistas[alumnoId]=d;cerrarPanel('entrevista-ov');toast('Entrevista guardada');if(_regTab==='fichas')renderFichas();}
+  catch(e){toast('No se pudo guardar');}
+};
+
+// ---- Portal del alumno ----
+async function cargarPortal(){
+  try{const q=query(collection(db,'portal'),where('owner','==',uid()));const sn=await getDocs(q);_portal=sn.docs.map(d=>({id:d.id,...d.data()}));}
+  catch(e){console.warn('portal',e);_portal=null;}
+}
+function resumenPortal(a){
+  const asi=asistencias.filter(r=>r.alumno===a.id&&(r.campo||'DIA')==='DIA');
+  const pres=asi.filter(r=>r.estado==='A'||r.estado==='R').length;
+  const tar=tareasData.filter(r=>r.alumno===a.id);
+  const ev=evaluaciones.filter(r=>r.alumno===a.id&&typeof r.cal==='number'&&r.tipo!=='diagnostico').sort((x,y)=>x.fecha<y.fecha?1:-1);
+  const camp={};ev.forEach(r=>{const k=r.campo||'General';(camp[k]=camp[k]||[]).push(r.cal);});
+  const pts=puntosData.filter(r=>r.alumno===a.id&&r.tipo==='pos').reduce((s,r)=>s+(r.valor||0),0);
+  const mes={};asi.forEach(r=>{const m=(r.fecha||'').slice(0,7);mes[m]=mes[m]||{t:0,p:0};mes[m].t++;if(r.estado==='A'||r.estado==='R')mes[m].p++;});
+  return {
+    asistencia:{total:asi.length,presentes:pres,faltas:asi.filter(r=>r.estado==='F').length,pct:asi.length?Math.round(pres/asi.length*100):null,porMes:Object.keys(mes).sort().slice(-6).map(m=>({m,pct:Math.round(mes[m].p/mes[m].t*100)}))},
+    tareas:{total:tar.length,entregadas:tar.filter(r=>r.estado==='si').length,incompletas:tar.filter(r=>r.estado==='inc').length,noEntregadas:tar.filter(r=>r.estado==='no').length},
+    examenes:ev.filter(r=>r.tipo==='examen'||r.tipo==='sumativo'||r.tipo==='proyecto').slice(0,8).map(r=>({nombre:r.nombre||r.tipo,fecha:r.fecha,cal:r.cal})),
+    campos:Object.keys(camp).map(k=>({campo:k,prom:Math.round(camp[k].reduce((s,x)=>s+x,0)/camp[k].length*10)/10})),
+    puntos:pts,
+  };
+}
+async function renderPortalCfg(){
+  const el=document.getElementById('reg-portal');if(!el)return;
+  el.innerHTML='<div class="w-vacio">Cargando…</div>';
+  await cargarPortal();
+  const porAl={};(_portal||[]).forEach(p=>porAl[p.alumnoId]=p);
+  el.innerHTML=`
+    <p class="reg-intro">Cada alumno tiene un <strong>código personal</strong> para ver su avance en <strong>${esc(location.host)}/portal.html</strong>: asistencia, tareas, exámenes y promedio por campo. No ve a otros compañeros, rankings, bitácora ni datos médicos. El primer acceso lo autoriza su madre, padre o tutor.</p>
+    ${_portal===null?`<div class="reg-aviso">El portal necesita las reglas nuevas de la base de datos. Pide que se publiquen las reglas (firestore.rules) y vuelve a intentar.</div>`:''}
+    <div class="reg-btns"><button class="btn btn-save" onclick="publicarPortal()" ${_portal===null?'disabled':''}>Crear códigos y actualizar avance</button><button class="btn" onclick="imprimirTarjetasPortal()" ${!(_portal||[]).length?'disabled':''}>Imprimir tarjetas</button></div>
+    <div class="reg-lista">${ALUMNOS.map(a=>{const p=porAl[a.id];return `<div class="reg-fila"><div class="reg-fila-n">${gradoChip(a.grado)}<span>${esc(fmtNombre(a.n))}</span>${p?`<code class="portal-cod">${MODO_ANON?'••••••••':esc(p.id)}</code>${p.consentimiento?.ok?'<span class="chip-est ok">Autorizado</span>':'<span class="chip-est pend">Sin activar</span>'}`:''}</div>
+      <div class="reg-fila-b">${p?`<button class="btn btn-sm" onclick="compartirPortal('${p.id}','${a.id}')">Enviar</button><button class="btn btn-sm" onclick="revocarPortal('${p.id}')">Cambiar código</button>`:''}</div></div>`;}).join('')}</div>
+    ${(_portal||[]).length?`<p class="marca-ayuda">Última actualización: ${new Date(Math.max(..._portal.map(p=>p.actualizado||0))).toLocaleString('es-MX',{dateStyle:'medium',timeStyle:'short'})}. Toca "actualizar avance" después de capturar calificaciones o asistencia.</p>`:''}`;
+}
+window.publicarPortal=async function(){
+  if(_portal===null)return;
+  setSyncing();
+  try{
+    const porAl={};_portal.forEach(p=>porAl[p.alumnoId]=p);
+    for(const a of ALUMNOS){
+      const p=porAl[a.id];
+      const base={owner:uid(),alumnoId:a.id,nombre:nombreCorto(a.n),grado:String(a.grado||''),escuela:escuelaData?.escuela||'',ciclo:escuelaData?.ciclo||'',resumen:resumenPortal(a),actualizado:Date.now(),activo:true};
+      if(p)await updateDoc(doc(db,'portal/'+p.id),base);
+      else await setDoc(doc(db,'portal/'+tokenAleatorio(8,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789')),{...base,consentimiento:null});
+    }
+    setSynced();toast('Portal actualizado');renderPortalCfg();
+  }catch(e){setSyncError();console.error(e);toast('No se pudo actualizar el portal');}
+};
+window.revocarPortal=async function(id){
+  if(!await showConfirm('¿Cambiar el código? El anterior deja de funcionar y la familia tendrá que autorizar de nuevo.','Cambiar'))return;
+  const p=_portal.find(x=>x.id===id);if(!p)return;
+  try{await deleteDoc(doc(db,'portal/'+id));const a=ALUMNOS.find(x=>x.id===p.alumnoId);
+    if(a)await setDoc(doc(db,'portal/'+tokenAleatorio(8,'ABCDEFGHJKLMNPQRSTUVWXYZ23456789')),{owner:uid(),alumnoId:a.id,nombre:nombreCorto(a.n),grado:String(a.grado||''),escuela:escuelaData?.escuela||'',ciclo:escuelaData?.ciclo||'',resumen:resumenPortal(a),actualizado:Date.now(),activo:true,consentimiento:null});
+    renderPortalCfg();}catch(e){toast('No se pudo cambiar');}
+};
+window.compartirPortal=async function(id,alumnoId){
+  const a=ALUMNOS.find(x=>x.id===alumnoId)||{};
+  const msg=`Hola. Ya puede ver el avance escolar de ${nombreCorto(a.n)} en ${location.origin}/portal.html?c=${id} (código: ${id}). La primera vez le pedirá autorizar el acceso.`;
+  if(navigator.share){try{await navigator.share({title:'Portal del alumno',text:msg});return;}catch(e){if(e.name==='AbortError')return;}}
+  const tel=(a.telMadre||a.telPadre||a.tel||'').replace(/\D/g,'');
+  window.open(`https://wa.me/${tel?(tel.length===10?'52'+tel:tel):''}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+window.imprimirTarjetasPortal=function(){
+  const porAl={};(_portal||[]).forEach(p=>porAl[p.alumnoId]=p);
+  const w=window.open('','_blank','width=900,height=900');
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Tarjetas del portal</title><style>body{font-family:Arial,sans-serif;padding:16px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.t{border:1.5px dashed #999;border-radius:10px;padding:14px;break-inside:avoid}.t b{font-size:15px}.c{font-family:monospace;font-size:22px;letter-spacing:3px;margin:8px 0}.s{font-size:11px;color:#444}.no-print{margin-bottom:10px}@media print{.no-print{display:none}}</style></head><body><div class="no-print"><button onclick="window.print()">Imprimir</button></div><div class="g">${ALUMNOS.filter(a=>porAl[a.id]).map(a=>`<div class="t"><b>${esc(nombreCorto(a.n))}</b> · ${esc(a.grado)}°<div class="c">${porAl[a.id].id}</div><div class="s">Entra a ${esc(location.host)}/portal.html y escribe tu código. La primera vez, tu mamá, papá o tutor debe autorizar el acceso.</div></div>`).join('')}</div></body></html>`);
+  w.document.close();
+};
+
+// ---- Consejo de Participación Escolar (apoyo REPASE) ----
+async function renderCPE(){
+  const el=document.getElementById('reg-cpe');if(!el)return;
+  _cpe=(await fsGetCol('cpe')).sort((a,b)=>(a.fecha||'')<(b.fecha||'')?1:-1);
+  el.innerHTML=`
+    <p class="reg-intro">Registra aquí las sesiones del Consejo de Participación Escolar y genera el acta para capturarla en <a href="https://repase.sep.gob.mx/" target="_blank" rel="noopener">REPASE</a>.</p>
+    <div class="reg-btns"><button class="btn btn-save" onclick="abrirSesionCPE()">+ Nueva sesión</button></div>
+    <div class="reg-lista">${_cpe.map(c=>`<div class="reg-fila"><div class="reg-fila-n"><span><b>${esc(c.sesion||'Sesión')}</b> · ${esc(fmtFechaCorta(c.fecha))}</span></div><div class="reg-fila-b"><button class="btn btn-sm" onclick="actaCPE('${c.id}')">Acta</button><button class="btn btn-sm" onclick="abrirSesionCPE('${c.id}')">Editar</button></div></div>`).join('')||'<div class="w-vacio">Aún no hay sesiones.</div>'}</div>`;
+}
+window.abrirSesionCPE=function(id){
+  const c=_cpe.find(x=>x.id===id)||{};
+  document.getElementById('cpe-body').innerHTML=`
+    <div class="rec-fila"><div class="auth-field"><label for="cpe-sesion">Sesión</label><select id="cpe-sesion">${['Primera sesión (instalación)','Segunda sesión','Tercera sesión','Sesión extraordinaria'].map(o=>`<option${c.sesion===o?' selected':''}>${o}</option>`).join('')}</select></div>
+    <div class="auth-field"><label for="cpe-fecha">Fecha</label><input type="date" id="cpe-fecha" value="${esc(c.fecha||fechaLocal())}"></div></div>
+    <div class="auth-field"><label for="cpe-int">Integrantes (uno por línea: nombre — cargo)</label><textarea id="cpe-int" rows="4">${esc(c.integrantes||'')}</textarea></div>
+    <div class="auth-field"><label for="cpe-temas">Temas tratados</label><textarea id="cpe-temas" rows="3">${esc(c.temas||'')}</textarea></div>
+    <div class="auth-field"><label for="cpe-acu">Acuerdos (uno por línea)</label><textarea id="cpe-acu" rows="4">${esc(c.acuerdos||'')}</textarea></div>
+    <div class="confirm-btns">${id?`<button class="confirm-cancel" onclick="borrarSesionCPE('${id}')">Borrar</button>`:`<button class="confirm-cancel" onclick="cerrarPanel('cpe-ov')">Cancelar</button>`}<button class="confirm-ok" onclick="guardarSesionCPE('${id||''}')">Guardar</button></div>`;
+  abrirPanel('cpe-ov');
+};
+window.guardarSesionCPE=async function(id){
+  const d={sesion:document.getElementById('cpe-sesion').value,fecha:document.getElementById('cpe-fecha').value,integrantes:document.getElementById('cpe-int').value.trim(),temas:document.getElementById('cpe-temas').value.trim(),acuerdos:document.getElementById('cpe-acu').value.trim()};
+  try{if(id)await fsUpdate('cpe/'+id,d);else await fsAdd('cpe',d);cerrarPanel('cpe-ov');renderCPE();toast('Sesión guardada');}catch(e){toast('No se pudo guardar');}
+};
+window.borrarSesionCPE=async function(id){if(!await showConfirm('¿Borrar esta sesión?','Borrar'))return;try{await fsDel('cpe/'+id);cerrarPanel('cpe-ov');renderCPE();}catch(e){toast('No se pudo borrar');}};
+window.actaCPE=function(id){
+  const c=_cpe.find(x=>x.id===id);if(!c)return;const d=escuelaData||{};
+  const li=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean);
+  const w=window.open('','_blank','width=900,height=900');
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Acta ${esc(c.sesion)}</title><style>body{font-family:'Times New Roman',serif;font-size:14px;padding:2cm;line-height:1.6;color:#000}.header{display:flex;align-items:center;gap:14px;border-bottom:2px solid #000;padding-bottom:10px;margin-bottom:18px}h1{font-size:17px;text-align:center;text-transform:uppercase;margin:16px 0}.f{display:grid;grid-template-columns:1fr 1fr;gap:40px 60px;margin-top:50px}.f div{border-top:1px solid #000;text-align:center;padding-top:6px;font-size:12px}.no-print{font-family:Arial;margin-bottom:10px}@media print{.no-print{display:none}body{padding:1.5cm}}</style></head><body><div class="no-print"><button onclick="window.print()">Imprimir</button></div>
+  <div class="header"><div><strong>${esc(d.escuela||'')}</strong><br>C.C.T. ${esc(d.cct||'')} · ${esc(d.municipio||'')} · Ciclo ${esc(d.ciclo||'')}</div></div>
+  <h1>Acta de la ${esc(c.sesion)} del Consejo de Participación Escolar</h1>
+  <p>En ${esc(d.municipio||'')}, el ${new Date(c.fecha+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'})}, se reunieron en las instalaciones de la escuela ${esc(d.escuela||'')} los integrantes del Consejo de Participación Escolar para celebrar la ${esc(c.sesion.toLowerCase())}.</p>
+  ${c.temas?`<p><strong>Temas tratados:</strong> ${esc(c.temas)}</p>`:''}
+  <p><strong>Acuerdos:</strong></p><ol>${li(c.acuerdos).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <p>No habiendo otro asunto que tratar, se da por concluida la sesión, firmando de conformidad los que en ella intervinieron.</p>
+  <div class="f">${li(c.integrantes).map(x=>`<div>${esc(x)}</div>`).join('')}</div></body></html>`);
+  w.document.close();aplicarMarca(w);
+};
+
 // ===== PANELES =====
 window.abrirPanel=function(id){const o=document.getElementById(id);if(o)o.classList.add('show');};
 window.cerrarPanel=function(id){const o=document.getElementById(id);if(o)o.classList.remove('show');};
@@ -4505,7 +4890,7 @@ window.abrirAvisoPrivacidad=function(){
 // ===== ELIMINAR CUENTA =====
 let _borrando=false;
 window._borrando=false;
-const COLECCIONES_USUARIO=['asistencias','tareas','evaluaciones','puntos','bitacora','listas','eventos','diasSinClase','contenidos','organizacion','resumen','meta','alumnos','perfil'];
+const COLECCIONES_USUARIO=['recordatorios','entrevistas','cpe','asistencias','tareas','evaluaciones','puntos','bitacora','listas','eventos','diasSinClase','contenidos','organizacion','resumen','meta','alumnos','perfil'];
 window.abrirEliminarCuenta=function(){
   document.getElementById('borrar-pass').value='';
   document.getElementById('borrar-conf').value='';
@@ -4894,7 +5279,6 @@ function iniciarApp(){
   const mi2=document.getElementById('menu-escuela-info');
   if(mn)mn.textContent=escuelaData?.escuela||'Mi escuela';
   if(mi2)mi2.textContent=`${escuelaData?.docente||''} · ${escuelaData?.modalidad||''} · Zona ${escuelaData?.zona||''}`;
-  actualizarBadgeTrial();
   checkAvisoPrivacidad();
   // Director con grupo: agregar acceso al panel directivo en el menú
   if(escuelaData?.rol==='directivo'&&escuelaData?.tipoDirectivo==='con_grupo'){
@@ -4955,8 +5339,6 @@ function iniciarDirectivo(){
   if(navSec)navSec.textContent='Panel Directivo';
   const btnPantalla=document.querySelector('.btn-pantalla');
   if(btnPantalla)btnPantalla.style.display='none';
-  const trialBadge=document.getElementById('trial-badge');
-  if(trialBadge)trialBadge.style.display='none';
   // Botones en nav
   const navBtns=document.querySelector('.nav > div:last-child');
   if(navBtns){
@@ -5517,14 +5899,6 @@ window.guardarOrganizacion=async function(){
   if(errEl)errEl.textContent='';
   const key=_orgEditKey;
   const existingItem=key?_orgItems[key]:null;
-  // G-3: Free tier allows 1 active item; block if adding a 2nd+
-  if(!isPremium()&&!existingItem?.id){
-    const activeCount=Object.values(_orgItems).filter(d=>d.activa&&d.id).length;
-    if(activeCount>=1){
-      mostrarCel('⭐','Plan requerido','Con el plan gratuito puedes tener 1 guardia o comisión activa. Actualiza para tener ilimitadas.');
-      mostrarUpgrade();return;
-    }
-  }
   const cct=escuelaData?.cct?.trim();
   const orgPath=cct?`escuelas/${cct}/organizacion`:`users/${uid}/organizacion`;
   const data={nombre,tipo,responsable,responsableUid:responsableUid||null,temporalidad,rotacionManual,rotacionLista,activa:true,actualizadoEn:serverTimestamp()};
@@ -5581,11 +5955,6 @@ window.showTab=function(t){
   }
   _navCurrent = t;
   _updateNavBackBtn();
-  const PREMIUM_TABS=['semana','evaluacion','concentrado','puntos','reportes'];
-  if(PREMIUM_TABS.includes(t)&&!isPremium()){
-    mostrarUpgrade();
-    return;
-  }
   document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
   const sec=document.getElementById('sec-'+t);
   if(sec)sec.classList.add('active');
@@ -5598,7 +5967,7 @@ window.showTab=function(t){
   const _nb=document.getElementById(_NM[t]||'doc-nav-mas');
   if(_nb)_nb.classList.add('active');
   const lbl=document.getElementById('nav-seccion-label');
-  const MENU_LABELS={inicio:'🏠 Inicio',asistencia:'📋 Asistencia',semana:'📅 Vista semanal',tareas:'📝 Tareas',listas:'☑️ Listas',evaluacion:'📊 Evaluación',concentrado:'📋 Concentrado',estadisticas:'📈 Estadísticas',puntos:'⭐ Puntos',reportes:'📄 Reportes',cumpleanos:'🎂 Cumpleaños',config:'⚙️ Configuración',gestion:'📚 Gestión Pedagógica'};
+  const MENU_LABELS={inicio:'🏠 Inicio',asistencia:'📋 Asistencia',semana:'📅 Vista semanal',tareas:'📝 Tareas',listas:'☑️ Listas',evaluacion:'📊 Evaluación',concentrado:'📋 Concentrado',estadisticas:'📈 Estadísticas',puntos:'⭐ Puntos',reportes:'📄 Reportes',cumpleanos:'🎂 Cumpleaños',registros:'Registros y familias',config:'⚙️ Configuración',gestion:'📚 Gestión Pedagógica'};
   if(lbl)lbl.textContent=MENU_LABELS[t]||t;
   if(t==='inicio')renderInicio();
   if(t==='asistencia')renderAsistPreview();
@@ -5609,6 +5978,7 @@ window.showTab=function(t){
 
   if(t==='config'){cargarConfig();renderSeccionVinculo();}
   if(t==='cumpleanos')renderCumpleanos();
+  if(t==='registros')renderRegistros();
   if(t==='semana')renderSemana();
   if(t==='gestion')renderGestionPedagogica();
   if(t==='evaluacion'){resetPeriodoEval();renderListaEval();renderTablaEval();initEvalAlumnoSel();renderModoEval();}
@@ -6717,7 +7087,6 @@ window.vincularDirectivo=async function(){
       try{
         const schoolSnap=await getDoc(doc(db,`escuelas/${dirCct.trim()}/datos/info`));
         if(schoolSnap.exists()) schoolData=schoolSnap.data();
-        actualizarBadgeTrial();
       }catch(_){}
       // Register in school directory
       try{
@@ -6750,7 +7119,6 @@ window.desvincularDirectivo=async function(){
     const oldCct=escuelaData?.escuelaCct?.trim();
     escuelaData={...escuelaData,...camposDesvinculo,escuelaCct:''};
     schoolData=null;
-    actualizarBadgeTrial();
     actualizarResumen();
     renderSeccionVinculo();
     // Remove from school directory
@@ -6903,7 +7271,6 @@ window.cerrarComunicadoBanner=function(){
 window.exportarOrganizacionPDF=function(){
   const items=Object.values(_orgItems||{}).filter(d=>d.activa);
   if(!items.empty&&!items.length){mostrarCel('⚠️','Sin datos','No hay comisiones o guardias activas para exportar');return;}
-  if(!isPremium()){mostrarUpgrade();return;}
   const escuela=escuelaData?.escuela||'Mi Escuela';
   const cct=escuelaData?.cct||'';
   const ciclo=escuelaData?.ciclo||'';
@@ -7008,6 +7375,11 @@ function _renderCfgList(){
         <input type="text" placeholder="🔒 CURP (opcional)" value="${esc(a.curp||'')}" style="text-transform:uppercase;font-size:12px" onchange="window.cfgAlumnos[${i}].curp=this.value.toUpperCase()">
         <input type="date" placeholder="Fecha nacimiento" value="${esc(a.fnac||'')}" title="Fecha de nacimiento" onchange="window.cfgAlumnos[${i}].fnac=this.value">
       </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px">
+        <select title="Sexo" onchange="window.cfgAlumnos[${i}].sexo=this.value" style="font-size:13px"><option value="">Sexo</option><option value="M"${a.sexo==='M'?' selected':''}>Mujer</option><option value="H"${a.sexo==='H'?' selected':''}>Hombre</option></select>
+        <input type="text" placeholder="Lengua indígena" title="Lengua indígena que habla (si aplica)" value="${esc(a.lengua||'')}" onchange="window.cfgAlumnos[${i}].lengua=this.value">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--text)"><input type="checkbox" ${a.repetidor?'checked':''} onchange="window.cfgAlumnos[${i}].repetidor=this.checked" style="width:18px;height:18px">Repite grado</label>
+      </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
         <input type="text" placeholder="Nombre del tutor" value="${esc(a.tutor||'')}" onchange="window.cfgAlumnos[${i}].tutor=this.value">
         <input type="tel" placeholder="Tel. tutor" value="${esc(a.tel||'')}" onchange="window.cfgAlumnos[${i}].tel=this.value">
@@ -7061,7 +7433,9 @@ window.guardarAlumnosCfg=async function(){
     validos.forEach((a,i)=>{
       const id=a.id||('al'+Date.now()+i);
       const ref=doc(db,`users/${uid()}/alumnos/${id}`);
-      batch.set(ref,{id,n:a.n.trim(),grado:a.grado,tel:a.tel||'',tel2:a.tel2||'',fnac:a.fnac||'',curp:a.curp||'',tutor:a.tutor||'',beca:a.beca||'',dir:a.dir||'',notas:a.notas||'',av:a.av||AV[i%5],ciclo:cicloActivo,_ts:serverTimestamp()});
+      batch.set(ref,{id,n:a.n.trim(),grado:a.grado,tel:a.tel||'',tel2:a.tel2||'',fnac:a.fnac||'',curp:a.curp||'',tutor:a.tutor||'',beca:a.beca||'',dir:a.dir||'',notas:a.notas||'',
+        padre:a.padre||'',telPadre:a.telPadre||'',madre:a.madre||'',telMadre:a.telMadre||'',nee:a.nee||'',sexo:a.sexo||'',lengua:a.lengua||'',repetidor:!!a.repetidor,
+        av:a.av||AV[i%5],ciclo:cicloActivo,_ts:serverTimestamp()});
     });
     await batch.commit();
     // Actualizar master arrays
@@ -8178,27 +8552,6 @@ function renderDirInicio(){
       </div>
     </div>
 
-    <!-- Premium teasers mini -->
-    <div class="feed-section">
-      <div class="feed-hdr"><span class="feed-title">Con Premium</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        ${[
-          {i:'🏆',t:'Ranking de grupos',d:'Compara el desempeño de cada grupo'},
-          {i:'📄',t:'Reportes SEP PDF',d:'Genera reportes oficiales con un clic'},
-          {i:'📈',t:'Tendencia semanal',d:'Alerta cuando la asistencia baja'},
-          {i:'💬',t:'WhatsApp masivo',d:'Notifica a todos los maestros a la vez'},
-        ].map(f=>`
-          <div style="background:rgba(255,255,255,0.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:12px;box-shadow:0 2px 10px rgba(20,40,32,0.06);cursor:pointer;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .2s var(--ease-out),opacity .2s var(--ease-out)" onclick="mostrarUpgrade()" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-            <div style="font-size:22px;margin-bottom:5px">${f.i}</div>
-            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px">${f.t}</div>
-            <div style="font-size:10.5px;color:var(--muted);line-height:1.4">${f.d}</div>
-            <div style="margin-top:7px;font-size:10px;font-weight:700;color:var(--accent)">Desbloquear 🔒</div>
-          </div>`).join('')}
-      </div>
-      <div style="margin-top:10px;text-align:center">
-        <button onclick="mostrarUpgrade()" style="padding:11px 24px;background:var(--accent);color:#fff;border:none;border-radius:var(--rs);font-family:var(--font-display);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(32,75,58,0.28)">Ver Director Premium · $999/año →</button>
-      </div>
-    </div>
   `;
   // Actualiza stats del hero desde datos en memoria
   cargarDashboardDirectivo();
@@ -8250,10 +8603,6 @@ function renderDirPerfil(){
     <div onclick="copiarCodigoDir&&copiarCodigoDir()" class="pmi">
       <span class="pmi-icon">📋</span><span class="pmi-text">Copiar código de invitación</span>
       <span class="pmi-badge">${esc(d.codigoInvitacion||'—')}</span>
-    </div>
-    <div onclick="mostrarUpgrade()" class="pmi" style="border-color:rgba(32,75,58,0.25);background:rgba(32,75,58,0.05)">
-      <span class="pmi-icon">⭐</span><span class="pmi-text">Actualizar a Premium</span>
-      <span class="pmi-badge">$999/año</span>
     </div>
     <div onclick="doLogout()" class="pmi" style="border-color:rgba(214,69,69,0.20);background:rgba(214,69,69,0.04)">
       <span class="pmi-icon">🚪</span><span class="pmi-text" style="color:var(--red)">Cerrar sesión</span><span class="pmi-arrow">›</span>
@@ -8317,7 +8666,7 @@ function renderInicio(){
   const qa=(t,ico,lbl,sub,bg)=>`<button class="qa-btn" onclick="menuNav('${t}')"><span class="qa-ico" style="--qa-bg:${bg}">${ico}</span><span class="qa-txt">${lbl}<span class="qa-sub">${sub}</span></span></button>`;
   const elInicio=document.getElementById('inicio-content');
   elInicio.classList.add('stagger');
-  elInicio.innerHTML = `
+  const heroHTML = `
     <!-- Stats Hero Card (mobile feed style) -->
     <div class="stats-hero">
       <div class="hero-top">
@@ -8348,8 +8697,9 @@ function renderInicio(){
       </div>
     </div>
 
-    <!-- Alertas -->
-    ${enRiesgo>0?`<div style="background:rgba(255,244,237,.95);border:1.5px solid rgba(32,75,58,0.25);border-radius:var(--r);padding:12px 14px;margin-bottom:.85rem;display:flex;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(8px)" onclick="menuNav('estadisticas')">
+  `;
+  const W={
+    alertas:`    ${enRiesgo>0?`<div style="background:rgba(255,244,237,.95);border:1.5px solid rgba(32,75,58,0.25);border-radius:var(--r);padding:12px 14px;margin-bottom:.85rem;display:flex;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(8px)" onclick="menuNav('estadisticas')">
       <span style="font-size:20px">⚠️</span>
       <div><div style="font-weight:700;color:var(--accent);font-size:13.5px">${riesgoText}</div>
       <div style="font-size:11px;color:var(--muted)">Asistencia menor al 70% · Ver →</div></div>
@@ -8359,19 +8709,22 @@ function renderInicio(){
       <div><div style="font-weight:700;color:var(--red);font-size:13.5px">${alumnosEnAlertaNeg.length} alumno${alumnosEnAlertaNeg.length>1?'s':''} con ${umbralNegInicio}+ puntos negativos</div>
       <div style="font-size:11px;color:var(--muted)">${alumnosEnAlertaNeg.slice(0,3).map(a=>primerNombre(a.n)).join(', ')}${alumnosEnAlertaNeg.length>3?' y más…':''} · Ver conducta →</div></div>
     </div>`:''}
-    ${proxCumple?`<div style="background:rgba(220,252,231,.95);border:1.5px solid rgba(26,138,92,0.25);border-radius:var(--r);padding:12px 14px;margin-bottom:.85rem;display:flex;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(8px)" onclick="menuNav('cumpleanos')">
+`,
+    cumple:`    ${proxCumple?`<div style="background:rgba(220,252,231,.95);border:1.5px solid rgba(26,138,92,0.25);border-radius:var(--r);padding:12px 14px;margin-bottom:.85rem;display:flex;align-items:center;gap:10px;cursor:pointer;backdrop-filter:blur(8px)" onclick="menuNav('cumpleanos')">
       <span style="font-size:20px">🎂</span>
       <div><div style="font-weight:700;color:var(--green);font-size:13.5px">${esc(nomV(proxCumple.n))} — ${proxCumple.dias===0?'¡Hoy!':'En '+proxCumple.dias+' día'+(proxCumple.dias>1?'s':'')}</div>
       <div style="font-size:11px;color:var(--muted)">Ver cumpleaños →</div></div>
     </div>`:''}
-    ${diagSummary.length?`<div class="feed-section" onclick="menuNav('estadisticas')" style="cursor:pointer">
+`,
+    diagnostico:`    ${diagSummary.length?`<div class="feed-section" onclick="menuNav('estadisticas')" style="cursor:pointer">
       <div class="feed-hdr"><span class="feed-title">Diagnóstico del grupo</span><span class="feed-link">Ver estadísticas →</span></div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;padding:2px 0">
         ${diagSummary.map(d=>`<div style="flex:1;min-width:120px;background:rgba(0,0,0,0.03);border:1.5px solid rgba(0,0,0,0.08);border-radius:10px;padding:10px 12px"><div style="font-size:11px;font-weight:700;color:${d.color};margin-bottom:4px">${d.label}</div><div style="font-size:22px;font-weight:800;color:${d.avg>=7?'var(--green)':d.avg>=5?'var(--amber)':'var(--red)'};font-family:var(--font-mono);line-height:1">${d.avg}</div><div style="font-size:10px;color:var(--muted);margin-top:2px">${d.cnt} al.</div><div style="height:3px;background:rgba(0,0,0,0.07);border-radius:2px;margin-top:6px"><div style="height:3px;background:${d.color};border-radius:2px;width:${Math.round(d.avg/10*100)}%"></div></div></div>`).join('')}
       </div>
     </div>`:''}
 
-    <!-- Acciones rápidas -->
+`,
+    acciones:`    <!-- Acciones rápidas -->
     <div class="feed-section">
       <div class="feed-hdr"><span class="feed-title">Acciones rápidas</span></div>
       <div class="quick-grid" style="grid-template-columns:repeat(3,1fr)">
@@ -8384,7 +8737,8 @@ function renderInicio(){
       </div>
     </div>
 
-    <!-- Mis alumnos -->
+`,
+    alumnos:`    <!-- Mis alumnos -->
     <div class="feed-section">
       <div class="feed-hdr">
         <span class="feed-title">Mis alumnos (${ALUMNOS.length})</span>
@@ -8409,7 +8763,10 @@ function renderInicio(){
       </div>
     </div>
 
-  `;
+`,
+  };
+  elInicio.innerHTML = heroHTML + widgetsInicioHTML(W) + `<div class="w-personalizar"><button class="btn btn-sm" onclick="abrirPersonalizarInicio()">Personalizar inicio</button></div>`;
+  actualizarBadgeAvisos();
 }
 function initWASelect(){
   const sel=document.getElementById('wa-alumno');
@@ -8647,8 +9004,7 @@ window.guardarEventoCal = async function(){
       // P-3: School events go to escuelas collection
       const cctCal=(escuelaData?.cct||escuelaData?.escuelaCct||'').trim();
       if(!cctCal){mostrarCel('⚠️','Sin CCT','Configura el CCT de la escuela primero');return;}
-      if(!isPremium()){mostrarUpgrade();return;}
-      const ref=await addDoc(collection(db,`escuelas/${cctCal}/eventos`),{titulo,fecha,tipo,creadoPor:uid(),actualizadoEn:serverTimestamp()});
+          const ref=await addDoc(collection(db,`escuelas/${cctCal}/eventos`),{titulo,fecha,tipo,creadoPor:uid(),actualizadoEn:serverTimestamp()});
       eventosEscuela.push({id:ref.id,titulo,fecha,tipo,esEscuela:true});
     } else {
       const id = await fsAdd('eventos',{titulo,fecha,tipo});
@@ -9518,25 +9874,6 @@ function renderSupInicio(){
         </div>`).join('')}
       </div>
     </div>
-    <div class="feed-section">
-      <div class="feed-hdr"><span class="feed-title">Premium disponible</span></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-        ${[
-          {i:'📅',t:'Historial de visitas',d:'Registro completo con observaciones'},
-          {i:'📊',t:'Análisis de zona',d:'Distribución y comparativa'},
-          {i:'📄',t:'Informe ejecutivo',d:'PDF para el Jefe de Sector'},
-          {i:'💬',t:'WhatsApp masivo',d:'Notifica a todos los directores'},
-        ].map(f=>`<div onclick="supAbrirConfig&&supAbrirConfig()" style="background:rgba(255,255,255,0.78);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.86);border-radius:var(--r);padding:12px;cursor:pointer;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .2s var(--ease-out),opacity .2s var(--ease-out);box-shadow:0 2px 10px rgba(20,40,32,0.06)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
-          <div style="font-size:22px;margin-bottom:5px">${f.i}</div>
-          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">${f.t}</div>
-          <div style="font-size:10.5px;color:var(--muted);line-height:1.4">${f.d}</div>
-          <div style="margin-top:6px;font-size:10px;font-weight:700;color:var(--accent)">Desbloquear 🔒</div>
-        </div>`).join('')}
-      </div>
-      <div style="margin-top:10px;text-align:center">
-        <button onclick="supAbrirConfig&&supAbrirConfig()" style="padding:11px 24px;background:var(--accent);color:#fff;border:none;border-radius:var(--rs);font-family:var(--font-display);font-weight:700;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(32,75,58,0.28)">Supervisor Premium · $1,499/año →</button>
-      </div>
-    </div>
   `;
 }
 
@@ -9565,17 +9902,13 @@ function renderSupPerfil(){
     <div onclick="supAbrirBitacora&&supAbrirBitacora()" class="pmi">
       <span class="pmi-icon">📔</span><span class="pmi-text">Mi bitácora</span><span class="pmi-arrow">›</span>
     </div>
-    <div onclick="supAbrirConfig&&supAbrirConfig()" class="pmi" style="border-color:rgba(32,75,58,0.25);background:rgba(32,75,58,0.05)">
-      <span class="pmi-icon">⭐</span><span class="pmi-text">Activar Premium</span>
-      <span class="pmi-badge">$1,499/año</span>
-    </div>
     <div onclick="doLogout()" class="pmi" style="border-color:rgba(214,69,69,0.20);background:rgba(214,69,69,0.04)">
       <span class="pmi-icon">🚪</span><span class="pmi-text" style="color:var(--red)">Cerrar sesión</span><span class="pmi-arrow">›</span>
     </div>
   `;
 }
 
-function supIsPremium(){ return escuelaData?.plan==='premium'; }
+function supIsPremium(){ return true; } // sin planes: todo disponible
 
 // SECCIÓN VISITAS (zona completa)
 async function supRenderVisitasSection(){
@@ -10116,18 +10449,7 @@ function supActualizarNav(){
 
 function supActualizarBadge(){
   const badge = document.getElementById('sup-badge-trial');
-  if(!badge) return;
-  if(escuelaData?.plan==='premium'){
-    badge.style.display='none'; return;
-  }
-  const creadoEn = escuelaData?.creadoEn?.toDate?.() || new Date();
-  const diasUsados = Math.floor((Date.now()-creadoEn.getTime())/(1000*60*60*24));
-  const diasRestantes = Math.max(0, 30 - diasUsados);
-  badge.style.display='inline-flex';
-  badge.textContent = diasRestantes > 0 ? `${diasRestantes}d gratis` : 'Trial expirado';
-  if(diasRestantes===0){
-    document.getElementById('sup-modal-trial').classList.remove('hidden');
-  }
+  if(badge) badge.style.display='none';
 }
 
 function supActualizarStats(){
@@ -11161,6 +11483,61 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
 
 </script>
 <div id="toast"></div>
+<div class="avisos-ov" id="avisos-ov" onclick="if(event.target===this)cerrarAvisos()">
+  <div class="avisos-panel" role="dialog" aria-modal="true" aria-labelledby="avisos-titulo">
+    <div class="avisos-head">
+      <h3 id="avisos-titulo">Avisos</h3>
+      <div class="avisos-head-btns">
+        <button class="btn btn-sm" onclick="abrirNuevoRecordatorio()">+ Recordatorio</button>
+        <button class="gis-panel-x" onclick="cerrarAvisos()" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="avisos-body" id="avisos-body"></div>
+    <div class="avisos-foot"><button class="link-btn" onclick="limpiarAvisosVistos()">Mostrar los avisos ocultos de hoy</button></div>
+  </div>
+</div>
+<div class="gis-panel-ov" id="recordatorio-ov" onclick="if(event.target===this)cerrarPanel('recordatorio-ov')">
+  <div class="gis-panel" role="dialog" aria-modal="true" aria-labelledby="rec-titulo">
+    <div class="gis-panel-head"><h3 id="rec-titulo">Nuevo recordatorio</h3><button class="gis-panel-x" onclick="cerrarPanel('recordatorio-ov')" aria-label="Cerrar">✕</button></div>
+    <div class="gis-panel-body">
+      <div class="auth-field"><label for="rec-texto">Qué te recuerdo</label><input type="text" id="rec-texto" maxlength="120" placeholder="Ej. Entregar boletas a dirección"></div>
+      <div class="rec-fila">
+        <div class="auth-field"><label for="rec-fecha">Fecha</label><input type="date" id="rec-fecha"></div>
+        <div class="auth-field"><label for="rec-hora">Hora</label><input type="time" id="rec-hora" value="08:00"></div>
+      </div>
+      <div class="auth-field"><label for="rec-rep">Repetir</label><select id="rec-rep"><option value="">No repetir</option><option value="diario">Cada día de clase</option><option value="semanal">Cada semana</option><option value="mensual">Cada mes</option></select></div>
+      <div class="confirm-btns"><button class="confirm-cancel" onclick="cerrarPanel('recordatorio-ov')">Cancelar</button><button class="confirm-ok" onclick="guardarRecordatorio()">Guardar</button></div>
+    </div>
+  </div>
+</div>
+<div class="gis-panel-ov" id="personalizar-ov" onclick="if(event.target===this)cerrarPanel('personalizar-ov')">
+  <div class="gis-panel" role="dialog" aria-modal="true" aria-labelledby="pw-titulo">
+    <div class="gis-panel-head"><h3 id="pw-titulo">Personalizar inicio</h3><button class="gis-panel-x" onclick="cerrarPanel('personalizar-ov')" aria-label="Cerrar">✕</button></div>
+    <div class="gis-panel-body">
+      <p class="marca-ayuda">Elige qué tarjetas ves, su tamaño y su orden. Se guarda en este dispositivo.</p>
+      <div id="personalizar-lista"></div>
+      <div class="confirm-btns" style="margin-top:12px"><button class="confirm-cancel" onclick="restablecerInicio()">Restablecer</button><button class="confirm-ok" onclick="cerrarPanel('personalizar-ov')">Listo</button></div>
+    </div>
+  </div>
+</div>
+<div class="gis-panel-ov" id="ficha-rev-ov" onclick="if(event.target===this)cerrarPanel('ficha-rev-ov')">
+  <div class="gis-panel gis-panel-largo" role="dialog" aria-modal="true" aria-labelledby="ficha-rev-t">
+    <div class="gis-panel-head"><h3 id="ficha-rev-t">Ficha de la familia</h3><button class="gis-panel-x" onclick="cerrarPanel('ficha-rev-ov')" aria-label="Cerrar">✕</button></div>
+    <div class="gis-panel-body" id="ficha-rev-body"></div>
+  </div>
+</div>
+<div class="gis-panel-ov" id="entrevista-ov" onclick="if(event.target===this)cerrarPanel('entrevista-ov')">
+  <div class="gis-panel gis-panel-largo" role="dialog" aria-modal="true" aria-labelledby="entrevista-titulo">
+    <div class="gis-panel-head"><h3 id="entrevista-titulo">Entrevista</h3><button class="gis-panel-x" onclick="cerrarPanel('entrevista-ov')" aria-label="Cerrar">✕</button></div>
+    <div class="gis-panel-body" id="entrevista-body"></div>
+  </div>
+</div>
+<div class="gis-panel-ov" id="cpe-ov" onclick="if(event.target===this)cerrarPanel('cpe-ov')">
+  <div class="gis-panel gis-panel-largo" role="dialog" aria-modal="true" aria-labelledby="cpe-t">
+    <div class="gis-panel-head"><h3 id="cpe-t">Sesión del Consejo</h3><button class="gis-panel-x" onclick="cerrarPanel('cpe-ov')" aria-label="Cerrar">✕</button></div>
+    <div class="gis-panel-body" id="cpe-body"></div>
+  </div>
+</div>
 <div class="gis-panel-ov" id="aviso-ov" onclick="if(event.target===this)cerrarPanel('aviso-ov')">
   <div class="gis-panel gis-panel-largo" role="dialog" aria-modal="true" aria-labelledby="aviso-titulo">
     <div class="gis-panel-head"><h3 id="aviso-titulo">Aviso de privacidad</h3><button class="gis-panel-x" onclick="cerrarPanel('aviso-ov')" aria-label="Cerrar">✕</button></div>

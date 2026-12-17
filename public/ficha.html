@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ficha familiar · GIS</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a4728">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#204b3a;--accent2:#2a4728;--chalk:#f0c435;--bg:#f0f4f2;--card:#fff;--text:#1d302a;--muted:rgba(29,48,42,.72);--border:rgba(32,75,58,.16);--err:#b42318;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.top{background:var(--accent2);color:#f3f1e6;padding:18px 20px 22px}
+.top-in{max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.top img{width:40px;height:40px;border-radius:10px}
+.top h1{font-family:'Syne',sans-serif;font-size:20px;margin:0;line-height:1.2}
+.top p{margin:2px 0 0;font-size:14px;color:rgba(243,241,230,.82)}
+main{max-width:640px;margin:-10px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+h2{font-family:'Syne',sans-serif;font-size:18px;margin:0 0 6px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px}
+.muted{color:var(--muted);font-size:14px}
+label.f{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--border);border-radius:10px;background:#fbfcfb;color:var(--text);transition:border-color .16s var(--ease),box-shadow .16s var(--ease)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(32,75,58,.14)}
+textarea{min-height:76px;resize:vertical}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:520px){.fila{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;margin:16px 0 4px;font-size:15px}
+.check input{width:22px;height:22px;margin-top:1px;accent-color:var(--accent);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-weight:600;font-size:16px;border:0;border-radius:12px;padding:13px 20px;background:var(--accent);color:#fff;cursor:pointer;min-height:48px;transition:transform .16s var(--ease),background-color .16s var(--ease),opacity .16s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.sec{background:transparent;color:var(--accent);border:1px solid var(--border)}
+.acciones{display:flex;gap:10px;justify-content:space-between;margin-top:20px}
+.acciones .btn{flex:1}
+.err{color:var(--err);font-size:14px;margin-top:6px;min-height:0}
+.pasos{display:flex;gap:6px;margin:4px 0 16px}
+.pasos span{flex:1;height:4px;border-radius:4px;background:rgba(32,75,58,.14);transition:background-color .22s var(--ease)}
+.pasos span.on{background:var(--accent)}
+.aviso{font-size:14px;background:rgba(32,75,58,.06);border-radius:12px;padding:12px 14px}
+.aviso p{margin:0 0 8px}.aviso p:last-child{margin:0}
+.ok-ico{width:56px;height:56px;border-radius:50%;background:rgba(32,75,58,.1);display:grid;place-items:center;margin-bottom:10px}
+.paso{animation:entra .22s var(--ease)}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cargando{padding:40px 0;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><img src="/apple-touch-icon.png" alt=""><div><h1 id="t-escuela">Ficha familiar</h1><p id="t-sub">Inscripción y entrevista de inicio de ciclo</p></div></div></header>
+<main id="app"><div class="card cargando">Cargando…</div></main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { getFirestore, doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const app = initializeApp({
+  apiKey: "AIzaSyA8FQoPPFVFqvFvStjSLGHAMVCPeo3w68s",
+  authDomain: "docenteappd.firebaseapp.com",
+  projectId: "docenteappd",
+  storageBucket: "docenteappd.firebasestorage.app",
+  messagingSenderId: "437212448028",
+  appId: "1:437212448028:web:fe928cedd62e3ed822a6d9"
+});
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const token = location.hash.slice(1).replace(/[^A-Za-z0-9]/g, '');
+let F = null, paso = 0;
+const R = { quien:'', parentesco:'', datos:{}, entrevista:{} };
+
+const CAMPOS = [
+  ['fnac','Fecha de nacimiento','date'],['curp','CURP (18 caracteres)','text'],['sexo','Sexo','sexo'],
+  ['dir','Domicilio','text'],['tutor','Nombre del tutor o tutora','text'],['tel','Teléfono del tutor','tel'],
+  ['madre','Nombre de la madre','text'],['telMadre','Teléfono de la madre','tel'],
+  ['padre','Nombre del padre','text'],['telPadre','Teléfono del padre','tel'],
+  ['lengua','¿Habla alguna lengua indígena? ¿Cuál?','text'],
+  ['notas','Salud: alergias, enfermedades o medicamentos','area'],
+  ['nee','¿Tiene alguna discapacidad o necesidad educativa especial?','area'],
+];
+
+function fin(titulo, texto){
+  $('#app').innerHTML = `<div class="card paso"><h2>${esc(titulo)}</h2><p class="muted">${esc(texto)}</p></div>`;
+}
+
+async function cargar(){
+  if (token.length < 20) return fin('Enlace incompleto', 'Revisa que hayas abierto el enlace completo que te envió el docente.');
+  try {
+    const s = await getDoc(doc(db, 'fichas/' + token));
+    if (!s.exists()) return fin('Este enlace ya no está disponible', 'La ficha ya se respondió o venció. Si necesitas llenarla, pide al docente un enlace nuevo.');
+    F = s.data();
+  } catch (e) {
+    return fin('Este enlace ya no está disponible', 'La ficha ya se respondió o venció. Si necesitas llenarla, pide al docente un enlace nuevo.');
+  }
+  if (F.escuela) $('#t-escuela').textContent = F.escuela;
+  $('#t-sub').textContent = 'Ficha de ' + (F.alumnoNombre || 'su hijo o hija') + (F.grado ? ' · ' + F.grado + '° grado' : '');
+  pintar();
+}
+
+function barra(){ return `<div class="pasos">${[0,1,2].map(i=>`<span class="${i<=paso?'on':''}"></span>`).join('')}</div>`; }
+
+function pintar(){
+  const a = $('#app');
+  if (paso === 0) {
+    a.innerHTML = `<div class="card paso">${barra()}
+      <h2>Hola</h2>
+      <p class="muted">${esc(F.docente || 'El docente')} le pide llenar la ficha de inscripción de <strong>${esc(F.alumnoNombre || '')}</strong> y una breve entrevista. Toma unos 5 minutos. Puede dejar en blanco lo que no sepa.</p>
+      <h3>Aviso de privacidad</h3>
+      <div class="aviso">
+        <p>Los datos que escriba aquí los recibe solo el docente del grupo, quien los revisa y los guarda en el expediente escolar del alumno dentro de GIS.</p>
+        <p>Se usan para la inscripción, los registros escolares obligatorios (como la estadística 911), la comunicación con la familia y para atender la salud y las necesidades del alumno. No se venden ni se comparten con otras personas.</p>
+        <p>Los datos de salud y de discapacidad son datos sensibles: solo se piden para cuidar al alumno. Puede pedir al docente o a la escuela ver, corregir o borrar estos datos en cualquier momento.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="acepto"> <span>Soy madre, padre o tutor del alumno y autorizo el uso de estos datos como se describe arriba.</span></label>
+      <div class="fila">
+        <div><label class="f" for="quien">Su nombre</label><input type="text" id="quien" autocomplete="name" value="${esc(R.quien)}"></div>
+        <div><label class="f" for="parentesco">Parentesco</label><select id="parentesco">${['','Madre','Padre','Tutor o tutora','Abuela o abuelo','Otro'].map(o=>`<option ${o===R.parentesco?'selected':''}>${o}</option>`).join('')}</select></div>
+      </div>
+      <div class="err" id="err"></div>
+      <div class="acciones"><button class="btn" id="sig">Continuar</button></div></div>`;
+    $('#sig').onclick = () => {
+      R.quien = $('#quien').value.trim(); R.parentesco = $('#parentesco').value;
+      if (!$('#acepto').checked) return $('#err').textContent = 'Para continuar necesita aceptar el aviso de privacidad.';
+      if (R.quien.length < 3) return $('#err').textContent = 'Escriba su nombre.';
+      if (!R.parentesco) return $('#err').textContent = 'Elija su parentesco.';
+      paso = 1; pintar(); scrollTo(0,0);
+    };
+  } else if (paso === 1) {
+    const d = R.datos;
+    a.innerHTML = `<div class="card paso">${barra()}
+      <h2>Datos del alumno</h2><p class="muted">Como aparecen en su acta de nacimiento o CURP.</p>
+      ${CAMPOS.map(([k,l,t]) => {
+        const v = esc(d[k] || '');
+        const campo = t==='sexo' ? `<select id="c-${k}"><option value=""></option><option value="M" ${d[k]==='M'?'selected':''}>Mujer</option><option value="H" ${d[k]==='H'?'selected':''}>Hombre</option></select>`
+          : t==='area' ? `<textarea id="c-${k}">${v}</textarea>`
+          : `<input type="${t}" id="c-${k}" value="${v}" ${t==='tel'?'inputmode="tel" autocomplete="tel"':''} ${k==='curp'?'maxlength="18" autocapitalize="characters" style="text-transform:uppercase"':''}>`;
+        return `<label class="f" for="c-${k}">${l}</label>${campo}`;
+      }).join('')}
+      <div class="err" id="err"></div>
+      <div class="acciones"><button class="btn sec" id="ant">Atrás</button><button class="btn" id="sig">Continuar</button></div></div>`;
+    const leer = () => CAMPOS.forEach(([k]) => { const v = $('#c-'+k).value.trim(); if (v) d[k] = k==='curp' ? v.toUpperCase() : v; else delete d[k]; });
+    $('#ant').onclick = () => { leer(); paso = 0; pintar(); };
+    $('#sig').onclick = () => {
+      leer();
+      const e = validarCurp(d);
+      if (e) { $('#err').textContent = e; $('#c-curp').focus(); return; }
+      paso = 2; pintar(); scrollTo(0,0);
+    };
+  } else if (paso === 2) {
+    const P = Array.isArray(F.preguntas) ? F.preguntas : [];
+    a.innerHTML = `<div class="card paso">${barra()}
+      <h2>Entrevista</h2><p class="muted">Nos ayuda a conocer mejor a ${esc(F.alumnoNombre || 'su hijo o hija')}. Responda con sus palabras.</p>
+      ${P.map(p => `<label class="f" for="e-${esc(p.id)}">${esc(p.q)}</label><textarea id="e-${esc(p.id)}">${esc(R.entrevista[p.id] || '')}</textarea>`).join('')}
+      <div class="err" id="err"></div>
+      <div class="acciones"><button class="btn sec" id="ant">Atrás</button><button class="btn" id="env">Enviar ficha</button></div></div>`;
+    const leer = () => P.forEach(p => { const v = $('#e-'+p.id).value.trim(); if (v) R.entrevista[p.id] = v.slice(0, 1500); else delete R.entrevista[p.id]; });
+    $('#ant').onclick = () => { leer(); paso = 1; pintar(); };
+    $('#env').onclick = async () => {
+      leer();
+      const b = $('#env'); b.disabled = true; b.textContent = 'Enviando…';
+      try {
+        await updateDoc(doc(db, 'fichas/' + token), { respuesta: { quien: R.quien, parentesco: R.parentesco, datos: R.datos, entrevista: R.entrevista }, estado: 'respondida', consentimiento: true, respondidoEn: Date.now() });
+        $('#app').innerHTML = `<div class="card paso"><div class="ok-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#204b3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h2>¡Gracias!</h2><p class="muted">La ficha se envió al docente. Ya puede cerrar esta página.</p></div>`;
+      } catch (e) {
+        console.error(e); b.disabled = false; b.textContent = 'Enviar ficha';
+        $('#err').textContent = 'No se pudo enviar. Revise su conexión e intente de nuevo. Si el problema sigue, el enlace pudo haber vencido.';
+      }
+    };
+  }
+}
+
+function validarCurp(d){
+  const c = d.curp; if (!c) return '';
+  if (!/^[A-Z][AEIOUX][A-Z]{2}\d{6}[HMX][A-Z]{5}[A-Z0-9]\d$/.test(c)) return 'La CURP debe tener 18 caracteres, como aparece en el documento oficial.';
+  if (d.fnac) { const f = d.fnac.replace(/-/g,'').slice(2); if (c.slice(4,10) !== f) return 'La fecha de nacimiento no coincide con la CURP. Revise ambas.'; }
+  if (d.sexo && c[10] !== 'X' && c[10] !== d.sexo) return 'El sexo no coincide con la CURP. Revise ambos.';
+  return '';
+}
+
+cargar();
+</script>
+</body>
+</html>
