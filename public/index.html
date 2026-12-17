@@ -981,6 +981,9 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
   .row>div{flex:1 1 140px}
   .row>div[style*="flex:1"]{flex:1 1 100%!important}
   .puntos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-chips{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px;scrollbar-width:none}
+  .cat-chips>*{flex-shrink:0}
+  .cat-chips::-webkit-scrollbar{display:none}
 }
 @media (max-width:520px){#grupo-bar>span:first-child{display:none}}
 /* --- Gestión pedagógica --- */
@@ -1077,6 +1080,22 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 .reg-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px;-webkit-overflow-scrolling:touch}
 .reg-tab{flex-shrink:0;border:1px solid var(--border);background:rgba(255,255,255,.8);color:var(--text);font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer}
 .reg-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.reg-tab{transition:background-color .16s var(--ease-out),color .16s var(--ease-out),transform .16s var(--ease-out)}
+.reg-tab:active{transform:scale(.96)}
+.pane-off{display:none!important}
+/* Grupos por grado que se pueden minimizar */
+.grid-grado-head{cursor:pointer;user-select:none;-webkit-user-select:none}
+.grid-grado-head::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 6px 4px 8px;flex:none;transition:transform .2s var(--ease-out)}
+.grid-grado-head.cerrado::after{transform:rotate(-45deg);margin-bottom:0}
+.g-oculto{display:none!important}
+/* Asistencia en lista compacta */
+.asist-vista{display:flex;gap:6px;margin:0 0 10px}
+#lista-asistencia.compacta .alumno-grid{grid-template-columns:1fr;gap:6px}
+#lista-asistencia.compacta .ac{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;text-align:left;padding:8px 10px 8px 14px;border-radius:12px}
+#lista-asistencia.compacta .ac .av,#lista-asistencia.compacta .ac .ag{display:none}
+#lista-asistencia.compacta .ac .an{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lista-asistencia.compacta .asist-row{margin:0;gap:6px}
+#lista-asistencia.compacta .ab{width:38px;height:34px}
 .reg-intro{font-size:14px;color:var(--muted);line-height:1.5;margin:0 0 12px}
 .reg-intro a{color:var(--accent)}
 .reg-aviso{background:rgba(201,130,10,.1);border:1px solid rgba(201,130,10,.3);color:#7a4f06;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
@@ -1694,6 +1713,7 @@ body{
           <button class="btn btn-sm" onclick="document.getElementById('form-sin-clase').style.display='none'">Cancelar</button>
         </div>
       </div>
+      <div class="asist-vista" role="group" aria-label="Vista"><button class="reg-tab" data-v="lista" onclick="vistaAsist('lista')">Lista</button><button class="reg-tab" data-v="tarjetas" onclick="vistaAsist('tarjetas')">Tarjetas</button></div>
       <div id="lista-asistencia"></div>
       <div id="leyenda-asist" style="display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 14px;font-size:11.5px;color:var(--muted)">
         <span style="display:flex;align-items:center;gap:4px"><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:rgba(26,138,92,0.18)"></span>A = Asistencia</span>
@@ -1770,8 +1790,8 @@ body{
 
     <!-- TAREAS -->
     <div id="sec-tareas" class="sec">
-      <div id="tareas-preview"></div>
-      <div class="row">
+      <div data-pane="registrar" id="tareas-preview"></div>
+      <div data-pane="registrar" class="row">
         <div><label>Fecha</label><input type="date" id="fecha-tarea"></div>
         <div><label>Campo formativo</label>
           <select id="campo-tarea">
@@ -1780,17 +1800,17 @@ body{
         </div>
         <div style="flex:1"><label>Descripción</label><input type="text" id="desc-tarea" placeholder="Ej: Lectura págs. 12–15" style="width:100%"></div>
       </div>
-      <div id="lista-tareas"></div>
-      <button class="btn btn-save" onclick="guardarTareas()">Guardar tareas</button>
-      <div class="divider"></div>
-      <p class="sec-title">Historial</p>
-      <div class="filtros">
+      <div data-pane="registrar" id="lista-tareas"></div>
+      <button data-pane="registrar" class="btn btn-save" onclick="guardarTareas()">Guardar tareas</button>
+      <div data-pane="hist" class="divider"></div>
+      <p data-pane="hist" class="sec-title">Historial</p>
+      <div data-pane="hist" class="filtros">
         <div><label>Alumno</label><select id="ft-a"><option value="">Todos</option></select></div>
         <div><label>Estado</label><select id="ft-e"><option value="">Todos</option><option value="si">Entregó</option><option value="no">No entregó</option><option value="inc">Incompleta</option></select></div>
         <div><label>Periodo</label><select id="ft-p"><option value="">Todos</option><option value="P1">1er Periodo</option><option value="P2">2do Periodo</option><option value="P3">3er Periodo</option></select></div>
         <button class="btn btn-sm" onclick="renderTablaTareas()">Filtrar</button>
       </div>
-      <div class="hist-wrap" id="tabla-tareas"><div class="empty">Sin registros aún</div></div>
+      <div data-pane="hist" class="hist-wrap" id="tabla-tareas"><div class="empty">Sin registros aún</div></div>
     </div>
 
     <!-- LISTAS -->
@@ -1825,7 +1845,7 @@ body{
     <div id="sec-evaluacion" class="sec">
 
       <!-- Modo Evaluación: calificación provisional del periodo con lo registrado -->
-      <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
+      <div data-pane="periodo" style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
           <p class="sec-title" style="margin:0">🎯 Modo Evaluación</p>
           <button class="btn btn-sm" id="me-toggle" onclick="toggleModoEval()">Abrir</button>
@@ -1851,7 +1871,7 @@ body{
       </div>
 
       <!-- Captura rápida por alumno (boleta) -->
-      <div id="eval-boleta-card" style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
+      <div data-pane="alumno" id="eval-boleta-card" style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
         <p class="sec-title" style="margin-bottom:1rem">Captura de calificaciones</p>
         <div class="row" style="margin-bottom:1rem">
           <div>
@@ -1886,7 +1906,7 @@ body{
       </div>
 
       <!-- Registro individual por actividad -->
-      <div style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
+      <div data-pane="actividad" style="background:#fff;border:1.5px solid var(--border);border-radius:var(--r);padding:1.25rem;margin-bottom:1rem;box-shadow:var(--shadow)">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem;flex-wrap:wrap;gap:8px">
           <p class="sec-title" style="margin:0">Registro por actividad</p>
           <span id="periodo-banner" style="font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-light);padding:4px 12px;border-radius:999px;border:1.5px solid var(--accent)"></span>
@@ -1945,40 +1965,40 @@ body{
         <button class="btn btn-save" onclick="guardarEval()">Guardar actividad</button>
       </div>
 
-      <div class="divider"></div>
-      <p class="sec-title">Historial</p>
-      <div class="filtros">
+      <div data-pane="hist" class="divider"></div>
+      <p data-pane="hist" class="sec-title">Historial</p>
+      <div data-pane="hist" class="filtros">
         <div><label>Alumno</label><select id="fe-a"><option value="">Todos</option></select></div>
         <div><label>Periodo</label><select id="fe-c"><option value="">Todos</option><option value="P1">1er Periodo</option><option value="P2">2do Periodo</option><option value="P3">3er Periodo</option></select></div>
         <div><label>Tipo</label><select id="fe-t"><option value="">Todos</option><option value="tarea">Tarea</option><option value="examen">Examen</option><option value="proyecto">Proyecto</option><option value="oral">Oral</option><option value="participacion">Participación</option><option value="diagnostico">Diagnóstico</option><option value="boleta">Boleta</option></select></div>
         <button class="btn btn-sm" onclick="renderTablaEval()">Filtrar</button>
       </div>
-      <div class="hist-wrap" id="tabla-eval"><div class="empty">Sin registros aún</div></div>
+      <div data-pane="hist" class="hist-wrap" id="tabla-eval"><div class="empty">Sin registros aún</div></div>
     </div>
 
 
     <!-- PUNTOS -->
     <div id="sec-puntos" class="sec">
-      <div class="row"><div><label>Fecha</label><input type="date" id="fecha-pto"></div></div>
-      <p class="sec-title" style="margin-bottom:.3rem">Categoría positiva</p>
-      <div class="cat-chips" id="cats-pos-chips"></div>
-      <p class="sec-title" style="margin-bottom:.3rem">Categoría negativa</p>
-      <div class="cat-chips" id="cats-neg-chips"></div>
-      <div id="puntos-grid"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <div data-pane="puntos" class="row"><div><label>Fecha</label><input type="date" id="fecha-pto"></div></div>
+      <p data-pane="puntos" class="sec-title" style="margin-bottom:.3rem">Categoría positiva</p>
+      <div data-pane="puntos" class="cat-chips" id="cats-pos-chips"></div>
+      <p data-pane="puntos" class="sec-title" style="margin-bottom:.3rem">Categoría negativa</p>
+      <div data-pane="puntos" class="cat-chips" id="cats-neg-chips"></div>
+      <div data-pane="puntos" id="puntos-grid"></div>
+      <div data-pane="puntos" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
         <button class="btn btn-save" onclick="guardarPuntos()">Guardar puntos</button>
         <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none">
           <input type="checkbox" id="pts-ocasional-toggle" style="width:15px;height:15px;accent-color:var(--amber)">
           <span>🌟 Sesión especial</span>
         </label>
       </div>
-      <div id="pts-sesion-info" style="display:none;margin-top:8px;padding:8px 12px;background:rgba(201,130,10,0.10);border:1.5px solid rgba(201,130,10,0.25);border-radius:var(--rs);font-size:12px;color:var(--amber);font-weight:600">
+      <div data-pane="puntos" id="pts-sesion-info" style="display:none;margin-top:8px;padding:8px 12px;background:rgba(201,130,10,0.10);border:1.5px solid rgba(201,130,10,0.25);border-radius:var(--rs);font-size:12px;color:var(--amber);font-weight:600">
         Los puntos se guardarán como <strong>sesión especial</strong> — puedes borrarlos independientemente del trimestre.
       </div>
 
       <!-- RANKING DE CONDUCTA -->
-      <div class="divider"></div>
-      <div class="pts-rank-panel">
+      <div data-pane="ranking" class="divider"></div>
+      <div data-pane="ranking" class="pts-rank-panel">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1rem">
           <p class="sec-title" style="margin-bottom:0">Ranking de conducta</p>
           <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
@@ -2016,15 +2036,15 @@ body{
         <div id="pts-ranking-lista"><div class="empty">Registra puntos para ver el ranking</div></div>
       </div>
 
-      <div class="divider"></div>
-      <p class="sec-title">Historial</p>
-      <div class="filtros">
+      <div data-pane="hist" class="divider"></div>
+      <p data-pane="hist" class="sec-title">Historial</p>
+      <div data-pane="hist" class="filtros">
         <div><label>Alumno</label><select id="fp-a"><option value="">Todos</option></select></div>
         <div><label>Tipo</label><select id="fp-t"><option value="">Todos</option><option value="pos">Positivos</option><option value="neg">Negativos</option></select></div>
         <button class="btn btn-sm" onclick="renderTablaPuntos()">Filtrar</button>
         <button class="btn btn-sm" style="background:var(--red);border-color:var(--red);color:#fff" onclick="abrirGeneradorReporte()">📄 Generar reporte</button>
       </div>
-      <div class="hist-wrap" id="tabla-puntos"><div class="empty">Sin registros aún</div></div>
+      <div data-pane="hist" class="hist-wrap" id="tabla-puntos"><div class="empty">Sin registros aún</div></div>
 
       <!-- MODAL GENERADOR DE REPORTE -->
       <div id="modal-reporte" style="display:none;position:fixed;inset:0;z-index:1600;align-items:center;justify-content:center;background:rgba(0,0,0,.5);backdrop-filter:blur(4px)">
@@ -3819,6 +3839,17 @@ function ordenLista(lista){
   return [...lista].sort((a,b)=>o(a.grado)-o(b.grado)||(a.n||'').localeCompare(b.n||'','es'));
 }
 // Cuadrícula de tarjetas de alumnos agrupada por grado con su color; card(a) devuelve el HTML interior de la tarjeta
+// Grados minimizados (se recuerdan en este dispositivo)
+const GRADOS_CERRADOS=new Set((()=>{try{return JSON.parse(localStorage.getItem('gis-grados-cerrados')||'[]');}catch(e){return [];}})());
+window.toggleGradoLista=function(h){
+  const cerrar=!h.classList.contains('cerrado'),g=h.dataset.g||'';
+  h.classList.toggle('cerrado',cerrar);h.setAttribute('aria-expanded',String(!cerrar));
+  cerrar?GRADOS_CERRADOS.add(g):GRADOS_CERRADOS.delete(g);
+  try{localStorage.setItem('gis-grados-cerrados',JSON.stringify([...GRADOS_CERRADOS]));}catch(e){}
+  // todas las listas de la app con ese grado
+  document.querySelectorAll('.grid-grado-head').forEach(x=>{if((x.dataset.g||'')!==g)return;x.classList.toggle('cerrado',cerrar);
+    let n=x.nextElementSibling;while(n&&!n.classList.contains('grid-grado-head')){n.classList.toggle('g-oculto',cerrar);n=n.nextElementSibling;}});
+};
 function gridPorGrado(card,{wrap='alumno-grid',cls='ac'}={}){
   const lista=ordenLista(ALUMNOS),cnt={};
   lista.forEach(a=>{const g=a.grado||'';cnt[g]=(cnt[g]||0)+1;});
@@ -3827,10 +3858,10 @@ function gridPorGrado(card,{wrap='alumno-grid',cls='ac'}={}){
   lista.forEach(a=>{
     const g=a.grado||'',gc=gradeColorOf(g);
     if(multi&&g!==last){
-      html+=`<div class="grid-grado-head" style="--gc:${gc}"><span class="grid-grado-pill">${esc(g||'Sin grado')}</span><span class="grid-grado-n">${cnt[g]} alumno${cnt[g]!==1?'s':''}</span><span class="grid-grado-line"></span></div>`;
+      html+=`<div class="grid-grado-head${GRADOS_CERRADOS.has(g)?' cerrado':''}" style="--gc:${gc}" data-g="${esc(g)}" onclick="toggleGradoLista(this)" role="button" aria-expanded="${!GRADOS_CERRADOS.has(g)}"><span class="grid-grado-pill">${esc(g||'Sin grado')}</span><span class="grid-grado-n">${cnt[g]} alumno${cnt[g]!==1?'s':''}</span><span class="grid-grado-line"></span></div>`;
       last=g;
     }
-    html+=`<div class="${cls} con-grado" style="--gc:${gc}">${card(a)}</div>`;
+    html+=`<div class="${cls} con-grado${multi&&GRADOS_CERRADOS.has(g)?' g-oculto':''}" style="--gc:${gc}">${card(a)}</div>`;
   });
   return `<div class="${wrap}">`+html+'</div>';
 }
@@ -4036,6 +4067,40 @@ async function actualizarResumen(){
 
 // Al tocar un campo de fecha se abre el calendario (en algunos iPhone solo abría tocando el borde)
 document.addEventListener('click',e=>{const t=e.target;if(t&&t.matches&&t.matches('input[type=date]')&&!t.disabled&&!t.readOnly&&typeof t.showPicker==='function'){try{t.showPicker();}catch(_){}}});
+
+// ===== PESTAÑAS DENTRO DE CADA PÁGINA =====
+// Cada página muestra una sola cosa a la vez. Los bloques llevan data-pane; aquí se crea la barra.
+const SEC_TABS={
+  tareas:[['registrar','Registrar'],['hist','Historial']],
+  evaluacion:[['actividad','Calificar actividad'],['alumno','Por alumno'],['periodo','Del periodo'],['hist','Historial']],
+  puntos:[['puntos','Dar puntos'],['ranking','Ranking'],['hist','Historial']],
+};
+window.secTab=function(sec,t){
+  const el=document.getElementById('sec-'+sec);if(!el)return;
+  el.querySelectorAll(':scope>[data-pane]').forEach(x=>x.classList.toggle('pane-off',x.dataset.pane!==t));
+  el.querySelectorAll(':scope>.sec-tabs .reg-tab').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on));});
+  try{localStorage.setItem('gis-tab-'+sec,t);}catch(e){}
+};
+function montarSecTabs(){
+  Object.entries(SEC_TABS).forEach(([sec,tabs])=>{
+    const el=document.getElementById('sec-'+sec);if(!el||el.querySelector(':scope>.sec-tabs'))return;
+    const primero=el.querySelector(':scope>[data-pane]');if(!primero)return;
+    const bar=document.createElement('div');bar.className='reg-tabs sec-tabs';bar.setAttribute('role','tablist');
+    bar.innerHTML=tabs.map(([t,l])=>`<button class="reg-tab" role="tab" data-t="${t}" onclick="secTab('${sec}','${t}')">${l}</button>`).join('');
+    el.insertBefore(bar,primero);
+    let t=null;try{t=localStorage.getItem('gis-tab-'+sec);}catch(e){}
+    secTab(sec,tabs.some(x=>x[0]===t)?t:tabs[0][0]);
+  });
+}
+
+// Asistencia: vista en tarjetas o en lista compacta
+window.vistaAsist=function(v){
+  const l=document.getElementById('lista-asistencia');if(l)l.classList.toggle('compacta',v==='lista');
+  document.querySelectorAll('.asist-vista .reg-tab').forEach(b=>b.classList.toggle('active',b.dataset.v===v));
+  try{localStorage.setItem('gis-asist-vista',v);}catch(e){}
+};
+function montarVistas(){montarSecTabs();let v='lista';try{v=localStorage.getItem('gis-asist-vista')||'lista';}catch(e){}vistaAsist(v);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montarVistas);else montarVistas();
 
 // ===== SYNC DOT =====
 function setSyncing(){const d=document.getElementById('sync-dot');if(d){d.className='sync-dot syncing';d.title='Guardando...';}}
@@ -11269,7 +11334,7 @@ window.gpGuardarFecha=async function(id,val){
 window.gpCrearTarea=function(contenidoId,nombre,materia){
   window._gpContenidoId=contenidoId;
   const campo=GP_CAMPO[materia]||'LEN';
-  menuNav('tareas');
+  menuNav('tareas');secTab('tareas','registrar');
   setTimeout(function(){
     const descEl=document.getElementById('desc-tarea');
     const campoEl=document.getElementById('campo-tarea');
@@ -11284,7 +11349,7 @@ window.gpCrearTarea=function(contenidoId,nombre,materia){
 window.gpIrEval=function(contenidoId){
   const c=contenidosData.find(x=>x.id===contenidoId);
   if(!c)return;
-  menuNav('evaluacion');
+  menuNav('evaluacion');secTab('evaluacion','actividad');
   setTimeout(function(){
     const periodoEl=document.getElementById('campo-eval');
     const nombreEl=document.getElementById('nombre-eval');
