@@ -634,6 +634,9 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   font-family:var(--font);transition:color .18s cubic-bezier(.4,0,.2,1),opacity .15s cubic-bezier(.4,0,.2,1);letter-spacing:.1px;min-width:0;
 }
 .gis-nav-btn .nav-icon{font-size:22px;line-height:1;transition:transform .18s;display:block}
+.gis-nav-btn .nav-icon svg{width:24px;height:24px;display:block}
+.gis-nav-btn .nav-center-pill{color:#fff}
+.gis-nav-btn .nav-center-pill svg{width:24px;height:24px}
 .gis-nav-btn.active{color:var(--accent)}
 .gis-nav-btn.active .nav-icon{transform:scale(1.1)}
 /* Center action button */
@@ -730,6 +733,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 .mas-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--r);cursor:pointer;font-size:11px;font-weight:700;color:var(--text);font-family:var(--font);transition:background .18s;text-align:center}
 .mas-item:active{background:var(--accent-light)}
 .mas-item>span:first-child{font-size:24px;line-height:1}
+.mas-item .mi-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--accent-light);color:var(--accent)}
+.mas-item .mi-ic svg{width:22px;height:22px}
 /* === SUP SECCIONES === */
 .sup-section{animation:fadeInSup .2s ease}
 @keyframes fadeInSup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -1283,8 +1288,10 @@ body{
 .main tbody tr:hover td{background:rgba(255,255,255,0.30)}
 .cont-row{background:transparent!important;border-bottom-color:rgba(255,255,255,0.55)!important}
 .main .btn:not(.btn-save):not(.btn-primary){background:rgba(255,255,255,0.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,0.70)}
-.nav,#grupo-bar{background:rgba(255,255,255,0.30)!important}
-.gis-bottom-nav{background:rgba(250,252,251,0.52)!important;-webkit-backdrop-filter:saturate(190%) blur(30px)!important;backdrop-filter:saturate(190%) blur(30px)!important}
+.nav,#grupo-bar{background:rgba(250,251,249,0.94)!important}
+.gis-bottom-nav{background:rgba(250,252,251,0.97)!important;-webkit-backdrop-filter:saturate(190%) blur(30px)!important;backdrop-filter:saturate(190%) blur(30px)!important}
+/* La barra de grupo se pega justo debajo de la barra superior (sin hueco) */
+#grupo-bar{top:var(--nav-h,56px)!important}
 .modal-sheet{background:rgba(250,252,251,0.68)!important}
 #sidebar-menu{background:rgba(31,53,32,0.62)!important}
 .edit-card{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
@@ -1315,11 +1322,6 @@ body{
   .table-wrap:has(table.t-cards){background:transparent!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
   .t-cards tbody{padding:0}
 }
-/* Aviso si el iPhone sigue pidiendo la versión de escritorio */
-#gis-desk-tip{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10001;padding:16px 18px;border-radius:20px;
-  background:rgba(31,53,32,.82);color:#f3efe0;-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);
-  box-shadow:0 16px 40px rgba(0,0,0,.30);font-size:28px;line-height:1.4;animation:ldIn 260ms var(--ease-out) both}
-#gis-desk-tip b{color:var(--chalk)}
 /* ===== UN SOLO DISEÑO, MENOS RUIDO (2026-12-17) ===== */
 /* Encabezado igual en todas las páginas */
 .pg-head{margin:2px 0 16px}
@@ -1360,7 +1362,6 @@ body{
 #gis-update button:active{transform:scale(.96)}
 #gis-update .u-ok{background:var(--chalk);color:#1f3520;font-size:13.5px;padding:10px 14px;min-height:40px}
 #gis-update .u-x{background:none;color:rgba(232,228,212,.75);font-size:18px;width:32px;height:32px;padding:0}
-#gis-desk-tip button{margin-top:12px;font-size:26px;padding:12px 22px;border-radius:14px;border:none;background:var(--chalk);color:#1f3520;font-weight:700}
 </style>
 </head>
 <body>
@@ -1665,9 +1666,9 @@ body{
     <button class="grupo-pill" id="gp-3" onclick="cambiarGrupo('3°')">3°</button>
     <div style="flex:1"></div>
     <select id="periodo-activo-sel" title="Período activo" onchange="cambiarPeriodoActivo(this.value)" style="height:30px;font-size:11px;font-weight:700;border:1.5px solid var(--accent);border-radius:999px;padding:0 2.25rem 0 10px;background:var(--accent-light);color:var(--accent);font-family:var(--font);cursor:pointer;flex-shrink:0;min-width:max-content">
-      <option value="P1">📍 1er Período</option>
-      <option value="P2">📍 2do Período</option>
-      <option value="P3">📍 3er Período</option>
+      <option value="P1">1er Período</option>
+      <option value="P2">2do Período</option>
+      <option value="P3">3er Período</option>
     </select>
     <span id="ciclo-badge" class="ciclo-badge" onclick="showTab('config')" title="Cambiar ciclo"></span>
   </div>
@@ -2524,8 +2525,8 @@ body{
   </div><!-- /app-layout -->
 
   <!-- Toggle herramientas -->
-  <button class="herr-toggle" id="herr-toggle-btn" onclick="toggleHerrSidebar()">🛠 Herramientas</button>
-  <button class="cal-toggle" id="cal-toggle-btn" onclick="toggleCalSidebar()">📅 Calendario</button>
+  <button class="herr-toggle" id="herr-toggle-btn" onclick="toggleHerrSidebar()">Herramientas</button>
+  <button class="cal-toggle" id="cal-toggle-btn" onclick="toggleCalSidebar()">Calendario</button>
 
   <!-- OVERLAY TEMPORIZADOR -->
   <div class="herr-overlay" id="ov-timer">
@@ -2723,19 +2724,19 @@ body{
   <!-- BOTTOM NAV DOCENTE -->
   <nav id="doc-bottom-nav" class="gis-bottom-nav">
     <button class="gis-nav-btn doc-nav-btn active" id="doc-nav-inicio" onclick="docNavTo('inicio',this)">
-      <span class="nav-icon">🏠</span>Inicio
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>Inicio
     </button>
     <button class="gis-nav-btn doc-nav-btn" id="doc-nav-asistencia" onclick="docNavTo('asistencia',this)">
-      <span class="nav-icon">📋</span>Lista
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span>Lista
     </button>
     <button class="gis-nav-btn gis-nav-center doc-nav-btn" id="doc-nav-nuevo" onclick="docNavTo('asistencia',this);toast('Pasar lista')">
-      <span class="nav-center-pill">➕</span>Registrar
+      <span class="nav-center-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Registrar
     </button>
     <button class="gis-nav-btn doc-nav-btn" id="doc-nav-reportes" onclick="docNavTo('reportes',this)">
-      <span class="nav-icon">📊</span>Reportes
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span>Reportes
     </button>
     <button class="gis-nav-btn doc-nav-btn" id="doc-nav-mas" onclick="abrirMasSheet()">
-      <span class="nav-icon">👤</span>Más
+      <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>Más
     </button>
   </nav>
 
@@ -2764,22 +2765,22 @@ body{
       <div class="modal-handle"></div>
       <div class="modal-title" style="margin-bottom:16px">Más secciones</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding-bottom:20px">
-        <button class="mas-item" onclick="docNavToMas('semana')"><span>📅</span>Semanal</button>
-        <button class="mas-item" onclick="docNavToMas('tareas')"><span>📝</span>Tareas</button>
-        <button class="mas-item" onclick="docNavToMas('listas')"><span>☑️</span>Listas</button>
-        <button class="mas-item" onclick="docNavToMas('evaluacion')"><span>📊</span>Evaluación</button>
-        <button class="mas-item" onclick="docNavToMas('concentrado')"><span>📋</span>Concentrado</button>
-        <button class="mas-item" onclick="docNavToMas('estadisticas')"><span>📈</span>Estadísticas</button>
-        <button class="mas-item" onclick="docNavToMas('puntos')"><span>⭐</span>Puntos</button>
-        <button class="mas-item" onclick="docNavToMas('gestion')"><span>📚</span>Pedagógica</button>
-        <button class="mas-item" onclick="docNavToMas('reportes')"><span>📄</span>Reportes</button>
-        <button class="mas-item" onclick="docNavToMas('cumpleanos')"><span>🎂</span>Cumpleaños</button>
-        <button class="mas-item" onclick="docNavToMas('registros')"><span>🗂️</span>Registros</button>
-        <button class="mas-item" onclick="cerrarMasSheet();toggleHerrSidebar()"><span>🛠️</span>Herramientas</button>
-        <button class="mas-item" onclick="cerrarMasSheet();toggleCalSidebar()"><span>📆</span>Calendario</button>
-        <button class="mas-item" onclick="docNavToMas('config')"><span>⚙️</span>Config</button>
-        <button class="mas-item" onclick="cerrarMasSheet();abrirPantalla()"><span>▶</span>Pantalla</button>
-        <button class="mas-item" onclick="cerrarMasSheet();doLogout()"><span>🚪</span>Salir</button>
+        <button class="mas-item" onclick="docNavToMas('semana')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Semanal</button>
+        <button class="mas-item" onclick="docNavToMas('tareas')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>Tareas</button>
+        <button class="mas-item" onclick="docNavToMas('listas')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>Listas</button>
+        <button class="mas-item" onclick="docNavToMas('evaluacion')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg></span>Evaluación</button>
+        <button class="mas-item" onclick="docNavToMas('concentrado')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><path d="M3.5 9.5h17M3.5 15h17M9.5 4v16"/></svg></span>Concentrado</button>
+        <button class="mas-item" onclick="docNavToMas('estadisticas')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Estadísticas</button>
+        <button class="mas-item" onclick="docNavToMas('puntos')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Puntos</button>
+        <button class="mas-item" onclick="docNavToMas('gestion')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/></svg></span>Pedagógica</button>
+        <button class="mas-item" onclick="docNavToMas('reportes')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>Reportes</button>
+        <button class="mas-item" onclick="docNavToMas('cumpleanos')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8M12 5.5V5"/></svg></span>Cumpleaños</button>
+        <button class="mas-item" onclick="docNavToMas('registros')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Registros</button>
+        <button class="mas-item" onclick="cerrarMasSheet();toggleHerrSidebar()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4.5 4.5 0 0 0 4 6.2L11 19.2a2.1 2.1 0 0 1-3-3l7.5-7.5a4.5 4.5 0 0 0-1-3.2z"/><path d="M14.5 5.5 17 3l4 4-2.5 2.5"/></svg></span>Herramientas</button>
+        <button class="mas-item" onclick="cerrarMasSheet();toggleCalSidebar()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button>
+        <button class="mas-item" onclick="docNavToMas('config')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Config</button>
+        <button class="mas-item" onclick="cerrarMasSheet();abrirPantalla()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10.5 8 4 2.5-4 2.5z"/></svg></span>Pantalla</button>
+        <button class="mas-item" onclick="cerrarMasSheet();doLogout()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span>Salir</button>
       </div>
     </div>
   </div>
@@ -3618,7 +3619,7 @@ function resetPeriodoEval(){
   const sel=document.getElementById('fe-c');if(sel)sel.value=p;
   const info=PERIODO_INFO[p];
   const banner=document.getElementById('periodo-banner');
-  if(banner&&info)banner.textContent=`📍 ${info.label} (${info.rango})`;
+  if(banner&&info)banner.textContent=`${info.label} (${info.rango})`;
 }
 
 // Migración única: registros mal guardados como P3 se mueven a P1 (usando array en memoria)
@@ -4276,7 +4277,7 @@ window.cambiarCiclo=async function(cicloId){
 
 function actualizarCicloBadge(){
   const badge=document.getElementById('ciclo-badge');
-  if(badge)badge.textContent=escuelaData?.cicloActivo?'📅 '+escuelaData.cicloActivo:'';
+  if(badge)badge.textContent=escuelaData?.cicloActivo?'Ciclo '+escuelaData.cicloActivo:'';
 }
 
 function renderCiclosLista(){
@@ -6045,7 +6046,7 @@ window.showTab=function(t){
   const _nb=document.getElementById(_NM[t]||'doc-nav-mas');
   if(_nb)_nb.classList.add('active');
   const lbl=document.getElementById('nav-seccion-label');
-  const MENU_LABELS={inicio:'🏠 Inicio',asistencia:'📋 Asistencia',semana:'📅 Vista semanal',tareas:'📝 Tareas',listas:'☑️ Listas',evaluacion:'📊 Evaluación',concentrado:'📋 Concentrado',estadisticas:'📈 Estadísticas',puntos:'⭐ Puntos',reportes:'📄 Reportes',cumpleanos:'🎂 Cumpleaños',registros:'Registros y familias',config:'⚙️ Configuración',gestion:'📚 Gestión Pedagógica'};
+  const MENU_LABELS={inicio:'Inicio',asistencia:'Asistencia',semana:'Vista semanal',tareas:'Tareas',listas:'Listas',evaluacion:'Evaluación',concentrado:'Concentrado',estadisticas:'Estadísticas',puntos:'Puntos',reportes:'Reportes',cumpleanos:'Cumpleaños',registros:'Registros y familias',config:'Configuración',gestion:'Gestión Pedagógica'};
   if(lbl)lbl.textContent=MENU_LABELS[t]||t;
   if(t==='inicio')renderInicio();
   if(t==='asistencia')renderAsistPreview();
@@ -8753,7 +8754,7 @@ function renderInicio(){
           <div class="hero-name">${esc(nombre)}</div>
           <div class="hero-fecha">${fechaLarga}</div>
         </div>
-        ${listaHoy?`<button class="hero-hoy ok" onclick="menuNav('asistencia')">✓ Lista de hoy</button>`:`<button class="hero-hoy pend" onclick="menuNav('asistencia')">📋 Pasar lista</button>`}
+        ${listaHoy?`<button class="hero-hoy ok" onclick="menuNav('asistencia')">✓ Lista de hoy</button>`:`<button class="hero-hoy pend" onclick="menuNav('asistencia')">Pasar lista</button>`}
       </div>
       <div class="hero-metrics">
         <div class="hero-metric">
@@ -11706,22 +11707,9 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
   document.addEventListener('visibilitychange',function(){if(!document.hidden)revisar()});
   setInterval(revisar,10*60*1000);
 })();
-/* Si el iPhone sigue en "versión de escritorio", explicar cómo quitarlo (una vez por sesión) */
-window.addEventListener('load',function(){
-  setTimeout(function(){
-    var chico=Math.min(screen.width,screen.height);
-    if(!(navigator.maxTouchPoints>0&&chico<600&&window.innerWidth>chico*1.3))return;
-    if(sessionStorage.getItem('gis-desk-tip'))return;
-    sessionStorage.setItem('gis-desk-tip','1');
-    var d=document.createElement('div');d.id='gis-desk-tip';
-    var app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
-    d.innerHTML='Tu iPhone está abriendo GIS en <b>versión de computadora</b>, por eso todo se ve chiquito.<br>'+(app
-      ?'Para arreglarlo: 1) Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b>: apágalo. 2) Abre docenteappd.web.app en Safari, toca <b>aA</b> y elige <b>«Solicitar sitio web para móviles»</b>. 3) Borra este ícono de GIS y vuelve a agregarlo desde Safari (Compartir › Agregar a inicio).'
-      :'En Safari toca el botón de la página (<b>aA</b> o <b>···</b>) y elige <b>«Solicitar sitio web para móviles»</b>. Revisa también Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b> (apagado).')+'<br><button type="button">Entendido</button>';
-    d.querySelector('button').onclick=function(){d.remove()};
-    document.body.appendChild(d);
-  },2500);
-});
+/* Altura real de la barra superior para pegar la barra de grupo sin hueco */
+(function(){function m(){var n=document.querySelector('.nav');if(n&&n.offsetHeight)document.documentElement.style.setProperty('--nav-h',n.offsetHeight+'px')}
+window.addEventListener('load',m);window.addEventListener('resize',m);setTimeout(m,1500)})();
 </script>
 </body>
 </html>
