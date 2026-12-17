@@ -21,6 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Marca la versión: la app compara su número con /version.json y avisa si hay una nueva
+      - name: Marcar versión
+        run: |
+          MSG="$(git log -1 --format=%B)"
+          if echo "$MSG" | head -1 | grep -q '^Merge pull request'; then NOTA="$(echo "$MSG" | sed -n '3p')"; else NOTA="$(echo "$MSG" | head -1)"; fi
+          sed -i "s/__GIS_BUILD__/${GITHUB_SHA}/" public/index.html
+          jq -n --arg v "$GITHUB_SHA" --arg nota "$NOTA" --arg fecha "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '{v:$v,nota:$nota,fecha:$fecha}' > public/version.json
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}

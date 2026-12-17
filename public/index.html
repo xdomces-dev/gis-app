@@ -1159,6 +1159,21 @@ body{
   background:rgba(31,53,32,.82);color:#f3efe0;-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);
   box-shadow:0 16px 40px rgba(0,0,0,.30);font-size:28px;line-height:1.4;animation:ldIn 260ms var(--ease-out) both}
 #gis-desk-tip b{color:var(--chalk)}
+/* Aviso de nueva versión */
+#gis-update{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:10002;width:min(440px,calc(100vw - 24px));
+  display:flex;align-items:center;gap:12px;padding:12px 12px 12px 14px;border-radius:20px;
+  background:rgba(31,53,32,.80);color:#f3efe0;-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);
+  border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 40px rgba(0,0,0,.28);
+  transform:translate(-50%,-140%);opacity:0;transition:transform 260ms var(--ease-out),opacity 200ms var(--ease-out)}
+#gis-update.show{transform:translate(-50%,0);opacity:1}
+#gis-update img{width:38px;height:38px;border-radius:10px;flex-shrink:0}
+#gis-update .u-txt{flex:1;min-width:0;line-height:1.3}
+#gis-update .u-t{font-weight:700;font-size:14px}
+#gis-update .u-n{font-size:12px;color:rgba(232,228,212,.85);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#gis-update button{border:none;cursor:pointer;font-family:var(--font);font-weight:700;border-radius:12px;transition:transform 160ms var(--ease-out)}
+#gis-update button:active{transform:scale(.96)}
+#gis-update .u-ok{background:var(--chalk);color:#1f3520;font-size:13.5px;padding:10px 14px;min-height:40px}
+#gis-update .u-x{background:none;color:rgba(232,228,212,.75);font-size:18px;width:32px;height:32px;padding:0}
 #gis-desk-tip button{margin-top:12px;font-size:26px;padding:12px 22px;border-radius:14px;border:none;background:var(--chalk);color:#1f3520;font-weight:700}
 </style>
 </head>
@@ -10875,6 +10890,29 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
     if(!el||!ls||ls.classList.contains('hidden')){clearInterval(t);return}
     el.style.opacity=0;setTimeout(function(){i=(i+1)%msgs.length;el.textContent=msgs[i];el.style.opacity=1},200);
   },1600);
+})();
+/* Aviso de nueva versión: compara el número de esta página con /version.json */
+(function(){
+  var MI='__GIS_BUILD__';
+  if(MI.indexOf('GIS_BUILD')>-1)return; // sin marcar (vista previa local)
+  var avisado=false;
+  function revisar(){
+    if(avisado||document.hidden)return;
+    fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(v){
+      if(!v||!v.v||v.v===MI||avisado)return;
+      avisado=true;
+      var d=document.createElement('div');d.id='gis-update';d.setAttribute('role','status');
+      d.innerHTML='<img src="/apple-touch-icon.png" alt=""><div class="u-txt"><div class="u-t">Nueva versión de GIS</div><div class="u-n"></div></div><button type="button" class="u-ok">Actualizar</button><button type="button" class="u-x" aria-label="Después">×</button>';
+      d.querySelector('.u-n').textContent=v.nota||'Mejoras y correcciones';
+      d.querySelector('.u-ok').onclick=function(){this.textContent='Actualizando…';location.reload()};
+      d.querySelector('.u-x').onclick=function(){d.classList.remove('show');setTimeout(function(){d.remove()},280)};
+      document.body.appendChild(d);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('show')})});
+    }).catch(function(){});
+  }
+  window.addEventListener('load',function(){setTimeout(revisar,4000)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)revisar()});
+  setInterval(revisar,10*60*1000);
 })();
 /* Si el iPhone sigue en "versión de escritorio", explicar cómo quitarlo (una vez por sesión) */
 window.addEventListener('load',function(){
