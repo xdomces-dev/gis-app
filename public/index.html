@@ -2,7 +2,26 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+<script>
+/* iPhone con "Solicitar sitio web de escritorio": Safari dibuja la página a ~980 px y todo
+   se ve diminuto (modo PC). Se detecta (UA de Mac + pantalla táctil chica) y se fuerza
+   el ancho real del teléfono. */
+(function(){
+  var m=document.querySelector('meta[name=viewport]');
+  var chico=Math.min(screen.width,screen.height)<600;
+  var iosDesk=/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>0&&chico;
+  window.__gisIosDesk=iosDesk;
+  if(!iosDesk||!m)return;
+  function ajustar(){
+    var horiz=Math.abs(window.orientation||0)===90;
+    var w=horiz?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);
+    m.setAttribute('content','width='+w+', initial-scale=1.0, minimum-scale=1.0');
+  }
+  ajustar();
+  window.addEventListener('orientationchange',function(){setTimeout(ajustar,60)});
+})();
+</script>
 <title>GIS — Gestión Integral Escolar</title>
 <link rel="manifest" href="/manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1051,14 +1070,110 @@ body{
 @media (prefers-reduced-transparency:reduce){
   .qa-btn,.gp-card,.gp-resumen,.activity-feed,.main [style*="background:#fff"],.nav,#grupo-bar,.gis-bottom-nav{background:rgba(250,252,251,0.95)!important}
 }
+
+/* ===== CELULAR DE VERDAD + MÁS VIDRIO + CARGA (2026-12-17) ===== */
+/* --- Pantalla de carga: vidrio sobre pizarrón --- */
+#loading-screen{background:#1f3520!important;background-image:none!important;overflow:hidden;
+  transition:opacity 260ms var(--ease-out),visibility 0s linear 260ms}
+#loading-screen.hidden{display:flex!important;opacity:0;visibility:hidden;pointer-events:none}
+#loading-screen.hidden .ld-card{transform:scale(1.04)}
+.ld-blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75;animation:ldFloat 6s ease-in-out infinite alternate}
+.ld-blob.b1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:#2f6b45}
+.ld-blob.b2{width:55vmax;height:55vmax;right:-22vmax;top:10vh;background:rgba(8,145,178,.55);animation-delay:-2s}
+.ld-blob.b3{width:60vmax;height:60vmax;left:5vw;bottom:-35vmax;background:rgba(240,196,53,.40);animation-delay:-4s}
+@keyframes ldFloat{to{transform:translate3d(4vmax,3vmax,0) scale(1.08)}}
+.ld-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 38px 26px;border-radius:28px;
+  background:rgba(255,255,255,.10);-webkit-backdrop-filter:saturate(170%) blur(28px);backdrop-filter:saturate(170%) blur(28px);
+  border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.30),0 24px 60px rgba(0,0,0,.30);
+  transition:transform 260ms var(--ease-out);animation:ldIn 420ms var(--ease-out) both}
+@keyframes ldIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.ld-logo{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.35);margin-bottom:8px;animation:ldPulse 1.8s ease-in-out infinite}
+@keyframes ldPulse{50%{transform:scale(1.04)}}
+.ld-word{font-family:var(--font-display);font-weight:800;font-size:22px;letter-spacing:6px;color:var(--chalk)}
+.ld-sub{font-size:12px;color:rgba(232,228,212,.80);letter-spacing:.4px}
+.ld-bar{width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:14px}
+.ld-bar>i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,var(--chalk),transparent);animation:ldBar 1.1s var(--ease-out) infinite}
+@keyframes ldBar{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+.ld-msg{font-size:12.5px;color:rgba(232,228,212,.85);margin-top:8px;min-height:16px;transition:opacity 200ms var(--ease-out)}
+/* Cargando… dentro de la app */
+.ld-inline{display:inline-flex;align-items:center;gap:8px;color:var(--muted)}
+.ld-inline::before{content:'';width:14px;height:14px;border-radius:50%;border:2px solid rgba(32,75,58,.18);border-top-color:var(--accent);animation:spin .7s linear infinite}
+#loading-screen.hidden .ld-blob,#loading-screen.hidden .ld-logo,#loading-screen.hidden .ld-bar>i{animation:none}
+@media (prefers-reduced-motion:reduce){.ld-blob,.ld-logo,.ld-bar>i{animation:none}}
+
+/* --- Más vidrio: superficies más transparentes, borde de luz y más desenfoque --- */
+:root{
+  --glass-bg:rgba(255,255,255,0.34);
+  --glass-bg-strong:rgba(255,255,255,0.55);
+  --glass-brd:rgba(255,255,255,0.60);
+  --glass-blur:saturate(190%) blur(26px);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,0.90),inset 0 -1px 0 rgba(255,255,255,0.18),0 10px 30px rgba(20,40,32,0.14);
+}
+.metric,.table-wrap,.cont-row,.card,.edit-card,.gp-propósito,.att-card,.alumno-card,.tarjeta-alumno,
+.main .table-wrap table,.main table{
+  background:var(--glass-bg)!important;
+}
+.metric,.table-wrap,.gp-propósito{
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-brd)!important;box-shadow:var(--glass-shadow)!important;
+}
+.main table{background:transparent!important}
+.main table td{border-color:rgba(255,255,255,0.55)!important}
+.main tbody tr:hover td{background:rgba(255,255,255,0.30)}
+.cont-row{background:transparent!important;border-bottom-color:rgba(255,255,255,0.55)!important}
+.main .btn:not(.btn-save):not(.btn-primary){background:rgba(255,255,255,0.45);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:rgba(255,255,255,0.70)}
+.nav,#grupo-bar{background:rgba(255,255,255,0.30)!important}
+.gis-bottom-nav{background:rgba(250,252,251,0.52)!important;-webkit-backdrop-filter:saturate(190%) blur(30px)!important;backdrop-filter:saturate(190%) blur(30px)!important}
+.modal-sheet{background:rgba(250,252,251,0.68)!important}
+#sidebar-menu{background:rgba(31,53,32,0.62)!important}
+.edit-card{-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .metric,.table-wrap,.gp-propósito,.main table{background:rgba(255,255,255,0.92)!important}
+}
+
+/* --- Celular: tamaño real, toques grandes --- */
+@media (max-width:760px){
+  body{font-size:16px}
+  .main .btn,.main button.btn{min-height:42px;font-size:14px}
+  .main input,.main select{min-height:44px;font-size:16px!important}
+  .grupo-pill{min-height:36px;padding-left:14px;padding-right:14px}
+  /* Gestión pedagógica: botones debajo del tema, grandes y repartidos */
+  .cont-row{flex-wrap:wrap;padding:14px}
+  .cont-btns{flex:1 1 100%!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px!important;padding-left:0}
+  .cont-btns>*{min-height:40px;font-size:12.5px!important;padding:0 4px!important;width:100%!important;justify-content:center;border-radius:10px!important}
+  .cont-btns>input{grid-column:span 1;height:40px!important}
+  /* Tablas que se vuelven tarjetas */
+  .main table.t-cards{display:block!important;min-width:0!important;max-width:100%!important;overflow:visible!important}
+  .t-cards thead{display:none}
+  .t-cards tbody{display:flex;flex-direction:column;gap:10px;padding:10px}
+  .t-cards tr{display:grid;grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:8px 6px;padding:12px;border-radius:16px;
+    background:rgba(255,255,255,0.40);border:1px solid rgba(255,255,255,0.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+  .t-cards td{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:0!important;border:none!important;font-size:15px}
+  .t-cards td:first-child{grid-column:1/-1;font-size:16px;font-weight:600;padding-bottom:6px!important;border-bottom:1px solid rgba(255,255,255,.6)!important}
+  .t-cards td[data-label]:not(:first-child)::before{content:attr(data-label);font-size:9.5px;white-space:nowrap;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
+  .table-wrap:has(table.t-cards){background:transparent!important;border:none!important;box-shadow:none!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .t-cards tbody{padding:0}
+}
+/* Aviso si el iPhone sigue pidiendo la versión de escritorio */
+#gis-desk-tip{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10001;padding:16px 18px;border-radius:20px;
+  background:rgba(31,53,32,.82);color:#f3efe0;-webkit-backdrop-filter:saturate(170%) blur(24px);backdrop-filter:saturate(170%) blur(24px);
+  box-shadow:0 16px 40px rgba(0,0,0,.30);font-size:28px;line-height:1.4;animation:ldIn 260ms var(--ease-out) both}
+#gis-desk-tip b{color:var(--chalk)}
+#gis-desk-tip button{margin-top:12px;font-size:26px;padding:12px 22px;border-radius:14px;border:none;background:var(--chalk);color:#1f3520;font-weight:700}
 </style>
 </head>
 <body>
 
 <!-- LOADING -->
-<div id="loading-screen">
-  <div style="font-family:var(--font-display);font-size:1em;font-weight:800;letter-spacing:2.5px;color:var(--accent);margin-bottom:12px">GIS</div>
-  <div class="spinner"></div>
+<div id="loading-screen" role="status" aria-live="polite">
+  <div class="ld-blob b1"></div><div class="ld-blob b2"></div><div class="ld-blob b3"></div>
+  <div class="ld-card">
+    <img class="ld-logo" src="/apple-touch-icon.png" alt="" width="76" height="76">
+    <div class="ld-word">GIS</div>
+    <div class="ld-sub">Gestión Integral Escolar</div>
+    <div class="ld-bar"><i></i></div>
+    <div class="ld-msg" id="ld-msg">Abriendo tu salón…</div>
+  </div>
 </div>
 
 <!-- AUTH -->
@@ -2050,7 +2165,7 @@ body{
 
       <!-- Panel Organización -->
       <div id="dir-org-panel" style="display:none">
-        <div id="dir-org-loading" style="color:var(--muted);font-size:13px;padding:16px">Cargando...</div>
+        <div id="dir-org-loading" style="color:var(--muted);font-size:13px;padding:16px"><span class="ld-inline">Cargando…</span></div>
         <div id="dir-org-content" style="display:none">
           <div id="dir-org-roles"></div>
           <div id="dir-org-talleres"></div>
@@ -4628,7 +4743,7 @@ async function cargarDashboardDirectivo(){
     return;
   }
   if(empty)empty.style.display='none';
-  if(grid){grid.style.display='';grid.innerHTML='<div style="color:var(--muted);font-size:13px;padding:16px">Cargando maestros...</div>';}
+  if(grid){grid.style.display='';grid.innerHTML='<div style="color:var(--muted);font-size:13px;padding:16px"><span class="ld-inline">Cargando maestros…</span></div>';}
   const snaps=await Promise.all(
     maestros.map(uid=>getDoc(doc(db,`users/${uid}/resumen/ultimo`)).catch(()=>null))
   );
@@ -6223,7 +6338,7 @@ function generarReporte(){
       <td style="font-weight:700;color:${bal>=0?'var(--green)':'var(--red)'}">${bal>=0?'+':''}${bal}</td>
     </tr>`;
   });
-  document.getElementById('rep-tabla').innerHTML=`<div class="divider"></div><p class="sec-title">Resumen por alumno</p><div class="table-wrap"><table><thead><tr><th>Alumno</th><th>Asistencia</th><th>Promedio</th><th>Pts+</th><th>Pts−</th><th>Balance</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>`;
+  document.getElementById('rep-tabla').innerHTML=`<div class="divider"></div><p class="sec-title">Resumen por alumno</p><div class="table-wrap"><table class="t-cards"><thead><tr><th>Alumno</th><th>Asistencia</th><th>Promedio</th><th>Pts+</th><th>Pts−</th><th>Balance</th></tr></thead><tbody>${filas.join('')}</tbody></table></div>`;
 }
 window.generarReporte=generarReporte;
 
@@ -7748,7 +7863,7 @@ function renderDirInicio(){
         <button class="feed-link" onclick="dirNavTo('maestros',document.getElementById('dir-nav-maestros'))">Ver todos →</button>
       </div>
       <div id="dir-inicio-maestros-mini" class="activity-feed">
-        <div class="af-item"><div class="af-dot verde"></div><div class="af-body"><div class="af-ttl">Cargando maestros...</div></div></div>
+        <div class="af-item"><div class="af-dot verde"></div><div class="af-body"><div class="af-ttl"><span class="ld-inline">Cargando maestros…</span></div></div></div>
       </div>
     </div>
 
@@ -8427,7 +8542,7 @@ window.verPerfil=function(id){
         <textarea id="bit-texto" rows="2" placeholder="Describe la situación, acuerdo, observación..." style="width:100%;padding:9px 10px;border:1.5px solid var(--border);border-radius:var(--rs);font-size:13px;font-family:var(--font);color:var(--text);resize:vertical;background:#fff;outline:none;box-sizing:border-box"></textarea>
         <button onclick="guardarEntradaBitacora('${id}')" class="btn btn-save" style="width:100%;margin-top:8px">+ Agregar entrada</button>
       </div>
-      <div id="bitacora-lista"><div class="empty">Cargando...</div></div>
+      <div id="bitacora-lista"><div class="empty"><span class="ld-inline">Cargando…</span></div></div>
     </div>
   `;
   // Fecha default hoy
@@ -8528,7 +8643,7 @@ async function renderBitacoraLista(alumnoId){
   const el=document.getElementById('bitacora-lista');
   if(!el)return;
   if(!window._bitCache[alumnoId]){
-    el.innerHTML='<div class="empty">Cargando...</div>';
+    el.innerHTML='<div class="empty"><span class="ld-inline">Cargando…</span></div>';
     try{
       const snap=await getDocs(query(collection(db,`users/${uid()}/bitacora`)));
       const todos=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -9174,7 +9289,7 @@ async function supRenderVisitasSection(){
   } else { alertEl.style.display='none'; }
   // Historial completo
   const lista=document.getElementById('sup-visitas-zone-lista');
-  lista.innerHTML='<div style="color:var(--muted);text-align:center;padding:2rem;font-size:13px">Cargando...</div>';
+  lista.innerHTML='<div style="color:var(--muted);text-align:center;padding:2rem;font-size:13px"><span class="ld-inline">Cargando…</span></div>';
   const tipoLabel={verificacion:'Verificación',supervision:'Supervisión',acompanamiento:'Acompañamiento',urgente:'Urgente',otra:'Otra'};
   const todas=[];
   try {
@@ -9543,7 +9658,7 @@ window.supAbrirBitacora = async function(){
   document.getElementById('sup-modal-bitacora').classList.remove('hidden');
   document.getElementById('sup-bitacora-input').value='';
   const lista=document.getElementById('sup-bitacora-lista');
-  lista.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:13px">Cargando...</div>';
+  lista.innerHTML='<div style="text-align:center;padding:1rem;color:var(--muted);font-size:13px"><span class="ld-inline">Cargando…</span></div>';
   try {
     const snap=await getDocs(collection(db,`users/${supUid()}/bitacora`));
     const items=snap.docs.map(d=>d.data()).sort((a,b)=>(b.creadoEn?.seconds||0)-(a.creadoEn?.seconds||0));
@@ -10014,7 +10129,7 @@ window.supEliminarEscuela = function(){
 // ==========================================
 async function supRenderVisitasTab(){
   const listaEl = document.getElementById('sup-visitas-lista');
-  listaEl.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:1rem">Cargando...</div>';
+  listaEl.innerHTML = '<div style="color:var(--muted);font-size:13px;text-align:center;padding:1rem"><span class="ld-inline">Cargando…</span></div>';
   document.getElementById('sup-visita-fecha').value = supToday();
   try {
     const snap = await getDocs(collection(db,`zonas/${supZonaId}/escuelas/${supEscuelaCct}/visitas`));
@@ -10470,7 +10585,7 @@ function gpFilaCont(c){
     +'<div style="font-size:11.5px;color:var(--muted);font-family:var(--font-mono);width:24px;flex-shrink:0;padding-top:2px">'+c.orden+'</div>'
     +'<div style="flex:1;min-width:0"><div style="font-size:13.5px;font-weight:600;color:var(--text);line-height:1.35">'+nesc+'</div>'
     +'<div style="font-size:11px;color:var(--muted);margin-top:2px">'+esc(c.mesSugerido)+' · '+c.periodo+'</div></div>'
-    +'<div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex-shrink:0">'+btns+'</div>'
+    +'<div class="cont-btns" style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex-shrink:0">'+btns+'</div>'
     +'</div>';
 }
 
@@ -10743,6 +10858,38 @@ Object.assign(window,{renderListaAsist,today,toast,dirPublicarComunicado,dirBorr
     </div>
   </div>
 </div>
+<script>
+/* Etiquetas para tablas que se vuelven tarjetas en el celular */
+(function(){
+  function etiquetar(t){
+    var ths=[].map.call(t.querySelectorAll('thead th'),function(th){return th.textContent.trim()});
+    t.querySelectorAll('tbody tr').forEach(function(tr){[].forEach.call(tr.children,function(td,i){if(ths[i]&&!td.dataset.label)td.dataset.label=ths[i]})});
+  }
+  function revisar(){document.querySelectorAll('table.t-cards').forEach(etiquetar)}
+  new MutationObserver(function(){clearTimeout(revisar._t);revisar._t=setTimeout(revisar,30)}).observe(document.body,{childList:true,subtree:true});
+})();
+/* Mensajes de la pantalla de carga */
+(function(){
+  var msgs=['Abriendo tu salón…','Pasando lista…','Acomodando calificaciones…','Casi listo…'],i=0,el=document.getElementById('ld-msg'),ls=document.getElementById('loading-screen');
+  var t=setInterval(function(){
+    if(!el||!ls||ls.classList.contains('hidden')){clearInterval(t);return}
+    el.style.opacity=0;setTimeout(function(){i=(i+1)%msgs.length;el.textContent=msgs[i];el.style.opacity=1},200);
+  },1600);
+})();
+/* Si el iPhone sigue en "versión de escritorio", explicar cómo quitarlo (una vez por sesión) */
+window.addEventListener('load',function(){
+  setTimeout(function(){
+    var chico=Math.min(screen.width,screen.height);
+    if(!(navigator.maxTouchPoints>0&&chico<600&&window.innerWidth>chico*1.3))return;
+    if(sessionStorage.getItem('gis-desk-tip'))return;
+    sessionStorage.setItem('gis-desk-tip','1');
+    var d=document.createElement('div');d.id='gis-desk-tip';
+    d.innerHTML='Tu iPhone está abriendo GIS en <b>versión de computadora</b>, por eso todo se ve chiquito.<br>En Safari toca el botón de la página (<b>aA</b> o <b>···</b>) y elige <b>«Solicitar sitio web para móviles»</b>. Si usas el ícono de inicio: Ajustes › Apps › Safari › <b>Solicitar sitio web de escritorio</b> en apagado.<br><button type="button">Entendido</button>';
+    d.querySelector('button').onclick=function(){d.remove()};
+    document.body.appendChild(d);
+  },2500);
+});
+</script>
 </body>
 </html>
 
