@@ -293,6 +293,66 @@ h1,h2,h3{font-family:var(--font-display);letter-spacing:-.01em}
 .ev-ico{width:34px;height:34px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ev);background:color-mix(in srgb,var(--ev) 13%,transparent)}
 .ev-ico svg{width:19px;height:19px}
 .cal-seccion{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:10px 0 5px}
+/* ===== Calendario (revisión 2026-12-18) ===== */
+.cal-toggle.abierto{right:300px}
+.cal-mes-nav{margin-bottom:.35rem}
+.cal-mes-titulo{font-size:15px}
+.cal-nav-btn{width:32px;height:32px;border-radius:9px;font-size:18px;background:rgba(255,255,255,.7)}
+.cal-hoy-btn{display:block;margin:0 auto .5rem;border:none;background:var(--accent-light,#e3efe9);color:var(--accent);font:600 12px var(--font);border-radius:999px;padding:5px 12px;cursor:pointer}
+.cal-grid{gap:3px}
+.cal-dia{appearance:none;-webkit-appearance:none;border:none;background:none;font:inherit;color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:36px;padding:3px 0;font-size:12.5px;border-radius:9px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.cal-dia.otro-mes{cursor:default;pointer-events:none}
+.cal-dia.finde{color:var(--muted)}
+.cal-dia .cal-num{line-height:1;font-variant-numeric:tabular-nums}
+.cal-dia .cal-puntos{display:flex;gap:2px;height:4px}
+.cal-dia .cal-puntos i{width:4px;height:4px;border-radius:50%;display:block}
+.cal-dia.tiene-evento{font-weight:700;color:var(--text)}
+.cal-dia.tiene-evento::after,.cal-dia.cumple::after{content:none}
+.cal-dia.hoy,.cal-dia.hoy.tiene-evento{background:var(--accent);color:#fff;font-weight:700}
+.cal-dia.hoy .cal-puntos i{background:#fff!important}
+.cal-dia.sel{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-light,#e3efe9)}
+.cal-dia.hoy.sel{background:var(--accent);box-shadow:inset 0 0 0 2px var(--accent),0 0 0 2px rgba(32,75,58,.25)}
+.cal-dia:active{transform:scale(.94)}
+@media(hover:hover){.cal-dia:not(.otro-mes):not(.hoy):hover{background:var(--surface2)}}
+.cal-leyenda{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--muted);margin:0 0 .8rem;justify-content:center}
+.cal-leyenda span{display:inline-flex;align-items:center;gap:5px}
+.cal-leyenda i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.cal-form{background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.07);border-radius:14px;padding:12px;margin-bottom:12px;box-shadow:0 4px 16px rgba(15,30,24,.08);animation:sideIn 180ms cubic-bezier(.23,1,.32,1) both}
+.cal-form-tit{font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px}
+.cal-form input,.cal-form select{width:100%;margin-bottom:8px;height:38px;font-size:13px;padding:0 10px}
+.cal-form-acc{display:flex;gap:6px;flex-wrap:wrap}
+.cal-form-acc .btn{height:36px;font-size:13px;padding:0 12px}
+.cal-form-acc .btn-save{flex:1}
+.cal-ev-borrar{color:#b42318!important;border-color:rgba(180,35,24,.3)!important}
+.cal-lista-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+#cal-lista-titulo{text-transform:none;font-size:13px;color:var(--text);letter-spacing:0}
+#cal-lista-titulo::first-letter{text-transform:uppercase}
+.cal-add-btn{background:var(--accent);color:#fff;border:none;border-radius:999px;padding:6px 12px;font:700 12px var(--font);cursor:pointer;flex-shrink:0}
+.cal-ver-mes{border:none;background:none;color:var(--accent);font:600 12px var(--font);padding:0 0 8px;cursor:pointer}
+.cal-vacio{font-size:12.5px;color:var(--muted);padding:6px 0 4px}
+.cal-vacio button{border:none;background:none;color:var(--accent);font:600 12.5px var(--font);cursor:pointer;padding:0}
+.ev-row{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--text);cursor:default}
+button.ev-row{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.ev-row:active{transform:scale(.985)}
+@media(hover:hover){button.ev-row:hover{background:rgba(255,255,255,.95)!important}}
+.ev-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ev-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ev-fecha{font-size:11.5px}
+.ev-chip{font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;color:var(--ev);background:color-mix(in srgb,var(--ev) 12%,transparent)}
+.ev-tit{font-size:13px;line-height:1.3;font-weight:600;overflow-wrap:anywhere}
+.ev-cuando{font-size:11.5px;color:var(--muted)}
+.ev-edit{width:18px;height:18px;color:var(--muted);flex-shrink:0}
+.ev-edit svg{width:16px;height:16px}
+@media(max-width:768px){
+  .cal-dia{min-height:44px;font-size:15px}
+  .cal-dia .cal-puntos i{width:5px;height:5px}
+  .cal-form input,.cal-form select{height:44px;font-size:16px!important}
+  .cal-form-acc .btn{height:42px;font-size:14px}
+  .cal-add-btn{padding:9px 14px;font-size:13px}
+  .cal-hoy-btn{font-size:13px;padding:7px 14px}
+  .cal-leyenda{font-size:12px}
+  .ev-tit{font-size:14px}
+}
 @media print{#print-org{display:block!important}body>*:not(#print-org){display:none!important}.no-print{display:none}}
 /* ===== GESTIÓN PEDAGÓGICA ===== */
 .gp-card{background:rgba(255,255,255,0.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,0.80);border-radius:var(--r);padding:16px 14px;cursor:pointer;transition:background .2s,box-shadow .2s,transform .18s;box-shadow:0 2px 12px rgba(20,40,32,0.07)}
@@ -859,14 +919,14 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
   .herr-sidebar.open,.cal-sidebar.open{display:block;animation:sideIn 220ms cubic-bezier(.23,1,.32,1) both}
   .herr-sidebar-inner,.cal-sidebar-inner{width:100%!important;height:100%!important;position:static!important;border:none!important;
     padding:calc(14px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
-  .herr-sidebar,.cal-sidebar{background:rgba(238,243,240,.82);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
+  .herr-sidebar,.cal-sidebar{background:rgba(238,243,240,.95);-webkit-backdrop-filter:saturate(180%) blur(28px);backdrop-filter:saturate(180%) blur(28px)}
   .herr-sidebar-inner,.cal-sidebar-inner{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
   .herr-sidebar-inner{--text:#1d2b22;--muted:#5d6b62;--border:rgba(0,0,0,.08);color:#1d2b22}
   .herr-sidebar .side-cerrar{background:rgba(0,0,0,.06);color:var(--text)}
   .herr-tool-btn{background:rgba(255,255,255,.75)!important;border:1px solid rgba(0,0,0,.06)!important;color:var(--text)!important;padding:18px 10px!important;border-radius:16px!important}
   .herr-icon{background:var(--accent-light,#e3efe9)!important;color:var(--accent)!important}
   .herr-label{font-size:13px!important}
-  .cal-mes-titulo{font-size:18px}.cal-dia{font-size:14px;padding:8px 2px}.cal-dia-label{font-size:11px}.cal-nav-btn{width:34px;height:34px;border-radius:10px}
+  .cal-mes-titulo{font-size:18px}.cal-dia{font-size:15px;padding:4px 0}.cal-dia-label{font-size:11px}.cal-nav-btn{width:34px;height:34px;border-radius:10px}
   .side-cerrar{display:flex!important}
 
   /* Main padding horizontal reducido */
@@ -2530,45 +2590,45 @@ body{
   <!-- SIDEBAR CALENDARIO -->
   <div class="cal-sidebar" id="cal-sidebar">
     <div class="cal-sidebar-inner">
-      <button type="button" class="side-cerrar" onclick="toggleCalSidebar()">✕ Cerrar</button>
+      <button type="button" class="side-cerrar" onclick="cerrarCalendario()">✕ Cerrar</button>
       <div class="cal-mes-nav">
-        <button class="cal-nav-btn" onclick="calNavMes(-1)">‹</button>
+        <button type="button" class="cal-nav-btn" onclick="calNavMes(-1)" aria-label="Mes anterior">‹</button>
         <span class="cal-mes-titulo" id="cal-mes-titulo"></span>
-        <button class="cal-nav-btn" onclick="calNavMes(1)">›</button>
+        <button type="button" class="cal-nav-btn" onclick="calNavMes(1)" aria-label="Mes siguiente">›</button>
       </div>
+      <button type="button" class="cal-hoy-btn" id="cal-hoy-btn" onclick="calIrHoy()">Ir a hoy</button>
       <div class="cal-grid" id="cal-grid"></div>
+      <div class="cal-leyenda"><span><i style="background:#204b3a"></i>SEP</span><span><i style="background:#7c3aed"></i>Tuyos</span><span><i style="background:#059669"></i>Escuela</span><span><i style="background:#c9820a"></i>Cumpleaños</span></div>
 
-      <!-- Agregar evento -->
-      <div id="cal-form-evento" style="background:var(--surface2);border-radius:var(--rs);padding:10px;margin-bottom:10px;display:none">
-        <div style="font-size:11px;font-weight:700;color:var(--text);margin-bottom:8px;text-transform:uppercase;letter-spacing:.5px">Nuevo evento</div>
-        <input type="text" id="cal-ev-titulo" placeholder="Título del evento" style="width:100%;margin-bottom:6px;height:32px;font-size:12px">
-        <input type="date" id="cal-ev-fecha" style="width:100%;margin-bottom:6px;height:32px;font-size:12px">
-        <select id="cal-ev-tipo" style="width:100%;margin-bottom:8px;height:32px;font-size:12px">
-          <option value="exam">📝 Examen</option>
-          <option value="salida">🚌 Salida escolar</option>
-          <option value="tarea">📋 Entrega de tarea</option>
-          <option value="reunion">👥 Reunión / Junta</option>
-          <option value="escuela">🏫 Evento escolar (compartido)</option>
-          <option value="sep">📅 Evento SEP</option>
-          <option value="otro">📌 Otro</option>
+      <!-- Agregar / editar evento -->
+      <div id="cal-form-evento" class="cal-form" style="display:none">
+        <div class="cal-form-tit" id="cal-form-tit">Nuevo evento</div>
+        <input type="text" id="cal-ev-titulo" placeholder="Título del evento" maxlength="120" autocomplete="off">
+        <input type="date" id="cal-ev-fecha">
+        <select id="cal-ev-tipo">
+          <option value="exam">Examen</option>
+          <option value="salida">Salida escolar</option>
+          <option value="tarea">Entrega de tarea</option>
+          <option value="reunion">Reunión / Junta</option>
+          <option value="escuela">Evento escolar (compartido)</option>
+          <option value="sep">Evento SEP</option>
+          <option value="otro">Otro</option>
         </select>
-        <div style="display:flex;gap:5px">
-          <button class="btn btn-save" style="flex:1;height:30px;font-size:12px" onclick="guardarEventoCal()">Guardar</button>
-          <button class="btn" style="height:30px;font-size:12px" onclick="document.getElementById('cal-form-evento').style.display='none'">✕</button>
+        <div class="cal-form-acc">
+          <button type="button" class="btn btn-save" id="cal-ev-guardar" onclick="guardarEventoCal()">Guardar</button>
+          <button type="button" class="btn" onclick="calCerrarForm()">Cancelar</button>
+          <button type="button" class="btn cal-ev-borrar" id="cal-ev-borrar" style="display:none" onclick="eliminarEventoCal()">Eliminar</button>
         </div>
       </div>
 
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
-        <div class="cal-seccion" style="margin:0">Eventos del mes</div>
-        <button onclick="document.getElementById('cal-form-evento').style.display=document.getElementById('cal-form-evento').style.display==='none'?'block':'none';document.getElementById('cal-ev-fecha').value=calFechaSeleccionada||today()" style="background:var(--accent);color:#fff;border:none;border-radius:6px;padding:3px 8px;font-size:11px;cursor:pointer;font-weight:700">+ Agregar</button>
+      <div class="cal-lista-head">
+        <div class="cal-seccion" id="cal-lista-titulo" style="margin:0">Eventos del mes</div>
+        <button type="button" class="cal-add-btn" onclick="calNuevoEvento()">+ Agregar</button>
       </div>
+      <button type="button" class="cal-ver-mes" id="cal-ver-mes" style="display:none" onclick="calSelDia(null)">Ver todo el mes</button>
       <div id="cal-eventos-mes"></div>
-      <div class="cal-seccion" style="margin-top:12px">Próximos eventos SEP</div>
+      <div class="cal-seccion" style="margin-top:14px">Próximos eventos</div>
       <div id="cal-proximos-sep"></div>
-      <div id="cal-escuela-section" style="display:none">
-        <div class="cal-seccion" style="margin-top:12px">Eventos de la escuela</div>
-        <div id="cal-eventos-escuela"></div>
-      </div>
     </div>
   </div>
   <!-- DIV OCULTO PARA IMPRIMIR ORGANIZACIÓN -->
@@ -2848,7 +2908,7 @@ body{
         <button class="mas-item" onclick="docNavToMas('cumpleanos')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8M12 5.5V5"/></svg></span>Cumpleaños</button>
         <button class="mas-item" onclick="docNavToMas('registros')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Registros</button>
         <button class="mas-item" onclick="cerrarMasSheet();toggleHerrSidebar()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5a4.5 4.5 0 0 0 4 6.2L11 19.2a2.1 2.1 0 0 1-3-3l7.5-7.5a4.5 4.5 0 0 0-1-3.2z"/><path d="M14.5 5.5 17 3l4 4-2.5 2.5"/></svg></span>Herramientas</button>
-        <button class="mas-item" onclick="cerrarMasSheet();toggleCalSidebar()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button>
+        <button class="mas-item" onclick="cerrarMasSheet();abrirCalendario()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span>Calendario</button>
         <button class="mas-item" onclick="docNavToMas('config')"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>Config</button>
         <button class="mas-item" onclick="cerrarMasSheet();abrirPantalla()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m10.5 8 4 2.5-4 2.5z"/></svg></span>Pantalla</button>
         <button class="mas-item" onclick="cerrarMasSheet();doLogout()"><span class="mi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg></span>Salir</button>
@@ -3861,7 +3921,8 @@ const CATS_NEG=['Distracción','Sin tarea','Conducta','Impuntualidad','Sin mater
 const AV=['av1','av2','av3','av4','av5'];
 const GRADOS={preescolar:['1° Preescolar','2° Preescolar','3° Preescolar'],primaria:['1°','2°','3°','4°','5°','6°'],secundaria:['1°','2°','3°']};
 
-const today=()=>new Date().toISOString().split('T')[0];
+// Fecha de hoy en hora local (antes usaba UTC y después de las 6 p.m. en México daba el día siguiente)
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 const fmt=d=>d?d.split('-').reverse().join('/'):'';
 // Reordena "Apellido1 Apellido2 Nombre(s)" → "Nombre(s) Apellido1 Apellido2"
 const _fmtNombreReal=n=>{const p=(n||'').trim().split(/\s+/).filter(Boolean);if(!p.length)return n||'';if(p.length<=2)return[...p].reverse().join(' ');return[...p.slice(2),...p.slice(0,2)].join(' ');};
@@ -3895,6 +3956,7 @@ window.toggleModoAnon=function(){
   renderListaEval();renderTablaEval();renderModoEval();
   renderPuntosGrid();renderTablaPuntos();renderRankingPuntos();
   renderInicio();renderListaListas();
+  if(calAbierto) renderCalSidebar();
   _navGoingBack=true;try{showTab(_navCurrent);}finally{_navGoingBack=false;}
   toast(MODO_ANON?'🙈 Datos personales ocultos':'👁️ Datos visibles');
 };
@@ -4060,6 +4122,7 @@ async function cargarCalendarioSEP(){
     const data=await r.json();
     if(Array.isArray(data.eventos)&&data.eventos.length){
       EVENTOS_SEP=data.eventos;
+      if(typeof calAbierto!=='undefined'&&calAbierto) renderCalSidebar();
       console.log('Calendario SEP remoto cargado:',data.ciclo||'');
     }
   }catch(e){
@@ -4551,7 +4614,7 @@ function calcularAvisos(){
   const evs=[...(EVENTOS_SEP||[]).map(e=>({...e,origen:'SEP'})),...(eventosEscuela||[]),...(eventosPersonales||[])];
   evs.filter(e=>e.fecha&&e.fecha>=hoyL&&e.fecha<=lim).sort((a,b)=>a.fecha<b.fecha?-1:1).slice(0,5).forEach(e=>{
     const cuando=e.fecha===hoyL?'Hoy':e.fecha===sumarDias(hoyL,1)?'Mañana':fmtFechaCorta(e.fecha);
-    add({id:'ev-'+e.fecha+'-'+(e.titulo||'').slice(0,30),grupo:e.fecha===hoyL?'Hoy':'Próximos días',color:'#7c3aed',ico:'cal',tit:e.titulo||'Evento',sub:cuando,acc:[{t:'Ver calendario',fn:"menuNav('semana')"}]});
+    add({id:'ev-'+e.fecha+'-'+(e.titulo||'').slice(0,30),grupo:e.fecha===hoyL?'Hoy':'Próximos días',color:'#7c3aed',ico:'cal',tit:e.titulo||'Evento',sub:cuando,acc:[{t:'Ver calendario',fn:`abrirCalendario('${e.fecha}')`}]});
   });
   // 5. Recordatorios propios
   recordatorios.forEach(r=>{
@@ -4683,7 +4746,7 @@ function widgetExtra(id){
   }
   if(id==='calendario'){
     const evs=[...(EVENTOS_SEP||[]),...(eventosEscuela||[]),...(eventosPersonales||[])].filter(e=>e.fecha&&e.fecha>=hoyL).sort((a,b)=>a.fecha<b.fecha?-1:1).slice(0,4);
-    return wCard('Próximos eventos',evs.length?`<ul class="w-lista">${evs.map(e=>`<li><span class="w-fecha">${esc(fmtFechaCorta(e.fecha))}</span>${esc(e.titulo||'Evento')}</li>`).join('')}</ul>`:`<div class="w-vacio">Sin eventos próximos.</div>`,`<button class="feed-link" onclick="menuNav('semana')">Ver →</button>`);
+    return wCard('Próximos eventos',evs.length?`<ul class="w-lista">${evs.map(e=>`<li><span class="w-fecha">${esc(fmtFechaCorta(e.fecha))}</span>${esc(e.titulo||'Evento')}</li>`).join('')}</ul>`:`<div class="w-vacio">Sin eventos próximos.</div>`,`<button class="feed-link" onclick="abrirCalendario()">Ver →</button>`);
   }
   if(id==='recordatorios'){
     const prox=recordatorios.map(r=>({...r,prox:siguienteFechaRec(r,hoyL)})).filter(r=>r.prox&&r.prox<=sumarDias(hoyL,14)).sort((a,b)=>a.prox<b.prox?-1:1).slice(0,4);
@@ -9137,60 +9200,155 @@ let calAbierto = false;
 let calYear = new Date().getFullYear();
 let calMes = new Date().getMonth();
 let calFechaSeleccionada = null;
+let calEditando = null; // {id, esEscuela} cuando se edita un evento propio
 
 const TIPO_EVENTO_LABEL = {exam:'📝 Examen',salida:'🚌 Salida',tarea:'📋 Tarea',reunion:'👥 Reunión',sep:'📅 SEP',otro:'📌 Otro',cumple:'🎂 Cumpleaños',vacac:'🏖️ Vacaciones'};
+
+// CCT con permiso de escritura en eventos de la escuela (las reglas solo permiten 'cct')
+const calCctEscritura = () => (escuelaData?.cct||'').trim();
 
 window.guardarEventoCal = async function(){
   const titulo = document.getElementById('cal-ev-titulo').value.trim();
   const fecha = document.getElementById('cal-ev-fecha').value;
   const tipo = document.getElementById('cal-ev-tipo').value;
   if(!titulo) return mostrarCel('⚠️','Sin título','Escribe un título para el evento');
-  if(!fecha) return mostrarCel('⚠️','Sin fecha','Selecciona una fecha');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) return mostrarCel('⚠️','Sin fecha','Selecciona una fecha');
+  const aEscuela = tipo==='escuela';
+  const cctCal = calCctEscritura();
+  if(aEscuela && !cctCal) return mostrarCel('⚠️','Sin CCT','Para eventos de la escuela configura primero el CCT en Configuración.');
+  const btn=document.getElementById('cal-ev-guardar'); if(btn) btn.disabled=true;
   setSyncing();
   try{
-    if(tipo==='escuela'){
-      // P-3: School events go to escuelas collection
-      const cctCal=(escuelaData?.cct||escuelaData?.escuelaCct||'').trim();
-      if(!cctCal){mostrarCel('⚠️','Sin CCT','Configura el CCT de la escuela primero');return;}
-          const ref=await addDoc(collection(db,`escuelas/${cctCal}/eventos`),{titulo,fecha,tipo,creadoPor:uid(),actualizadoEn:serverTimestamp()});
-      eventosEscuela.push({id:ref.id,titulo,fecha,tipo,esEscuela:true});
+    const ed = calEditando;
+    if(ed && ed.esEscuela===aEscuela){
+      // Editar en el mismo lugar
+      if(aEscuela){
+        await updateDoc(doc(db,`escuelas/${cctCal}/eventos/${ed.id}`),{titulo,fecha,tipo,actualizadoEn:serverTimestamp()});
+        eventosEscuela=eventosEscuela.map(e=>e.id===ed.id?{...e,titulo,fecha,tipo}:e);
+      } else {
+        await fsUpdate(`eventos/${ed.id}`,{titulo,fecha,tipo});
+        eventosPersonales=eventosPersonales.map(e=>e.id===ed.id?{...e,titulo,fecha,tipo}:e);
+      }
     } else {
-      const id = await fsAdd('eventos',{titulo,fecha,tipo});
-      eventosPersonales.push({id,titulo,fecha,tipo});
+      // Nuevo (o cambió entre personal y escuela: se crea en el nuevo lugar y se borra el anterior)
+      if(aEscuela){
+        const ref=await addDoc(collection(db,`escuelas/${cctCal}/eventos`),{titulo,fecha,tipo,creadoPor:uid(),actualizadoEn:serverTimestamp()});
+        eventosEscuela.push({id:ref.id,titulo,fecha,tipo,esEscuela:true});
+      } else {
+        const id = await fsAdd('eventos',{titulo,fecha,tipo});
+        eventosPersonales.push({id,titulo,fecha,tipo});
+      }
+      if(ed) await calBorrarDoc(ed.id, ed.esEscuela);
     }
     setSynced();
-    document.getElementById('cal-ev-titulo').value='';
-    document.getElementById('cal-form-evento').style.display='none';
+    const eraEdicion=!!ed;
+    calCerrarForm();
+    // Mostrar el mes y el día del evento guardado
+    const [y,m]=fecha.split('-').map(Number); calYear=y; calMes=m-1; calFechaSeleccionada=fecha;
     renderCalSidebar();
-    mostrarCel('📅','¡Evento guardado!',tipo==='escuela'?titulo+' (escuela)':titulo);
-  }catch(e){setSyncError();mostrarCel('❌','Error al guardar',e.message||'Intenta de nuevo');}
+    if(typeof renderInicio==='function') try{renderInicio();}catch(_){}
+    mostrarCel('📅',eraEdicion?'Evento actualizado':'¡Evento guardado!',aEscuela?titulo+' (escuela)':titulo);
+  }catch(e){setSyncError();mostrarCel('❌','No se pudo guardar',e.message||'Intenta de nuevo');}
+  finally{ if(btn) btn.disabled=false; }
 };
 
-window.eliminarEventoCal = async function(id, esEscuela){
-  if(!await showConfirm('¿Eliminar este evento?','Eliminar'))return;
+async function calBorrarDoc(id, esEscuela){
   if(esEscuela){
-    const cctCal=(escuelaData?.cct||'').trim();
-    if(!cctCal)return;
+    const cctCal=calCctEscritura();
+    if(!cctCal) throw new Error('Sin CCT de la escuela');
     await deleteDoc(doc(db,`escuelas/${cctCal}/eventos/${id}`));
     eventosEscuela=eventosEscuela.filter(e=>e.id!==id);
   } else {
     await fsDel(`eventos/${id}`);
     eventosPersonales=eventosPersonales.filter(e=>e.id!==id);
   }
-  renderCalSidebar();
+}
+
+window.eliminarEventoCal = async function(id, esEscuela){
+  if(id===undefined && calEditando){ id=calEditando.id; esEscuela=calEditando.esEscuela; }
+  if(!id) return;
+  if(!await showConfirm('¿Eliminar este evento?','Eliminar'))return;
+  try{
+    await calBorrarDoc(id, !!esEscuela);
+    if(calEditando && calEditando.id===id) calCerrarForm();
+    renderCalSidebar();
+    if(typeof renderInicio==='function') try{renderInicio();}catch(_){}
+    toast('Evento eliminado');
+  }catch(e){setSyncError();mostrarCel('❌','No se pudo eliminar',e.message||'Intenta de nuevo');}
 };
 
-window.toggleCalSidebar = function(){
-  calAbierto = !calAbierto;
-  document.getElementById('cal-sidebar').classList.toggle('open', calAbierto);
-  document.getElementById('cal-toggle-btn').textContent = calAbierto ? '✕ Cerrar' : 'Calendario';
-  if(calAbierto) renderCalSidebar();
+// Formulario: nuevo evento (en el día elegido o hoy) o editar uno propio
+function calAbrirForm(titulo){
+  const f=document.getElementById('cal-form-evento');
+  document.getElementById('cal-form-tit').textContent=titulo;
+  f.style.display='block';
+  requestAnimationFrame(()=>{ try{f.scrollIntoView({block:'nearest',behavior:'smooth'});}catch(_){} });
+}
+window.calNuevoEvento = function(){
+  calEditando=null;
+  document.getElementById('cal-ev-titulo').value='';
+  document.getElementById('cal-ev-fecha').value=calFechaSeleccionada||today();
+  document.getElementById('cal-ev-tipo').value='exam';
+  document.getElementById('cal-ev-borrar').style.display='none';
+  calAbrirForm('Nuevo evento');
+  // En PC se enfoca el título; en celular no, para que el teclado no tape el formulario de golpe
+  if(window.matchMedia('(hover:hover)').matches) document.getElementById('cal-ev-titulo').focus();
 };
+window.calEditarEvento = function(id, esEscuela){
+  const lista = esEscuela?eventosEscuela:eventosPersonales;
+  const e = lista.find(x=>x.id===id); if(!e) return;
+  calEditando={id, esEscuela:!!esEscuela};
+  document.getElementById('cal-ev-titulo').value=e.titulo||'';
+  document.getElementById('cal-ev-fecha').value=e.fecha||'';
+  const sel=document.getElementById('cal-ev-tipo');
+  sel.value=esEscuela?'escuela':(e.tipo&&sel.querySelector(`option[value="${e.tipo}"]`)?e.tipo:'otro');
+  document.getElementById('cal-ev-borrar').style.display='';
+  calAbrirForm('Editar evento');
+};
+window.calCerrarForm = function(){
+  calEditando=null;
+  document.getElementById('cal-form-evento').style.display='none';
+  document.getElementById('cal-ev-titulo').value='';
+};
+
+function calPintarToggle(){
+  const b=document.getElementById('cal-toggle-btn');
+  if(b){ b.textContent = calAbierto ? '✕ Cerrar' : 'Calendario'; b.classList.toggle('abierto',calAbierto); }
+}
+// Abre el calendario; con fecha 'AAAA-MM-DD' va a ese mes y marca el día
+window.abrirCalendario = function(fecha){
+  // En celular Herramientas y Calendario ocupan la pantalla: no dejar los dos abiertos
+  if(typeof herrAbierto!=='undefined' && herrAbierto && window.matchMedia('(max-width:768px)').matches) toggleHerrSidebar();
+  const base = (typeof fecha==='string' && /^\d{4}-\d{2}-\d{2}$/.test(fecha)) ? fecha : null;
+  const d = base ? calFechaObj(base) : new Date();
+  calYear=d.getFullYear(); calMes=d.getMonth(); calFechaSeleccionada=base;
+  calCerrarForm();
+  calAbierto = true;
+  document.getElementById('cal-sidebar').classList.add('open');
+  calPintarToggle();
+  renderCalSidebar();
+  const inner=document.querySelector('#cal-sidebar .cal-sidebar-inner'); if(inner) inner.scrollTop=0;
+};
+window.cerrarCalendario = function(){
+  calAbierto = false;
+  document.getElementById('cal-sidebar').classList.remove('open');
+  calCerrarForm();
+  calPintarToggle();
+};
+window.toggleCalSidebar = function(){
+  if(calAbierto) cerrarCalendario(); else abrirCalendario();
+};
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape'||!calAbierto) return;
+  if(document.querySelector('.herr-overlay.active')) return;
+  if(document.getElementById('cal-form-evento').style.display==='block') calCerrarForm(); else cerrarCalendario();
+});
 
 // ===== HERRAMIENTAS =====
 let herrAbierto=false;
 window.toggleHerrSidebar=function(){
   herrAbierto=!herrAbierto;
+  if(herrAbierto&&calAbierto&&window.matchMedia('(max-width:768px)').matches) cerrarCalendario();
   document.getElementById('herr-sidebar').classList.toggle('open',herrAbierto);
   document.getElementById('herr-toggle-btn').textContent=herrAbierto?'✕ Cerrar':'Herramientas';
 };
@@ -9520,122 +9678,153 @@ function formatFecha(f){
   const meses=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   return `${parseInt(d)} de ${meses[parseInt(m)-1]} de ${y}`;
 }
+// 'AAAA-MM-DD' → Date local a medianoche (new Date('AAAA-MM-DD') es UTC y en México cae en el día anterior)
+function calFechaObj(f){const [y,m,d]=String(f).split('-').map(Number);return new Date(y,(m||1)-1,d||1);}
 window.calNavMes = function(dir){
   calMes += dir;
   if(calMes > 11){calMes=0;calYear++;}
   if(calMes < 0){calMes=11;calYear--;}
+  calFechaSeleccionada = null;
+  renderCalSidebar();
+};
+window.calIrHoy = function(){
+  const h=new Date(); calYear=h.getFullYear(); calMes=h.getMonth(); calFechaSeleccionada=today();
   renderCalSidebar();
 };
 
-const CAL_ICO={consejo:['#7c3aed','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/>'],vacac:['#2563eb','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],festivo:['#d97706','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],inicio:['#16a34a','<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5M10 20v-5h4v5"/>'],fin:['#dc2626','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],cumple:['#16a34a','<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8"/>'],escuela:['#059669','<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/>'],personal:['#64748b','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],sep:['#204b3a','<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>']};
-function calIcoHTML(e){const k=e.esEscuela?'escuela':e.esPersonal?'personal':(CAL_ICO[e.tipo]?e.tipo:'sep');const [c,d]=CAL_ICO[k];return `<span class="ev-ico" style="--ev:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;}
+const CAL_ICO={consejo:['#7c3aed','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/>'],vacac:['#2563eb','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'],festivo:['#d97706','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],inicio:['#16a34a','<path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5M10 20v-5h4v5"/>'],fin:['#dc2626','<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'],cumple:['#c9820a','<path d="M4 21h16M5 21v-7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7"/><path d="M5 16c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0"/><path d="M12 12V8"/>'],escuela:['#059669','<path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-5h6v5"/>'],personal:['#64748b','<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'],sep:['#204b3a','<rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'],
+  exam:['#7c3aed','<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16l1.5 1.5L14 14"/>'],salida:['#0891b2','<rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 11h16M8 17v2.5M16 17v2.5"/><circle cx="8" cy="14" r=".9" fill="currentColor"/><circle cx="16" cy="14" r=".9" fill="currentColor"/>'],tarea:['#c9820a','<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"/>'],reunion:['#2563eb','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.2.7 3.5 2.8 3.5 5.7"/>']};
+// Etiqueta (chip) de los eventos que crea el docente
+const CAL_TIPO_PROPIO={exam:'Examen',salida:'Salida',tarea:'Entrega',reunion:'Reunión',sep:'SEP',otro:'Personal',escuela:'Escuela'};
+function calIcoKey(e){
+  if(e.esEscuela) return 'escuela';
+  if(e.esPersonal) return CAL_ICO[e.tipo]&&['exam','salida','tarea','reunion','sep'].includes(e.tipo)?e.tipo:'personal';
+  return CAL_ICO[e.tipo]?e.tipo:'sep';
+}
+function calIcoHTML(e){const [c,d]=CAL_ICO[calIcoKey(e)];return `<span class="ev-ico" style="--ev:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg></span>`;}
+function calChip(e){
+  if(e.esEscuela) return {label:'Escuela',color:'#059669'};
+  if(e.esPersonal) return {label:CAL_TIPO_PROPIO[e.tipo]||'Personal',color:CAL_ICO[calIcoKey(e)][0]};
+  const t=SEP_TIPO[e.tipo]||SEP_TIPO.sep; return {label:t.label,color:CAL_ICO[calIcoKey(e)][0]};
+}
+// Color del puntito en la cuadrícula
+function calPunto(e){return e.tipo==='cumple'&&!e.esPersonal&&!e.esEscuela?'#c9820a':e.esEscuela?'#059669':e.esPersonal?'#7c3aed':'#204b3a';}
+function calItemHTML(e, conFecha){
+  const ch=calChip(e);
+  const propio=e.esPersonal||(e.esEscuela&&calCctEscritura());
+  const fd=calFechaObj(e.fecha);
+  const fechaTxt=conFecha?`<strong class="ev-fecha">${fd.getDate()} ${MESES_CORTO[fd.getMonth()]}</strong>`:'';
+  const tag=propio?`button type="button" onclick="calEditarEvento('${e.id}',${!!e.esEscuela})" title="Tocar para editar"`:'div';
+  return `<${tag} class="evento-item ev-row${propio?' ev-editable':''}">
+      ${calIcoHTML(e)}
+      <span class="ev-txt">
+        <span class="ev-meta">${fechaTxt}<span class="ev-chip" style="--ev:${ch.color}">${ch.label}</span></span>
+        <span class="ev-tit">${esc(e.titulo||'Evento')}</span>
+      </span>
+      ${propio?'<span class="ev-edit" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>':''}
+    </${propio?'button':'div'}>`;
+}
 function renderCalSidebar(){
-  const hoy = new Date(); hoy.setHours(0,0,0,0);
-  const primerDia = new Date(calYear, calMes, 1);
-  const ultimoDia = new Date(calYear, calMes+1, 0);
+  if(!document.getElementById('cal-grid')) return;
+  const hoyStr = today();
+  const ultimoDia = new Date(calYear, calMes+1, 0).getDate();
+  const pref = `${calYear}-${String(calMes+1).padStart(2,'0')}-`;
 
   document.getElementById('cal-mes-titulo').textContent = MESES[calMes] + ' ' + calYear;
+  const h=new Date();
+  document.getElementById('cal-hoy-btn').style.display = (calYear===h.getFullYear()&&calMes===h.getMonth()&&(!calFechaSeleccionada||calFechaSeleccionada===hoyStr))?'none':'block';
 
-  // Índice de eventos por fecha (SEP + personales)
+  // Índice de eventos por fecha (SEP + personales + escuela + cumpleaños)
   const eventosIdx = {};
-  const agregarIdx = (fecha, ev) => {
-    if(!eventosIdx[fecha]) eventosIdx[fecha]=[];
-    eventosIdx[fecha].push(ev);
-  };
-
-  EVENTOS_SEP.forEach(e => agregarIdx(e.fecha, e));
-  eventosPersonales.forEach(e => agregarIdx(e.fecha, {...e, esPersonal:true}));
-  eventosEscuela.forEach(e => agregarIdx(e.fecha, {...e, esEscuela:true}));
-
-  // Cumpleaños del mes
-  const cumpleMes = ALUMNOS.filter(a => a.fnac && parseInt(a.fnac.split('-')[1]) === calMes+1);
-  cumpleMes.forEach(a => {
-    const f = `${calYear}-${String(calMes+1).padStart(2,'0')}-${a.fnac.split('-')[2]}`;
-    agregarIdx(f, {fecha:f, titulo:'🎂 '+fmtNombre(a.n), tipo:'cumple'});
+  const agregarIdx = (ev) => { if(!ev.fecha) return; (eventosIdx[ev.fecha] ||= []).push(ev); };
+  (EVENTOS_SEP||[]).forEach(e => agregarIdx(e));
+  (eventosPersonales||[]).forEach(e => agregarIdx({...e, esPersonal:true}));
+  (eventosEscuela||[]).forEach(e => agregarIdx({...e, esEscuela:true}));
+  // Cumpleaños del mes (29 de febrero se festeja el 28 en años no bisiestos)
+  (ALUMNOS||[]).forEach(a => {
+    if(!a.fnac) return;
+    const [,mm,dd] = a.fnac.split('-').map(Number);
+    if(mm!==calMes+1||!dd) return;
+    const dia = Math.min(dd, ultimoDia);
+    agregarIdx({fecha:pref+String(dia).padStart(2,'0'), titulo:'Cumpleaños de '+fmtNombre(a.n), tipo:'cumple'});
   });
 
-  // Grid
+  // Cuadrícula
   const diasSemana = ['D','L','M','M','J','V','S'];
   let grid = diasSemana.map(d => `<div class="cal-dia-label">${d}</div>`).join('');
-  const inicioSemana = primerDia.getDay();
-  for(let i=0; i<inicioSemana; i++){
-    const d = new Date(calYear, calMes, -(inicioSemana-1-i));
-    grid += `<div class="cal-dia otro-mes">${d.getDate()}</div>`;
-  }
-  for(let d=1; d<=ultimoDia.getDate(); d++){
-    const fecha = `${calYear}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const dObj = new Date(calYear, calMes, d);
-    const esHoy = dObj.getTime() === hoy.getTime();
+  const inicioSemana = new Date(calYear, calMes, 1).getDay();
+  for(let i=0; i<inicioSemana; i++) grid += `<div class="cal-dia otro-mes" aria-hidden="true"></div>`;
+  for(let d=1; d<=ultimoDia; d++){
+    const fecha = pref+String(d).padStart(2,'0');
     const evs = eventosIdx[fecha]||[];
-    const tienePersonal = evs.some(e=>e.esPersonal);
-    const tieneSep = EVENTOS_SEP.some(e=>e.fecha===fecha);
-    const tieneCumple = cumpleMes.some(a=>a.fnac.split('-')[2]===String(d).padStart(2,'0'));
-    const cls = ['cal-dia', esHoy?'hoy':'', (tienePersonal||tieneSep)?'tiene-evento':'', (tieneCumple&&!tienePersonal&&!tieneSep)?'cumple':''].filter(Boolean).join(' ');
-    grid += `<div class="${cls}" onclick="calSelDia('${fecha}')" title="${evs.map(e=>e.titulo).join(', ')}">${d}</div>`;
+    const colores=[...new Set(evs.map(calPunto))].slice(0,3);
+    const finde = ((inicioSemana+d-1)%7===0)||((inicioSemana+d-1)%7===6);
+    const cls = ['cal-dia', fecha===hoyStr?'hoy':'', fecha===calFechaSeleccionada?'sel':'', evs.length?'tiene-evento':'', finde?'finde':''].filter(Boolean).join(' ');
+    const tit = evs.map(e=>e.titulo).join(' · ');
+    grid += `<button type="button" class="${cls}" onclick="calSelDia('${fecha}')" aria-label="${d} de ${MESES[calMes]}${evs.length?': '+esc(tit):''}"${tit?` title="${esc(tit)}"`:''}><span class="cal-num">${d}</span><span class="cal-puntos">${colores.map(c=>`<i style="background:${c}"></i>`).join('')}</span></button>`;
   }
   document.getElementById('cal-grid').innerHTML = grid;
 
-  // Eventos del mes (SEP + personales + cumples) ordenados
-  const eventosMes = [];
-  for(let d=1; d<=ultimoDia.getDate(); d++){
-    const fecha = `${calYear}-${String(calMes+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    (eventosIdx[fecha]||[]).forEach(e => eventosMes.push({...e, dia:d}));
-  }
-  eventosMes.sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  // Lista: del día elegido o de todo el mes
+  const sel = calFechaSeleccionada && calFechaSeleccionada.startsWith(pref) ? calFechaSeleccionada : null;
+  let lista=[];
+  if(sel) lista = (eventosIdx[sel]||[]).slice();
+  else for(let d=1; d<=ultimoDia; d++) (eventosIdx[pref+String(d).padStart(2,'0')]||[]).forEach(e=>lista.push(e));
+  const tituloLista = document.getElementById('cal-lista-titulo');
+  if(sel){
+    const fs=calFechaObj(sel);
+    const txt=fs.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+    tituloLista.textContent = (sel===hoyStr?'Hoy · ':'')+txt;
+  } else tituloLista.textContent = 'Eventos de '+MESES[calMes].toLowerCase();
+  document.getElementById('cal-ver-mes').style.display = sel?'':'none';
+  document.getElementById('cal-eventos-mes').innerHTML = lista.length
+    ? lista.map(e=>calItemHTML(e,!sel)).join('')
+    : `<div class="cal-vacio">${sel?'Sin eventos este día.':'Sin eventos este mes.'}${sel?` <button type="button" onclick="calNuevoEvento()">Agregar uno</button>`:''}</div>`;
 
-  document.getElementById('cal-eventos-mes').innerHTML = eventosMes.length
-    ? eventosMes.map(e => {
-        const icono=e.icono||(e.esPersonal?'📌':e.esEscuela?'🏫':e.tipo==='cumple'?'🎂':'📅');
-        const ti=SEP_TIPO[e.esEscuela?'consejo':e.esPersonal?(e.tipo==='exam'?'consejo':e.tipo==='salida'?'vacac':e.tipo==='reunion'?'consejo':'otro'):e.tipo]||SEP_TIPO.otro;
-        const clsTipo=e.tipo==='vacac'?'evento-vacac':e.tipo==='cumple'?'evento-cumple':e.tipo==='inicio'?'evento-inicio':e.tipo==='consejo'?'evento-consejo':e.tipo==='festivo'?'evento-festivo':e.tipo==='fin'?'evento-fin':e.esEscuela?'evento-escuela':e.esPersonal?'evento-otro':'evento-sep';
-        const chip=`<span style="font-size:9px;background:${ti.bg};color:${ti.color};border-radius:3px;padding:1px 5px;font-weight:700;flex-shrink:0">${e.esEscuela?'Escuela':ti.label}</span>`;
-        const canDel=e.esPersonal||(e.esEscuela&&escuelaData?.cct?.trim());
-        const delBtn=canDel?`<button onclick="eliminarEventoCal('${e.id}',${!!e.esEscuela})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:11px;padding:0;flex-shrink:0" title="Eliminar">✕</button>`:'';
-        return `<div class="evento-item ${clsTipo}">
-          <div style="display:flex;align-items:flex-start;gap:7px">
-            ${calIcoHTML(e)}
-            <div style="flex:1;min-width:0">
-              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:2px">
-                <strong style="font-size:11px">${e.dia} ${MESES_CORTO[calMes]}</strong>
-                ${chip}${delBtn}
-              </div>
-              <div style="font-size:13px;line-height:1.3;font-weight:600">${esc(e.titulo)}</div>
-            </div>
-          </div>
-        </div>`;
-      }).join('')
-    : `<div style="font-size:12px;color:var(--muted);padding:6px 0">Sin eventos este mes</div>`;
-
-  // Próximos SEP (60 días)
-  const limite = new Date(hoy); limite.setDate(limite.getDate()+60);
-  const proxSep = EVENTOS_SEP
-    .filter(e => { const d=new Date(e.fecha); return d>=hoy && d<=limite; })
-    .slice(0,5);
-  document.getElementById('cal-proximos-sep').innerHTML = proxSep.length
-    ? proxSep.map(e => {
-        const [y,m,d] = e.fecha.split('-');
-        const dias = Math.round((new Date(e.fecha)-hoy)/(1000*60*60*24));
-        const icono=e.icono||'📅';
-        const cuandoLabel=dias===0?'Hoy':dias===1?'Mañana':'En '+dias+' días';
-        return `<div class="evento-item evento-${e.tipo||'sep'}" style="display:flex;align-items:center;gap:8px">
+  // Próximos 60 días (SEP, tuyos y de la escuela)
+  const hoyD = calFechaObj(hoyStr);
+  const limite = new Date(hoyD); limite.setDate(limite.getDate()+60);
+  const limStr = fechaLocal(limite);
+  const prox = [...(EVENTOS_SEP||[]), ...(eventosPersonales||[]).map(e=>({...e,esPersonal:true})), ...(eventosEscuela||[]).map(e=>({...e,esEscuela:true}))]
+    .filter(e => e.fecha && e.fecha>=hoyStr && e.fecha<=limStr)
+    .sort((a,b)=>a.fecha.localeCompare(b.fecha))
+    .slice(0,6);
+  document.getElementById('cal-proximos-sep').innerHTML = prox.length
+    ? prox.map(e => {
+        const fd=calFechaObj(e.fecha);
+        const dias = Math.round((fd-hoyD)/864e5);
+        const cuando = dias===0?'Hoy':dias===1?'Mañana':'En '+dias+' días';
+        return `<button type="button" class="evento-item ev-row ev-prox" onclick="abrirCalendario('${e.fecha}')">
           ${calIcoHTML(e)}
-          <div style="flex:1;min-width:0">
-            <div style="font-size:13px;font-weight:600;line-height:1.3">${esc(e.titulo)}</div>
-            <div style="font-size:11.5px;color:var(--muted);margin-top:2px">${cuandoLabel} · ${d}/${m}</div>
-          </div>
-        </div>`;
+          <span class="ev-txt">
+            <span class="ev-tit">${esc(e.titulo||'Evento')}</span>
+            <span class="ev-cuando">${cuando} · ${fd.getDate()} ${MESES_CORTO[fd.getMonth()]}</span>
+          </span>
+        </button>`;
       }).join('')
-    : `<div style="font-size:12px;color:var(--muted)">Sin eventos próximos</div>`;
+    : `<div class="cal-vacio">Sin eventos en los próximos 60 días.</div>`;
 }
 
+// Tocar un día: muestra sus eventos (tocarlo de nuevo vuelve a todo el mes)
 window.calSelDia = function(fecha){
-  calFechaSeleccionada = fecha;
-  document.getElementById('cal-ev-fecha').value = fecha;
-  document.getElementById('cal-form-evento').style.display = 'block';
-  document.getElementById('cal-ev-titulo').focus();
+  calFechaSeleccionada = (fecha && fecha!==calFechaSeleccionada) ? fecha : null;
+  if(calFechaSeleccionada && document.getElementById('cal-form-evento').style.display==='block' && !calEditando)
+    document.getElementById('cal-ev-fecha').value = calFechaSeleccionada;
+  renderCalSidebar();
 };
-
 window.calVerDia = window.calSelDia;
+
+// Deslizar a los lados sobre la cuadrícula cambia de mes (celular)
+(function(){
+  const g=document.getElementById('cal-grid'); if(!g) return;
+  let x0=null,y0=null;
+  g.addEventListener('touchstart',e=>{const t=e.touches[0];x0=t.clientX;y0=t.clientY;},{passive:true});
+  g.addEventListener('touchend',e=>{
+    if(x0===null) return; const t=e.changedTouches[0]; const dx=t.clientX-x0, dy=t.clientY-y0; x0=null;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.5) calNavMes(dx<0?1:-1);
+  },{passive:true});
+})();
+
 let EVENTOS_SEP = [
   // === AGOSTO ===
   {fecha:'2025-08-20',titulo:'CTE Fase Intensiva — Día 1 (aprox.)',tipo:'consejo',icono:'👨‍🏫'},
