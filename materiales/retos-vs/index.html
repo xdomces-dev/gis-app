@@ -163,7 +163,9 @@ input,select{font:inherit}
 .tcard label{display:block;font-weight:900;font-size:clamp(12px,1vw,20px);margin:.5vh 0 .2vh}
 .tcard input{width:100%;border-radius:10px;border:3px solid transparent;padding:.6vh .7vw;font-weight:700;color:#2a0f5c;font-size:clamp(14px,1.15vw,23px)}
 .tcard input:focus{outline:none;border-color:var(--yellow)}
-.p3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5vw}
+.tcard textarea{width:100%;height:11vh;resize:vertical;border-radius:10px;border:3px solid transparent;padding:.5vh .7vw;font:inherit;font-weight:700;color:#2a0f5c;font-size:clamp(13px,1.05vw,21px);line-height:1.3}
+.tcard textarea:focus{outline:none;border-color:var(--yellow)}
+.tcard .cnt{font-weight:800;font-size:clamp(11px,.85vw,17px);opacity:.95;margin-top:.2vh}
 .opts-row{display:flex;gap:1.4vw;align-items:center;flex-wrap:wrap;justify-content:center;font-weight:800;font-size:clamp(13px,1.1vw,22px)}
 .opts-row select{border-radius:10px;padding:.4vh .6vw;font-weight:800;font-size:inherit}
 .chk{display:flex;align-items:center;gap:.4vw;cursor:pointer}
@@ -477,7 +479,7 @@ let G=null, UNDO=[], ui={enter:true, newX:null, fx:0};
 
 function fresh(){
   return {phase:"setup", tema:"verbos", sound:true, timerSec:20, kahoot:true,
-    teams:[{name:"",players:["","",""],cur:0,score:0,correct:0},{name:"",players:["","",""],cur:0,score:0,correct:0}],
+    teams:[{name:"",players:[],cur:0,score:0,correct:0},{name:"",players:[],cur:0,score:0,correct:0}],
     plan:[], qi:0, q:null, timer:{left:20000,running:false,endsAt:0}};
 }
 function save(){ try{ localStorage.setItem(STORE, JSON.stringify({G,UNDO})); }catch(e){} }
@@ -495,7 +497,10 @@ function undo(){
   save(); render(); toast("Se deshizo la última acción");
 }
 const teamName=t=>G.teams[t].name.trim()||(t?"Equipo Rojo":"Equipo Azul");
-const playerName=(t,i)=>G.teams[t].players[i].trim();
+/* Integrantes: lista libre (uno por línea). Sin nombres se usan 3 personajes genéricos. */
+const nPlayers=t=>{ const n=G.teams[t].players.filter(x=>x&&x.trim()).length; return n||3; };
+const playerName=(t,i)=>{ const l=G.teams[t].players.filter(x=>x&&x.trim()); return (l[i]||"").trim(); };
+const parsePlayers=txt=>String(txt).split(/\r?\n/).map(x=>x.trim().replace(/\s+/g," ")).filter(Boolean);
 function turnText(t){ const i=G.teams[t].cur, n=playerName(t,i); return `PERSONAJE ${i+1}${n?" — "+n:""}`; }
 
 /* ===================================================================
@@ -675,14 +680,14 @@ function markCorrect(){
   const q=G.q, t=q.answering; if(t==null||q.revealed) return;
   const pts=ptsNow(), tm=G.teams[t];
   tm.score+=pts; tm.correct++; q.result={team:t,pts,steal:!q.tried[t] && q.tried[1-t]}; q.tried[t]=true;
-  q.log.push({t,ok:true,p:tm.cur}); tm.cur=(tm.cur+1)%3;
+  q.log.push({t,ok:true,p:tm.cur}); tm.cur=(tm.cur+1)%nPlayers(t);
   q.revealed=true; q.answering=null; tPause();
   SFX.ok(); okFx(pts); setTimeout(()=>confetti(TCOL[t],90),150);
 }
 function markWrong(){
   const q=G.q, t=q.answering; if(t==null||q.revealed) return;
   const tm=G.teams[t];
-  q.errors[t]++; q.tried[t]=true; q.log.push({t,ok:false,p:tm.cur}); tm.cur=(tm.cur+1)%3;
+  q.errors[t]++; q.tried[t]=true; q.log.push({t,ok:false,p:tm.cur}); tm.cur=(tm.cur+1)%nPlayers(t);
   q.answering=null; ui.newX=t; tPause();
   SFX.bad(); bigX();
 }
@@ -700,7 +705,7 @@ function nextQ(){
   G.q=newQState(); G.timer={left:full(),running:false,endsAt:0};
   if(curQ().round!==prevRound) G.phase="intro";
 }
-function shiftPlayer(t,d){ const tm=G.teams[t]; tm.cur=(tm.cur+d+3)%3; }
+function shiftPlayer(t,d){ const tm=G.teams[t], n=nPlayers(t); tm.cur=(tm.cur+d+n)%n; }
 
 /* ===================================================================
    PANTALLAS
@@ -728,13 +733,15 @@ function topBar(){
       ${inGame?`<button class="tool" id="bReset">⟲ Reiniciar partida</button>`:""}
     </div></header>`;
 }
+function cntText(pl){ const n=pl.filter(x=>x&&x.trim()).length; return n ? `${n} integrante${n===1?"":"s"} · responden por turnos` : "Sin nombres: se usan Personaje 1, 2 y 3"; }
 function setupView(){
   const card=t=>{ const tm=G.teams[t];
     return `<div class="tcard t${t}">
       <label for="tn${t}">Nombre del equipo ${t?"rojo":"azul"}</label>
       <input id="tn${t}" maxlength="24" value="${esc(tm.name)}" placeholder="${t?"Equipo Rojo":"Equipo Azul"}">
-      <label>Participantes (opcional)</label>
-      <div class="p3">${[0,1,2].map(i=>`<input id="p${t}${i}" maxlength="20" value="${esc(tm.players[i])}" placeholder="Personaje ${i+1}" aria-label="Personaje ${i+1} del equipo ${t?"rojo":"azul"}">`).join("")}</div>
+      <label for="pl${t}">Integrantes (uno por línea, en orden de turno · opcional)</label>
+      <textarea id="pl${t}" placeholder="Ana&#10;Luis&#10;Carmen&#10;…" aria-label="Integrantes del equipo ${t?"rojo":"azul"}">${esc(tm.players.filter(x=>x&&x.trim()).join("\n"))}</textarea>
+      <div class="cnt" id="cnt${t}">${cntText(tm.players)}</div>
     </div>`; };
   return `<div class="screen">
     <div class="hero"><h1 class="display"><span>100</span> <span>ESTUDIANTES</span></h1><h2 class="display">RETOS VS</h2><div class="htema">${TEMA.icono} ${esc(TEMA.materia)} · ${esc(TEMA.nombre)}</div></div>
@@ -898,7 +905,7 @@ function bind(){
   // inicio
   [0,1].forEach(t=>{
     const n=$("tn"+t); if(n) n.addEventListener("input",e=>{ G.teams[t].name=e.target.value; save(); });
-    [0,1,2].forEach(i=>{ const p=$(`p${t}${i}`); if(p) p.addEventListener("input",e=>{ G.teams[t].players[i]=e.target.value; save(); }); });
+    const pl=$("pl"+t); if(pl) pl.addEventListener("input",e=>{ G.teams[t].players=parsePlayers(e.target.value); $("cnt"+t).textContent=cntText(G.teams[t].players); save(); });
   });
   const ts=$("tsec"); if(ts) ts.addEventListener("change",e=>{ G.timerSec=+e.target.value; save(); });
   const k=$("kah"); if(k) k.addEventListener("change",e=>{ G.kahoot=e.target.checked; save(); });
