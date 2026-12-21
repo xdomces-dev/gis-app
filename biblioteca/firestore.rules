@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Reglas de Firestore del PROYECTO PROPIO de la biblioteca (separado de GIS, D-15).
+//
+// Dueño único, sin configurar nada a mano:
+// - La PRIMERA cuenta que entra crea /config/dueno con su propio UID («reclama» la biblioteca).
+// - Después nadie puede cambiar ni borrar ese documento.
+// - Solo el dueño lee y escribe users/{su uid}/bib_*; ningún registro se borra.
+// - Todo lo demás queda cerrado.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function dueno() {
+      return get(/databases/$(database)/documents/config/dueno).data.uid;
+    }
+    function esDueno(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && exists(/databases/$(database)/documents/config/dueno) && dueno() == uid;
+    }
+
+    match /config/dueno {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid', 'desde']);
+      allow update, delete: if false;
+    }
+
+    match /users/{uid}/{coleccion}/{docId} {
+      allow read: if esDueno(uid) && coleccion.matches('bib_.*');
+      allow create, update: if esDueno(uid) && coleccion.matches('bib_.*')
+        && request.resource.data.id == docId;
+      allow delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
